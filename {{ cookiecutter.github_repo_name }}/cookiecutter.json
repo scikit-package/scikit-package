@@ -1,9 +1,8 @@
 {
-  "author_names": "{{ cookiecutter.author_names }}",
-  "author_emails": "{{ cookiecutter.author_emails }}",
-  "maintainer_names": "{{ cookiecutter.maintainer_names }}",
-  "maintainer_emails": "{{ cookiecutter.maintainer_emails }}",
-  "maintainer_github_usernames": "{{ cookiecutter.maintainer_github_usernames }}",
+  "_skpkg_schema_version": "{{ cookiecutter._skpkg_schema_version }}",
+  "authors": "{{ (cookiecutter.authors | tojson)[1:-1] }}",
+  "maintainers": "{{ (cookiecutter.maintainers | tojson)[1:-1] }}",
+  "authorized_maintainer_github_username": "{{ cookiecutter.authorized_maintainer_github_username }}",
   "contributors": "{{ cookiecutter.contributors }}",
   "project_name": "{{ cookiecutter.project_name }}",
   "license_holders": "{{ cookiecutter.license_holders }}",
