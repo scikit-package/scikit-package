@@ -153,9 +153,7 @@ Pytest example 1
       [
           # Test whether on_xtype returns the correct xarray values
           # C1: tth to tth, expect no change in xarray value
-          # 1. "tth" provided, expect tth
           pytest.param("tth", np.array([30, 60]), id="tth"),
-          # 2. "2theta" provided, expect tth
           pytest.param("2theta", np.array([30, 60]), id="2theta-alias"),
           # C2: "q" provided, expect q converted from tth
           pytest.param("q", np.array([0.51764, 1]), id="q-from-tth"),
