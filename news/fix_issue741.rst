@@ -4,7 +4,7 @@
 
 **Changed:**
 
-* Remove redundant sub-case comments from Pytest example 1 in the Billinge group standards.
+* Give each case in Pytest example 1 of the Billinge group standards its own ``C1:``-style comment.
 
 **Deprecated:**
 
