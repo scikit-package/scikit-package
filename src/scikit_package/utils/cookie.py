@@ -10,12 +10,46 @@ from cookiecutter.repository import expand_abbreviations
 from scikit_package.utils import io, pypi
 
 
-def run(repo_url, update=False):
-    """Run cookiecutter with optional config file."""
+def run(repo_url=None, update=False, template_path=None):
+    """Run cookiecutter with optional config file.
+
+    Run the latest release of the GitHub template at ``repo_url``, or,
+    if ``template_path`` is given, the local template at that path as it
+    is on disk.
+    """
+    config_cmd = io.get_config_cmd()
+    if update:
+        config_cmd.extend(["_is_skpkg_update=Yes"])
+    else:
+        config_cmd.extend(["_is_skpkg_update=No"])
+    if template_path is not None:
+        _run_local(template_path, config_cmd)
+    else:
+        _run_repo(repo_url, config_cmd)
+
+
+def _run_local(template_path, config_cmd):
+    """Run cookiecutter with a local template, skipping the checks."""
+    if not Path(template_path).expanduser().is_dir():
+        raise SystemExit(
+            f"Couldn't find {template_path}. Please verify the template "
+            "path and try again."
+        )
+    print(f"> The local template at {template_path} is used.")
+    try:
+        cmd = ["cookiecutter", str(template_path)]
+        cmd.extend(config_cmd)
+        subprocess.run(cmd, check=True)
+    except subprocess.CalledProcessError as e:
+        print(f"Failed to run scikit-package for the following reason: {e}")
+
+
+def _run_repo(repo_url, config_cmd):
+    """Run cookiecutter with the latest release of a GitHub template."""
     username_or_orgname = repo_url.split("/")[3]
     repo_name = repo_url.split("/")[4]
     tag = io.get_latest_release_tag(username_or_orgname, repo_name)
-    _check_cookiecutter(repo_url, tag)
+    _check_repo_template(repo_url, tag)
     if repo_name == "scikit-package-conda-forge":
         package_name = input(
             "Enter the package name to check whether it's available on PyPI: "
@@ -25,18 +59,13 @@ def run(repo_url, update=False):
     try:
         cmd = ["cookiecutter", repo_url]
         cmd.extend(["--checkout", tag])
-        config_cmd = io.get_config_cmd()
-        if update:
-            config_cmd.extend(["_is_skpkg_update=Yes"])
-        else:
-            config_cmd.extend(["_is_skpkg_update=No"])
         cmd.extend(config_cmd)
         subprocess.run(cmd, check=True)
     except subprocess.CalledProcessError as e:
         print(f"Failed to run scikit-package for the following reason: {e}")
 
 
-def _check_cookiecutter(repo_url, tag):
+def _check_repo_template(repo_url, tag):
     """Check the cached template and saved project configuration."""
     owner, repo = repo_url.split("/")[3:5]
 
