@@ -953,42 +953,75 @@ Add a description of the edits made in this PR. This should be a user-facing hig
 Maintaining ``scikit-package``
 ------------------------------
 
-How can I locally install ``scikit-package`` with edits I've made to the source code?
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. _faq-test-local-edits:
 
-The ``package create public`` and ``package update`` commands do not read templates
-from your installed Python package. Instead, they read templates saved in
-``~/.cookiecutters/scikit-package``. This means ``pip install .`` alone is
-**not** enough to test local edits to the templates: ``pip install .`` installs (or updates)
-the command-line tool in your Python environment, but it does not change the
-templates in ``~/.cookiecutters/``.
+How do I test changes I've made to ``scikit-package`` locally?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-First, move into your local ``scikit-package`` repository and install it,
+How you test depends on what you changed:
 
-.. code-block:: bash
+- If you changed the Python code in ``src/``, see `Testing a code change`_ below.
+- If you changed the template, meaning ``cookiecutter.json``, ``hooks/``, or anything
+  inside ``{{ cookiecutter.github_repo_name }}/``, see `Testing a template change`_ below.
 
-    cd path/to/local/scikit-package
-    pip install .
+Testing a code change
+"""""""""""""""""""""
 
-Then remove the existing template in the ``.cookiecutters/`` directory and
-copy the current version of the ``scikit-package`` repository to the ``.cookiecutters/`` directory,
+#. Set up the development environment described in the ``README``, then install
+   your local ``scikit-package`` in editable mode,
 
-.. code-block:: bash
+   .. code-block:: bash
 
-  rm -rf ~/.cookiecutters/scikit-package
-  cp -R . ~/.cookiecutters/scikit-package
+       cd path/to/local/scikit-package
+       pip install -e . --no-deps --no-build-isolation
 
-If you want to test a git version of the template, you can also ``git clone``
-the repository to the ``.cookiecutters/`` directory,
+#. Run the tests,
 
-.. code-block:: bash
+   .. code-block:: bash
 
-  rm -rf ~/.cookiecutters/scikit-package
-  git clone https://github.com/scikit-package/scikit-package ~/.cookiecutters/scikit-package
+       pytest
 
-Then run ``package create`` or ``package update`` command and
-reply ``n`` to the first prompt asking you to redownload.
+#. Try the ``package`` command you changed. Because the install is editable,
+   your edits are used right away without reinstalling.
 
+Testing a template change
+"""""""""""""""""""""""""
+
+``package create public`` always uses the released template from GitHub, so it
+will not see your edits. Use ``cookiecutter`` on your local repository instead.
+
+#. Install your local ``scikit-package`` in editable mode, as in step 1 of
+   `Testing a code change`_.
+
+#. Make an empty folder outside the repository and move into it,
+
+   .. code-block:: bash
+
+       mkdir ~/template-test
+       cd ~/template-test
+
+#. Build a test project from your local template,
+
+   .. code-block:: bash
+
+       cookiecutter path/to/local/scikit-package
+
+   Press Enter to accept each default answer.
+
+#. Open the new ``diffpy.my-project`` folder and check that the files you edited
+   in the template look the way you expect.
+
+#. Delete the test folder when you are done,
+
+   .. code-block:: bash
+
+       cd ~
+       rm -rf ~/template-test
+
+.. note::
+
+   This builds the project with ``cookiecutter`` directly, so it does not use
+   your ``~/.skpkgrc`` settings.
 
 When should we expect different Python versions to be supported in the GitHub workflows?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -16,7 +16,7 @@
 
 **Fixed:**
 
-* <news item>
+* FAQ instructions for testing local changes to the code and the template, which no longer worked.
 
 **Security:**
 
