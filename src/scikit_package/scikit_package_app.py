@@ -108,7 +108,7 @@ def setup_subparsers(parser):
         "-e",
         "--editable",
         metavar="PATH",
-        help="Use a local template at PATH (public only).",
+        help="Use a local template at PATH (public and manuscript only).",
     )
     subparsers_create = parser_create.add_subparsers(
         dest="subcommand", required=True

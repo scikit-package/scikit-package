@@ -7,8 +7,9 @@ def package(args):
     """Run the cookiecutter template for creating a package.
 
     By default, checkout the latest release tag from the relevant GitHub
-    repository. For ``public``, if a local template path is given with
-    ``-e``, run that template as it is on disk instead.
+    repository. For ``public`` and ``manuscript``, if a local template
+    path is given with ``-e``, run that template as it is on disk
+    instead.
     """
     subcmd = args.subcommand
     if subcmd == "workspace":
@@ -24,4 +25,8 @@ def package(args):
     elif subcmd == "conda-forge":
         cookie.run(f"{SKPKG_GITHUB_URL}-conda-forge")
     elif subcmd == "manuscript":
-        cookie.run(f"{SKPKG_GITHUB_URL}-manuscript")
+        template_path = getattr(args, "editable", None)
+        if template_path:
+            cookie.run(template_path=template_path)
+        else:
+            cookie.run(f"{SKPKG_GITHUB_URL}-manuscript")

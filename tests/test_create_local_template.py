@@ -14,27 +14,45 @@ def _run_cli(argv):
     args.func(args)
 
 
-def test_create_public_with_local_template(tmp_path, mocker):
-    # C1: Run `package create -e <path> public` with an existing local
-    # template. Expected: cookiecutter is called with the local template
-    # path, not the GitHub URL, and without checking out a release tag.
+@pytest.mark.parametrize(
+    "subcommand",
+    [
+        # Run `package create -e <path> <subcommand>` with an existing local
+        # template. Expected: cookiecutter is called with the local template
+        # path, not the GitHub URL, and without checking out a release tag.
+        # C1: public package template, expect the local template is used
+        pytest.param("public", id="public"),
+        # C2: manuscript template, expect the local template is used
+        pytest.param("manuscript", id="manuscript"),
+    ],
+)
+def test_create_with_local_template(tmp_path, mocker, subcommand):
     mocker.patch(
         "scikit_package.utils.cookie.io.get_config_cmd", return_value=[]
     )
     subprocess_run = mocker.patch("scikit_package.utils.cookie.subprocess.run")
 
-    _run_cli(["create", "-e", str(tmp_path), "public"])
+    _run_cli(["create", "-e", str(tmp_path), subcommand])
 
     actual_cmd = subprocess_run.call_args.args[0]
     expected_cmd = ["cookiecutter", str(tmp_path), "_is_skpkg_update=No"]
     assert actual_cmd == expected_cmd
-    assert SKPKG_GITHUB_URL not in actual_cmd
+    assert not any(SKPKG_GITHUB_URL in arg for arg in actual_cmd)
 
 
-def test_create_public_with_local_template_bad(tmp_path, mocker):
-    # C1: Run `package create -e <path> public` with a path that does
-    # not exist. Expected: Stop with a message naming the missing path,
-    # before cookiecutter is called.
+@pytest.mark.parametrize(
+    "subcommand",
+    [
+        # Run `package create -e <path> <subcommand>` with a path that does
+        # not exist. Expected: Stop with a message naming the missing path,
+        # before cookiecutter is called.
+        # C1: public package template, expect SystemExit
+        pytest.param("public", id="public-missing-path"),
+        # C2: manuscript template, expect SystemExit
+        pytest.param("manuscript", id="manuscript-missing-path"),
+    ],
+)
+def test_create_with_local_template_bad(tmp_path, mocker, subcommand):
     mocker.patch(
         "scikit_package.utils.cookie.io.get_config_cmd", return_value=[]
     )
@@ -42,7 +60,7 @@ def test_create_public_with_local_template_bad(tmp_path, mocker):
     missing_path = tmp_path / "missing-template"
 
     with pytest.raises(SystemExit) as excinfo:
-        _run_cli(["create", "-e", str(missing_path), "public"])
+        _run_cli(["create", "-e", str(missing_path), subcommand])
 
     actual_error = str(excinfo.value)
     expected_error = (
