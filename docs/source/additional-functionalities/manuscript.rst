@@ -168,37 +168,19 @@ Add a new journal template
 
 #. Add a news item under ``news/``, e.g. ``* Add <journal name> template.`` under ``**Added:**``. See :ref:`news-item-practice` for more information.
 
-#. Test the template before making a PR. Push your branch to your fork, then run ``cookiecutter`` on that branch from an empty folder.
+#. Test the template on your computer before making a PR. Run ``package create`` with the ``-e`` (editable) option and the path to your local ``scikit-package-manuscript`` folder, from an empty folder:
 
    .. code-block:: bash
 
-      git push origin <journal-name>
       mkdir ~/test-manuscripts
       cd ~/test-manuscripts
-      cookiecutter https://github.com/<your-username>/scikit-package-manuscript --checkout <journal-name>
+      package create -e <path-to-your-scikit-package-manuscript> manuscript
 
-   Choose ``<journal-name>`` for ``journal_template``. If ``cookiecutter`` asks whether to delete and re-download the existing copy of the template, answer ``yes``. Then compile ``manuscript.tex`` in the new folder, e.g. with ``pdflatex`` and ``bibtex``, or by uploading the folder to Overleaf, and check the PDF.
+   With ``-e``, ``package create manuscript`` uses the template files exactly as they are in your local folder, including changes you have not committed, instead of the latest release on GitHub. Choose ``<journal-name>`` for ``journal_template``. Then compile ``manuscript.tex`` in the new folder, e.g. with ``pdflatex`` and ``bibtex``, or by uploading the folder to Overleaf, and check the PDF. Repeat until you are happy with the result.
 
-   .. note::
-
-      Running ``package create manuscript`` will not show your new template yet. It always uses the latest release of ``scikit-package-manuscript`` (see below). Running ``cookiecutter`` on a local folder does not work either, because the template files are read from the copy of the repository that ``cookiecutter`` downloads into ``~/.cookiecutters/scikit-package-manuscript``.
-
-#. Create a PR to the ``main`` branch of ``scikit-package-manuscript``.
+#. Commit your changes, push the branch to your fork, and create a PR to the ``main`` branch of ``scikit-package-manuscript``. In the PR description, ask the maintainer to merge the PR and release a new version of ``scikit-package-manuscript``.
 
 Make the new template available in ``package create manuscript``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-``package create manuscript`` uses the latest GitHub release of ``scikit-package-manuscript``, not its ``main`` branch. A merged template therefore appears only after a maintainer makes a new release:
-
-#. Merge the PR, then run ``git checkout main && git pull upstream main``.
-
-#. Tag the latest commit on ``main`` with the next version and push the tag, e.g.
-
-   .. code-block:: bash
-
-      git tag 0.3.2
-      git push upstream 0.3.2
-
-   The tag must be on the latest commit of ``main``. The release workflow updates ``CHANGELOG.rst`` from the news items and creates the GitHub release. See :ref:`release-pypi-github` for more information. ``scikit-package-manuscript`` is released on GitHub only, not on PyPI.
-
-#. Once the release appears at https://github.com/scikit-package/scikit-package-manuscript/releases, run ``package create manuscript`` and confirm that ``<journal-name>`` is offered in the ``journal_template`` prompt.
+Without ``-e``, ``package create manuscript`` uses the latest GitHub release of ``scikit-package-manuscript``, not its ``main`` branch. A new template therefore becomes available to everyone only after the maintainer merges your PR and makes a new release using the normal release workflow. Once the new version appears at https://github.com/scikit-package/scikit-package-manuscript/releases, run ``package create manuscript`` and confirm that ``<journal-name>`` is offered in the ``journal_template`` prompt.
