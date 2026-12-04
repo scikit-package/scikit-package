@@ -232,6 +232,18 @@ Release:
   .. note::
     Here, we don't want to bump a new version. As the next step, delete the Git tag in the local by running ``git tag -d <tagname>`` and visit ``https://github.com/<org-or-username>/<package-name>/tags`` to delete it in the remote. Then, follow the same process for a full release by creating a new tag and pushing it to the remote.
 
+- Did you encounter ``Tag <version> is not on the latest commit of the main branch``, or ``Your local changes to the following files would be overwritten by checkout: CHANGELOG.rst``? The tag was created on a commit that is not the latest commit on ``main``, for example on a feature branch or before the last pull request was merged. A full release updates ``CHANGELOG.rst`` on ``main``, so the tag must be on the latest commit of ``main``. Merge all pull requests for the release, then delete the tag and create it again on ``main``:
+
+  .. code-block:: bash
+
+     git push upstream :refs/tags/<version>
+     git tag -d <version>
+     git checkout main && git pull upstream main
+     git tag <version>
+     git push upstream <version>
+
+  Here, we don't want to bump a new version, as no release was made.
+
 How is the package version set and retrieved?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
