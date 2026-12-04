@@ -132,7 +132,73 @@ A manuscript folder will be created in the ``~/my-manuscripts``. Files from the 
 
 In this example, we used a GitHub repository named ``my-latex-repo-example`` to store the LaTeX files. The repository is maintained locally in ``~/my-latex-repo-example`` and five files ``my-class-file.cls``, ``my-style-file.sty``, ``my-bib-file.bib``, ``usepackages.txt`` and ``newcommands.txt`` are created inside ``my-latex-repo-example``. The name for the repository and its local location can be chosen freely. You can also add, remove, or modify any files in that repository.
 
+.. _manuscript-add-journal-template:
+
 Want a new manuscript template?
 ----------------------------------------------------------------------
 
-Feel free to contribute it! You are welcome to create issues and PRs in `scikit-package-manuscript <https://github.com/scikit-package/scikit-package-manuscript>`_.
+Feel free to contribute it! Journal templates live in the `scikit-package-manuscript <https://github.com/scikit-package/scikit-package-manuscript>`_ repository. If you are not familiar with GitHub, please open an issue there and attach the journal's LaTeX files, and we will add the template for you. Otherwise, follow the steps below.
+
+How journal templates work
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Each journal template is a folder under ``templates/`` in ``scikit-package-manuscript``, e.g. ``templates/article``, ``templates/iucr`` and ``templates/revtex``. When you run ``package create manuscript`` and choose a ``journal_template``, every file in that folder is copied into your new manuscript folder. Then the files from your ``user_latex_repo_url`` repository are copied in, and ``manuscript.tex`` is edited as follows:
+
+- All ``\usepackage`` lines, together with the contents of ``usepackages.txt`` and ``newcommands.txt``, are placed directly below the ``\documentclass`` line.
+- Any ``\bibliography{...}`` line is replaced by a single ``\bibliography{...}`` line that lists every ``.bib`` file in the manuscript folder, placed directly above ``\end{document}``. Lines such as ``\bibliographystyle{...}`` are kept.
+
+Add a new journal template
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+#. Fork and clone `scikit-package-manuscript <https://github.com/scikit-package/scikit-package-manuscript>`_, then create a new branch from ``main``, e.g. ``git checkout -b <journal-name>``.
+
+#. Create a folder ``templates/<journal-name>``. Use a short lowercase name with hyphens, e.g. ``phil-trans-a``. This name is what users will see in the ``journal_template`` prompt.
+
+#. Copy the journal's LaTeX files (``.cls``, ``.sty``, ``.bst``, logos, etc.) into ``templates/<journal-name>``.
+
+#. Add the main LaTeX file and name it ``manuscript.tex``. If the journal calls its example file something else, e.g. ``template.tex``, rename it. ``manuscript.tex`` must contain a ``\documentclass`` line and an ``\end{document}`` line. Put a ``\bibliography{...}`` line and the journal's ``\bibliographystyle{...}`` line where the reference list should appear. We recommend copying ``rebuttal.tex`` and ``supplementary-information.tex`` from ``templates/article`` as well, so that every template provides the same set of files.
+
+#. Remove files that should not be in every new manuscript, such as LaTeX build files (``.aux``, ``.log``, ``.out``, ``.bbl``) and the compiled PDF of the example. Avoid generic file names like ``newcommands.txt`` or ``usepackages.txt``, because a file with the same name in a user's LaTeX repository makes ``package create manuscript`` stop with a ``FileExistsError``.
+
+#. Add the template name to the ``journal_template`` list in ``cookiecutter.json`` at the top level of the repository. The first entry in the list is the default.
+
+   .. code-block:: json
+
+      "journal_template": ["article", "iucr", "revtex", "phil-trans-a", "<journal-name>"],
+
+#. Add a news item under ``news/``, e.g. ``* Add <journal name> template.`` under ``**Added:**``. See :ref:`news-item-practice` for more information.
+
+#. Test the template before making a PR. Push your branch to your fork, then run ``cookiecutter`` on that branch from an empty folder.
+
+   .. code-block:: bash
+
+      git push origin <journal-name>
+      mkdir ~/test-manuscripts
+      cd ~/test-manuscripts
+      cookiecutter https://github.com/<your-username>/scikit-package-manuscript --checkout <journal-name>
+
+   Choose ``<journal-name>`` for ``journal_template``. If ``cookiecutter`` asks whether to delete and re-download the existing copy of the template, answer ``yes``. Then compile ``manuscript.tex`` in the new folder, e.g. with ``pdflatex`` and ``bibtex``, or by uploading the folder to Overleaf, and check the PDF.
+
+   .. note::
+
+      Running ``package create manuscript`` will not show your new template yet. It always uses the latest release of ``scikit-package-manuscript`` (see below). Running ``cookiecutter`` on a local folder does not work either, because the template files are read from the copy of the repository that ``cookiecutter`` downloads into ``~/.cookiecutters/scikit-package-manuscript``.
+
+#. Create a PR to the ``main`` branch of ``scikit-package-manuscript``.
+
+Make the new template available in ``package create manuscript``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``package create manuscript`` uses the latest GitHub release of ``scikit-package-manuscript``, not its ``main`` branch. A merged template therefore appears only after a maintainer makes a new release:
+
+#. Merge the PR, then run ``git checkout main && git pull upstream main``.
+
+#. Tag the latest commit on ``main`` with the next version and push the tag, e.g.
+
+   .. code-block:: bash
+
+      git tag 0.3.2
+      git push upstream 0.3.2
+
+   The tag must be on the latest commit of ``main``. The release workflow updates ``CHANGELOG.rst`` from the news items and creates the GitHub release. See :ref:`release-pypi-github` for more information. ``scikit-package-manuscript`` is released on GitHub only, not on PyPI.
+
+#. Once the release appears at https://github.com/scikit-package/scikit-package-manuscript/releases, run ``package create manuscript`` and confirm that ``<journal-name>`` is offered in the ``journal_template`` prompt.
