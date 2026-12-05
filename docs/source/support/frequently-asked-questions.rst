@@ -987,8 +987,9 @@ Testing a code change
 Testing a template change
 """""""""""""""""""""""""
 
-``package create public`` always uses the released template from GitHub, so it
-will not see your edits. Use ``cookiecutter`` on your local repository instead.
+By default, ``package create public`` uses the latest released template from
+GitHub, so it will not see your edits. Use the ``-e`` (``--editable``) option to
+point it at your local repository instead.
 
 #. Install your local ``scikit-package`` in editable mode, as in step 1 of
    `Testing a code change`_.
@@ -1004,12 +1005,13 @@ will not see your edits. Use ``cookiecutter`` on your local repository instead.
 
    .. code-block:: bash
 
-       cookiecutter path/to/local/scikit-package
+       package create -e path/to/local/scikit-package public
 
-   Press Enter to accept each default answer.
+   Put ``-e <path>`` before ``public``. Press Enter to accept each default answer.
 
-#. Open the new ``diffpy.my-project`` folder and check that the files you edited
-   in the template look the way you expect.
+#. Open the new project folder (``diffpy.my-project`` if you kept the default
+   project name) and check that the files you edited in the template look the
+   way you expect.
 
 #. Delete the test folder when you are done,
 
@@ -1020,8 +1022,9 @@ will not see your edits. Use ``cookiecutter`` on your local repository instead.
 
 .. note::
 
-   This builds the project with ``cookiecutter`` directly, so it does not use
-   your ``~/.skpkgrc`` settings.
+   ``-e`` uses your local template exactly as it is on disk, including any
+   uncommitted edits, and still applies your ``~/.skpkgrc`` settings. It works
+   with ``package create public`` and ``package create manuscript``.
 
 When should we expect different Python versions to be supported in the GitHub workflows?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
