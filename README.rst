@@ -142,6 +142,11 @@ This installs every dependency from conda-forge and uses ``pip`` only to
 link your local source code into the environment, so nothing is
 downloaded from PyPI.
 
+To test local changes to the code or the template, see
+`How do I test changes I've made to scikit-package locally?
+<https://scikit-package.github.io/scikit-package/support/frequently-asked-questions.html#faq-test-local-edits>`_
+in the FAQ.
+
 To ensure code quality and to prevent accidental commits into the default branch, please set up the use of our pre-commit
 hooks.
 
