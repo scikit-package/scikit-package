@@ -78,9 +78,9 @@ Start pre-release
 Full release after pre-release
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-#. In your terminal, run ``git checkout main && git pull upstream main`` to sync with the main branch.
+#. Make sure all pull requests for the release are merged. Then, in your terminal, run ``git checkout main && git pull upstream main`` to sync with the main branch.
 
-#. Run the following:
+#. Run the following. The tag must be on the latest commit of ``main``, not on a feature branch, because the release workflow commits the updated ``CHANGELOG.rst`` to ``main``. The workflow stops with an error if the tag is anywhere else.
 
    .. code-block:: bash
 
