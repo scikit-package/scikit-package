@@ -104,6 +104,12 @@ def _add_broadcast_args(p):
 def setup_subparsers(parser):
     # "create" subparser
     parser_create = parser.add_parser("create", help="Create a new package")
+    parser_create.add_argument(
+        "-e",
+        "--editable",
+        metavar="PATH",
+        help="Use a local template at PATH (public and manuscript only).",
+    )
     subparsers_create = parser_create.add_subparsers(
         dest="subcommand", required=True
     )
@@ -253,6 +259,7 @@ def main():
     >>> package create workspace
     >>> package create system
     >>> package create public
+    >>> package create -e path/to/local/template public
     >>> package create manuscript
     >>> package create conda-forge
     >>> package add news -a -m "Add awesome news item."
