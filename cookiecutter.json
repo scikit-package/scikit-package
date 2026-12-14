@@ -6,6 +6,8 @@
   "__validate_maintainers": "{% if cookiecutter.maintainers is defined %}{{ cookiecutter.maintainers | validate_contact_pair('maintainers') }}{% endif %}",
   "authorized_maintainer_github_username": "sbillinge",
   "__validate_authorized_maintainer_github_username": "{% if cookiecutter.authorized_maintainer_github_username is defined %}{{ cookiecutter.authorized_maintainer_github_username | validate_single_github_username }}{% endif %}",
+  "security_contact": "{{ cookiecutter.maintainers | default_security_contact(cookiecutter.authors) }}",
+  "__security_contact": "{{ cookiecutter.security_contact | format_security_contact }}",
   "project_name": "diffpy.my-project",
   "__prompts__": {
     "contributors": "contributors, comma-separated (\"and contributors to the project\" is added automatically)"

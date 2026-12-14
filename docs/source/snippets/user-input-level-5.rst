@@ -14,6 +14,9 @@
         - The single GitHub username authorized to publish releases, even if the project has multiple maintainers.
           Enter one username without ``@``, spaces, commas, or semicolons.
           e.g., sbillinge
+      * - security_contact
+        - The name and email address published in ``SECURITY.md``. Defaults to the first maintainer with an email address, then the first author with one.
+          e.g., Jane Smith <security@example.org>
       * - contributors
         - Individuals or groups contributing to the project, separated by commas. Defaults to the author names. ``and contributors to the project`` is added to the end automatically, so do not type it yourself.
           e.g., Sangjoon Lee, Simon Billinge

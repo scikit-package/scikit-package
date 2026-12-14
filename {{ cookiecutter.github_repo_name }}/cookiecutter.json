@@ -3,6 +3,7 @@
   "authors": "{{ (cookiecutter.authors | tojson)[1:-1] }}",
   "maintainers": "{{ (cookiecutter.maintainers | tojson)[1:-1] }}",
   "authorized_maintainer_github_username": "{{ cookiecutter.authorized_maintainer_github_username }}",
+  "security_contact": "{{ (cookiecutter.security_contact | tojson)[1:-1] }}",
   "contributors": "{{ cookiecutter.contributors }}",
   "project_name": "{{ cookiecutter.project_name }}",
   "license_holders": "{{ cookiecutter.license_holders }}",
