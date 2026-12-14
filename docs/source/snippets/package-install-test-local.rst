@@ -2,10 +2,7 @@
 
     .. code-block:: bash
 
-        conda create -n my-package-env python=3.14 \
-            pip setuptools setuptools-git-versioning \
-            --file requirements/conda.txt \
-            --file requirements/tests.txt
+        conda create -n my-package-env python=3.14 pip setuptools setuptools-git-versioning --file requirements/conda.txt --file requirements/tests.txt
 
     .. note::
 

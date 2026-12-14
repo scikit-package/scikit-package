@@ -243,7 +243,7 @@ Run code after setting PYTHONPATH
 
 Before running code, you need to set the ``PYTHONPATH`` environment variable to the current working directory.
 
-#. Type ``pwd`` in your command-line tool to see the present working directory.
+#. Type ``pwd`` (``cd`` in Windows Command Prompt) to see the present working directory.
 
      .. code-block:: bash
 
@@ -251,15 +251,18 @@ Before running code, you need to set the ``PYTHONPATH`` environment variable to 
 
      For a macOS user, it will print something like ``/Users/imac/dev/data-analysis-projects``.
 
-#. Replace ``<path-to-your-workspace-folder>`` with the output of ``pwd`` in the command below:
+#. Replace ``<path-to-your-workspace-folder>`` with the path above in the command for your shell:
 
      .. code-block:: bash
 
           # For macOS/Linux/Git for Windows user
           export PYTHONPATH="${PYTHONPATH}:<path-to-your-workspace-folder>"
 
-          # For Windows (Powershell) user
-          env:PYTHONPATH = "$env:PYTHONPATH;<path-to-your-workspace-folder>"
+          # For Windows PowerShell
+          $env:PYTHONPATH = "$env:PYTHONPATH;<path-to-your-workspace-folder>"
+
+          # For Windows Command Prompt
+          set "PYTHONPATH=%PYTHONPATH%;<path-to-your-workspace-folder>"
 
 #. Install the dependencies:
 
@@ -272,7 +275,7 @@ Before running code, you need to set the ``PYTHONPATH`` environment variable to 
 
           The ``requirements.txt`` file contains the list of dependencies required for your project. In this case, it includes ``numpy`` and ``pytest``. You can add more for your project as needed.
 
-#. Run the code in ``proj_one/proj_one_code.py``:
+#. Run the code in ``proj-one/proj_one_code.py``:
 
      .. code-block:: bash
 
