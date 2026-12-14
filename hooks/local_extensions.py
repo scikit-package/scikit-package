@@ -39,6 +39,12 @@ class people_contact_info_Extension(Extension):
         environment.filters["validate_single_github_username"] = (
             self.validate_single_github_username
         )
+        environment.filters["default_security_contact"] = (
+            self.default_security_contact
+        )
+        environment.filters["format_security_contact"] = (
+            self.format_security_contact
+        )
 
     def expand_to_dict_with_email(self, contacts):
         """Expand names and emails to a list of dicts."""
@@ -95,3 +101,26 @@ class people_contact_info_Extension(Extension):
                 "or semicolons."
             )
         return ""
+
+    def default_security_contact(self, maintainers, authors):
+        """Prefer the first maintainer with an email, then an author."""
+        for contacts in (maintainers, authors):
+            for name, email in zip(*_split_contacts(contacts)):
+                if email:
+                    return f"{name} <{email}>"
+        return ""
+
+    def format_security_contact(self, contact):
+        """Check the security contact before rendering the policy."""
+        if not contact:
+            return ""
+        try:
+            names, emails = _split_contacts(contact)
+            if len(names) == 1 and emails[0]:
+                return f"{names[0]} <{emails[0]}>"
+        except KeyError:
+            pass
+        raise ClickException(
+            "security_contact: Enter one name and email address, "
+            "e.g., Jane Smith <security@example.org>."
+        )

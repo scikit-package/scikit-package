@@ -36,7 +36,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
         ),
         # C3: Enter multiple GitHub usernames.
         # Expected: Raise ClickException at the release username prompt,
-        # before asking for the project name or creating an output directory.
+        # before asking for the security contact or creating a directory.
         pytest.param(
             {"authorized_maintainer_github_username": "alice, bob"},
             "authorized_maintainer_github_username",
@@ -44,6 +44,24 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
             "one GitHub username, without @, spaces, commas, "
             "or semicolons.",
             id="multiple-release-usernames",
+        ),
+        # C4: Enter a security contact without an email address.
+        # Expected: Stop at the contact before asking for the project name.
+        pytest.param(
+            {"security_contact": "Alice"},
+            "security_contact",
+            "security_contact: Enter one name and email address, "
+            "e.g., Jane Smith <security@example.org>.",
+            id="missing-security-email",
+        ),
+        # C5: Enter a malformed security email.
+        # Expected: Stop at the contact without creating a project.
+        pytest.param(
+            {"security_contact": "Alice <alice@>"},
+            "security_contact",
+            "security_contact: Enter one name and email address, "
+            "e.g., Jane Smith <security@example.org>.",
+            id="invalid-security-email",
         ),
     ],
 )
@@ -172,3 +190,67 @@ def test_valid_answers_generate_project_settings(
         (expected_project / "CODE-OF-CONDUCT.rst").read_text().split()
     )
     assert expected_enforcement in actual_enforcement
+
+
+@pytest.mark.parametrize(
+    "settings, expected_contact",
+    [
+        # C1: The first maintainer has no email address.
+        # Expected: Use the next maintainer with an email before any author.
+        pytest.param(
+            {"maintainers": "Alice; Bob bob@example.org"},
+            "Bob <bob@example.org>",
+            id="first-reachable-maintainer",
+        ),
+        # C2: No maintainer has an email address.
+        # Expected: Use the first author with an email address.
+        pytest.param(
+            {"maintainers": "Bob"},
+            "Alice <alice@example.org>",
+            id="author-fallback",
+        ),
+        # C3: Specify a separate contact for vulnerability reports.
+        # Expected: Publish and save the override, including the quotes.
+        pytest.param(
+            {"security_contact": 'Team "Blue" <security@example.org>'},
+            'Team "Blue" <security@example.org>',
+            id="custom-security-contact",
+        ),
+        # C4: No one supplies an email address.
+        # Expected: Keep reporting instructions without an empty address.
+        pytest.param(
+            {"authors": "Alice", "maintainers": "Bob"},
+            "",
+            id="no-security-email",
+        ),
+    ],
+)
+def test_generated_security_policy(settings, expected_contact, tmp_path):
+    project = Path(
+        cookiecutter(
+            str(REPO_ROOT),
+            no_input=True,
+            extra_context={
+                "authors": "Alice <alice@example.org>",
+                "project_name": "example-package",
+                "github_username_or_orgname": "example-org",
+                "github_repo_name": "example-repo",
+                **settings,
+            },
+            output_dir=str(tmp_path),
+            default_config={"replay_dir": str(tmp_path / "replay")},
+            accept_hooks=False,
+        )
+    )
+    actual_policy = (project / "SECURITY.md").read_text(encoding="utf-8")
+    saved_settings = json.loads(
+        (project / "cookiecutter.json").read_text(encoding="utf-8")
+    )
+    expected_url = (
+        "https://github.com/example-org/example-repo/security/advisories/new"
+    )
+    expected_recipient = expected_contact or "the maintainers"
+    assert expected_url in actual_policy
+    assert "`example-package`" in actual_policy
+    assert f"contact {expected_recipient}" in actual_policy
+    assert saved_settings["security_contact"] == expected_contact
