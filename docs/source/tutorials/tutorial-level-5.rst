@@ -47,6 +47,8 @@ Create a new project with ``scikit-package``
 
 #. Now type ``ls`` to check a new folder has been created.
 
+    The generated ``AGENTS.md`` contains development and testing instructions. If your coding assistant does not load it automatically, ask it to read this file.
+
 Install your package locally
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

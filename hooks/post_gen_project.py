@@ -34,6 +34,10 @@ def update_package(
     old_project_dir = Path().cwd().parents[0]
     current_project_dir = old_project_dir / github_repo_name
     copy_all_files(old_project_dir, current_project_dir, exists_ok=True)
+    # Keep project-specific instructions when the template supplies defaults.
+    instructions = old_project_dir / "AGENTS.md"
+    if instructions.is_file():
+        shutil.copy(instructions, current_project_dir)
     # remove example files
     example_files_not_in_src = [
         f"docs/source/api/{package_dir_name}.example_package.rst",
