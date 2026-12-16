@@ -4,7 +4,11 @@ from pathlib import Path
 
 import pytest
 
-from scikit_package.utils.io import copy_all_files, get_config_path_value
+from scikit_package.utils.io import (
+    copy_all_files,
+    get_config_cmd,
+    get_config_path_value,
+)
 
 
 @pytest.mark.parametrize(
@@ -30,6 +34,68 @@ def test_get_config_path_value(
     assert (
         get_config_path_value("feedstock_path", config_path) == expected_path
     )
+
+
+@pytest.mark.parametrize(
+    "saved_settings, expected_config_cmd",
+    [
+        # Build the cookiecutter arguments from the settings saved in the
+        # cookiecutter.json of a project.
+        # C1: text settings, expect one key=value argument for each.
+        pytest.param(
+            {"project_name": "my-package", "authors": "Zoë <z@example.org>"},
+            ["project_name=my-package", "authors=Zoë <z@example.org>"],
+            id="text-settings",
+        ),
+        # C2: saved supported Python versions, expect them to be left out,
+        #   so that the prompts show the versions of the current template.
+        pytest.param(
+            {
+                "project_name": "my-package",
+                "minimum_supported_python_version": "3.12",
+                "maximum_supported_python_version": "3.14",
+            },
+            ["project_name=my-package"],
+            id="python-versions-left-out",
+        ),
+        # C3: a setting saved as a list of choices, expect it to be left
+        #   out.
+        pytest.param(
+            {"project_name": "my-package", "choices": ["No", "Yes"]},
+            ["project_name=my-package"],
+            id="list-left-out",
+        ),
+    ],
+)
+def test_get_config_cmd(saved_settings, expected_config_cmd, tmp_path):
+    proj_config_file = tmp_path / "cookiecutter.json"
+    proj_config_file.write_text(json.dumps(saved_settings), encoding="utf-8")
+    missing_config_file = tmp_path / ".skpkgrc"
+
+    actual_config_cmd = get_config_cmd(missing_config_file, proj_config_file)
+
+    assert actual_config_cmd == expected_config_cmd
+
+
+def test_get_config_cmd_says_python_versions_are_not_used(tmp_path, capsys):
+    # C1: saved settings that hold a supported Python version, expect a
+    #   message that it is not used and what the user can do.
+    proj_config_file = tmp_path / "cookiecutter.json"
+    proj_config_file.write_text(
+        json.dumps({"minimum_supported_python_version": "3.12"}),
+        encoding="utf-8",
+    )
+
+    get_config_cmd(tmp_path / ".skpkgrc", proj_config_file)
+
+    actual_message = capsys.readouterr().out
+    expected_message = (
+        "> The supported Python versions saved in cookiecutter.json are not "
+        "used. The prompts show the current default versions. Please press "
+        "Enter to accept them, or type the versions that your package "
+        "needs.\n"
+    )
+    assert actual_message == expected_message
 
 
 # C1: Source dir and target dir exist. Some files exist in target have the

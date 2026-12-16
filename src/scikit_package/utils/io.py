@@ -18,6 +18,13 @@ config_file = Path(config_file).expanduser()
 SKPKG_PROJ_CONFIG_FILE = "cookiecutter.json"
 proj_config_file = Path(SKPKG_PROJ_CONFIG_FILE).expanduser()
 
+# The supported Python versions move with time, so they come from the
+# template and not from the settings saved in the project.
+PYTHON_VERSION_SETTINGS = (
+    "minimum_supported_python_version",
+    "maximum_supported_python_version",
+)
+
 
 def read_file(path):
     with open(path, "r", encoding="utf-8") as f:
@@ -156,6 +163,27 @@ def get_latest_release_tag(owner, repo):
 
 
 def get_config_cmd(config_file=config_file, proj_config_file=proj_config_file):
+    """Return the cookiecutter arguments for the saved settings.
+
+    The settings saved in the project become the default answers to the
+    prompts. The supported Python versions are left out, so that the
+    prompts show the versions of the current template and a package
+    moves to them when it is updated.
+
+    Parameters
+    ----------
+    config_file : Path
+        The path to the user configuration file, ``~/.skpkgrc`` by
+        default.
+    proj_config_file : Path
+        The path to the settings saved in the project,
+        ``cookiecutter.json`` by default.
+
+    Returns
+    -------
+    list of str
+        The arguments to add to the cookiecutter command.
+    """
     config_cmd = []
     if config_file.exists():
         config_cmd.extend(["--config-file", str(config_file)])
@@ -163,9 +191,16 @@ def get_config_cmd(config_file=config_file, proj_config_file=proj_config_file):
         extra_context = read_skpkg_config(proj_config_file)
         extra_context_cmd = []
         for key, value in extra_context.items():
-            if isinstance(value, list):
+            if isinstance(value, list) or key in PYTHON_VERSION_SETTINGS:
                 continue
             cmd = key + "=" + value
             extra_context_cmd.append(cmd)
         config_cmd.extend(extra_context_cmd)
+        if any(key in extra_context for key in PYTHON_VERSION_SETTINGS):
+            print(
+                "> The supported Python versions saved in "
+                f"{proj_config_file.name} are not used. The prompts show "
+                "the current default versions. Please press Enter to "
+                "accept them, or type the versions that your package needs."
+            )
     return config_cmd

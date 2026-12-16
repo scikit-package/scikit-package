@@ -23,6 +23,11 @@ WORKFLOW_INPUT = {
     "VERSION": RELEASE_SCRIPTS_VERSION,
 }
 
+# The default supported Python versions. Keep them the same as the defaults
+# in cookiecutter.json.
+DEFAULT_MIN_PYTHON_VERSION = "3.13"
+DEFAULT_MAX_PYTHON_VERSION = "3.15"
+
 
 def resolve_namespace_package_name(
     package_name="{{ cookiecutter.package_dir_name }}",
@@ -310,14 +315,11 @@ def main():
     )
 
     # Dynamically check if the user has selected a non-default Python version
-    max_python_version = "3.14"
-    min_pyhton_version = "3.12"
-
     if (
         "{{ cookiecutter.minimum_supported_python_version }}"
-        != min_pyhton_version
+        != DEFAULT_MIN_PYTHON_VERSION
         or "{{ cookiecutter.maximum_supported_python_version }}"
-        != max_python_version
+        != DEFAULT_MAX_PYTHON_VERSION
     ):
         print(
             "ACTION REQUIRED (non-default Python versions): You've entered Python versions outside of the default according to "
