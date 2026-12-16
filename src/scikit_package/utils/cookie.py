@@ -260,14 +260,11 @@ def _adapt_project_config(settings, template):
     username = "authorized_maintainer_github_username"
     if not {SCHEMA_KEY, "authors", "maintainers", username} <= template.keys():
         return
-
     old_logins = ("maintainer_github_username", "maintainer_github_usernames")
     if settings.keys().isdisjoint(
         ("maintainer_name", "maintainer_names", "author_names", *old_logins)
     ):
         return
-
-    # Leave conflicting keys for the unsupported-field check below.
     for field, names, emails in (
         ("authors", "author_names", "author_emails"),
         ("maintainers", "maintainer_names", "maintainer_emails"),
@@ -275,10 +272,8 @@ def _adapt_project_config(settings, template):
     ):
         if names in settings and field not in settings:
             settings[field] = _pair_contacts(settings, names, emails)
-    # The original template used the sole maintainer for both roles.
     if "maintainers" in settings:
         settings.setdefault("authors", settings["maintainers"])
-
     for key in old_logins:
         if key in settings and username not in settings:
             settings[username] = settings.pop(key)
