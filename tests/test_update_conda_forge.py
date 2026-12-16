@@ -241,3 +241,65 @@ def test_update_package(user_filesystem, mocker):
     # check that example files are removed
     for file_path in example_file_paths:
         assert not file_path.exists()
+
+
+@pytest.mark.parametrize(
+    "old_agent_files, expected_claude_md",
+    [
+        # Test the agent instruction files after update_package, where the
+        # template supplies AGENTS.md and a CLAUDE.md that imports it
+        # C1: No CLAUDE.md in the old project, expect the template CLAUDE.md
+        pytest.param({}, "@AGENTS.md\n", id="no-old-claude-md"),
+        pytest.param(  # C2: Old CLAUDE.md lacks the import, expect it added
+            {"CLAUDE.md": "Use tabs.\n"},
+            "@AGENTS.md\n\nUse tabs.\n",
+            id="import-added",
+        ),
+        pytest.param(  # C3: Old CLAUDE.md has the import, expect no change
+            {"CLAUDE.md": "Use tabs.\n\n@AGENTS.md\n"},
+            "Use tabs.\n\n@AGENTS.md\n",
+            id="import-present",
+        ),
+        pytest.param(  # C4: Old AGENTS.md too, expect the template AGENTS.md
+            {"AGENTS.md": "Old standards.\n", "CLAUDE.md": "Use tabs.\n"},
+            "@AGENTS.md\n\nUse tabs.\n",
+            id="old-agents-md-replaced",
+        ),
+    ],
+)
+def test_update_package_agent_instructions(
+    old_agent_files, expected_claude_md, tmp_path, mocker
+):
+    spec = importlib.util.spec_from_file_location(
+        "post_gen_project",
+        Path(__file__).parents[1] / "hooks" / "post_gen_project.py",
+    )
+    post_gen_project = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(post_gen_project)
+    old_package_dir = tmp_path / "my_package"
+    new_package_dir = old_package_dir / "my_package"
+    new_package_files = {
+        "AGENTS.md": "New standards.\n",
+        "CLAUDE.md": "@AGENTS.md\n",
+        "docs/source/api/my_package.example_package.rst": "",
+        "docs/source/getting-started.rst": "",
+        "tests/test_functions.py": "",
+        "docs/source/img/scikit-package-logo-text.png": "",
+        "docs/source/snippets/example-table.rst": "",
+        "src/my_package/functions.py": "",
+    }
+    for file_name, file_content in new_package_files.items():
+        file_path = new_package_dir / file_name
+        file_path.parent.mkdir(parents=True, exist_ok=True)
+        file_path.write_text(file_content)
+    for file_name, file_content in old_agent_files.items():
+        (old_package_dir / file_name).write_text(file_content)
+    mocker.patch("pathlib.Path.cwd", return_value=new_package_dir)
+    post_gen_project.update_package(
+        github_repo_name="my_package", package_dir_name="my_package"
+    )
+    actual_claude_md = (new_package_dir / "CLAUDE.md").read_text()
+    actual_agents_md = (new_package_dir / "AGENTS.md").read_text()
+    expected_agents_md = "New standards.\n"
+    assert actual_claude_md == expected_claude_md
+    assert actual_agents_md == expected_agents_md

@@ -47,7 +47,7 @@ Create a new project with ``scikit-package``
 
 #. Now type ``ls`` to check a new folder has been created.
 
-    The generated ``AGENTS.md`` contains development and testing instructions. If your coding assistant does not load it automatically, ask it to read this file.
+    The new folder contains ``AGENTS.md``, which gives coding agents the group standards, and ``CLAUDE.md``, which makes Claude Code load ``AGENTS.md``. Add the instructions that apply only to your project to ``CLAUDE.md``. ``package update`` replaces ``AGENTS.md`` with the latest version and keeps your ``CLAUDE.md``. If your coding agent does not load ``AGENTS.md`` automatically, ask it to read the file.
 
 Install your package locally
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^

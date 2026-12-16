@@ -10,6 +10,11 @@ summarized below, for code, tests, documentation, commits and pull requests.
 Where the existing code in this project does something different, follow the
 existing code and say so.
 
+This file comes from the scikit-package template and `package update`
+replaces it. Instructions that apply only to this project are in `CLAUDE.md`,
+which imports this file. Read `CLAUDE.md` if it is not already in your
+context.
+
 ## Ground rules
 
 - Work on a branch, never on `main`. The pre-commit hooks reject commits to
