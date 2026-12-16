@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Example 2. Create your first Level 5 public package &mdash; scikit-package 0.3.1 documentation</title>
+  <title>Example 2. Create your first Level 5 public package &mdash; scikit-package 0.4.0rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5869b996"></script>
+      <script src="../_static/documentation_options.js?v=2c570b0a"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -132,7 +132,7 @@ $<span class="w"> </span>package<span class="w"> </span>create<span class="w"> <
 <p>We show the responses of <strong>Sir Lancelot</strong> to the <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> prompts below. As described in Example 1, he followed group practice and located the empty project under <code class="docutils literal notranslate"><span class="pre">∼/dev</span></code>. The text in parentheses are the default values supplied by <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code>. These can be user-configured but in the example we show the <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> defaults. Where there is no response <strong>Sir Lancelot</strong> simply hit the “Enter” key to accept the default value:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">[</span><span class="m">1</span>/16<span class="o">]</span><span class="w"> </span>maintainer_name<span class="w"> </span><span class="o">(</span>Simon<span class="w"> </span>Billinge<span class="o">)</span>:<span class="w"> </span>Sir<span class="w"> </span>Lancelot
 <span class="o">[</span><span class="m">2</span>/16<span class="o">]</span><span class="w"> </span>maintainer_email<span class="w"> </span><span class="o">(</span>sbillinge@ucsb.edu<span class="o">)</span>:<span class="w"> </span>sirlancelotbrave@montypy.com
-<span class="o">[</span><span class="m">3</span>/16<span class="o">]</span><span class="w"> </span>maintainer_github_username<span class="w"> </span><span class="o">(</span>sbillinge<span class="o">)</span>:<span class="w"> </span>sirlancelotbrave
+<span class="o">[</span><span class="m">3</span>/16<span class="o">]</span><span class="w"> </span>authorized_maintainer_github_username<span class="w"> </span><span class="o">(</span>sbillinge<span class="o">)</span>:<span class="w"> </span>sirlancelotbrave
 <span class="o">[</span><span class="m">4</span>/16<span class="o">]</span><span class="w"> </span>contributors<span class="w"> </span><span class="o">(</span>Sangjoon<span class="w"> </span>Lee,<span class="w"> </span>Simon<span class="w"> </span>Billinge,<span class="w"> </span>Billinge<span class="w"> </span>Group<span class="w"> </span>members<span class="o">)</span>:
 <span class="w">    </span>Sir<span class="w"> </span>Lancelot,<span class="w"> </span>Sir<span class="w"> </span>Robin,<span class="w"> </span>King<span class="w"> </span>Arthur
 <span class="o">[</span><span class="m">5</span>/16<span class="o">]</span><span class="w"> </span>project_name<span class="w"> </span><span class="o">(</span>diffpy.my-project<span class="o">)</span>:<span class="w"> </span>montypy
@@ -144,8 +144,8 @@ $<span class="w"> </span>package<span class="w"> </span>create<span class="w"> <
 <span class="o">[</span><span class="m">11</span>/16<span class="o">]</span><span class="w"> </span>project_short_description<span class="w"> </span><span class="o">(</span>Python<span class="w"> </span>package<span class="w"> </span><span class="k">for</span><span class="w"> </span>doing<span class="w"> </span>science.<span class="o">)</span>:<span class="w"> </span>A
 <span class="w">    </span>Python<span class="w"> </span>package<span class="w"> </span><span class="k">for</span><span class="w"> </span>the<span class="w"> </span>the<span class="w"> </span>Knights<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Round<span class="w"> </span>Table.
 <span class="o">[</span><span class="m">12</span>/16<span class="o">]</span><span class="w"> </span>project_keywords<span class="w"> </span><span class="o">(</span>diffraction,<span class="w"> </span>PDF,<span class="w"> </span>X-ray,<span class="w"> </span>neutron<span class="o">)</span>:<span class="w"> </span>knights,<span class="w"> </span>castle,<span class="w"> </span>Monty,<span class="w"> </span>Python
-<span class="o">[</span><span class="m">13</span>/16<span class="o">]</span><span class="w"> </span>minimum_supported_python_version<span class="w"> </span><span class="o">(</span><span class="m">3</span>.12<span class="o">)</span>:
-<span class="o">[</span><span class="m">14</span>/16<span class="o">]</span><span class="w"> </span>maximum_supported_python_version<span class="w"> </span><span class="o">(</span><span class="m">3</span>.14<span class="o">)</span>:
+<span class="o">[</span><span class="m">13</span>/16<span class="o">]</span><span class="w"> </span>minimum_supported_python_version<span class="w"> </span><span class="o">(</span><span class="m">3</span>.13<span class="o">)</span>:
+<span class="o">[</span><span class="m">14</span>/16<span class="o">]</span><span class="w"> </span>maximum_supported_python_version<span class="w"> </span><span class="o">(</span><span class="m">3</span>.15<span class="o">)</span>:
 <span class="o">[</span><span class="m">15</span>/16<span class="o">]</span><span class="w"> </span>Select<span class="w"> </span>project_needs_c_code_compiled
 <span class="m">1</span><span class="w"> </span>-<span class="w"> </span>No
 <span class="m">2</span><span class="w"> </span>-<span class="w"> </span>Yes
@@ -174,7 +174,7 @@ Choose<span class="w"> </span>from<span class="w"> </span><span class="o">[</spa
 <span class="w">            </span><span class="p">|</span>--<span class="w"> </span>workflows
 <span class="w">                </span><span class="p">|</span>--<span class="w"> </span>build-wheel-release-upload.yml
 <span class="w">                </span><span class="p">|</span>--<span class="w"> </span>check-news-item.yml
-<span class="w">                </span><span class="p">|</span>--<span class="w"> </span>matrix-and-codecov-on-merge-to-main.yml
+<span class="w">                </span><span class="p">|</span>--<span class="w"> </span>matrix-and-codecov.yml
 <span class="w">                </span><span class="p">|</span>--<span class="w"> </span>publish-docs-on-release.yml
 <span class="w">                </span><span class="p">|</span>--<span class="w"> </span>tests-on-pr.yml
 <span class="w">        </span><span class="p">|</span>--<span class="w"> </span>.gitignore
@@ -287,7 +287,7 @@ $<span class="w"> </span>git<span class="w"> </span>pull<span class="w"> </span>
 <p>In <strong>Sir Robin</strong>’s branch he starts by defining a <code class="docutils literal notranslate"><span class="pre">test_bucket()</span></code> test function in test <code class="docutils literal notranslate"><span class="pre">utils.py</span></code>, and defining an empty function <code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">bucket()</span></code>: in the <code class="docutils literal notranslate"><span class="pre">utils.py</span></code> module. <strong>Sir Robin</strong> then stages and commits the changes using the commands below:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>tests
 $<span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>src/montypy/
-$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;feat: tests and function signature for bucket()&quot;</span>
+$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"feat: tests and function signature for bucket()"</span>
 </pre></div>
 </div>
 <p>We recommend that contributors share code with maintainers as early as possible in the process, allowing for rapid, early feedback. In the example, <strong>Sir Robin</strong> does this by creating a “Pull request”, or PR, on the upstream repository in order to solicit the feedback. To accomplish this <strong>Sir Robin</strong> first must push the new branch with the local changes to his GitHub repository:</p>
@@ -309,7 +309,7 @@ $<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </spa
 <p>News items are mostly user-facing information so at each release users can see what has been added, fixed and so on, and can be written with this in mind.</p>
 <p><strong>Sir Robin</strong> then adds and commits the news file:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>news/meaning.rst
-$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;chore: news&quot;</span>
+$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"chore: news"</span>
 </pre></div>
 </div>
 <p>We note that it is possible to tag a PR as being a draft to let the maintainer know that the PR is there for feedback but is not finished and not ready to be merged.</p>
@@ -364,7 +364,7 @@ $<span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>
 </div>
 <p>with exactly this format (included dashes and dots).</p>
 <p>The default release obtained by typing pip install montypy remains as the existing release, but the pre-release can be installed in a test environment by explicitly specifying the release number, <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">montypy==0.1.0-rc.0</span></code> If needed, a second rc release with some problems fixed would be numbered <code class="docutils literal notranslate"><span class="pre">0.1.0-rc.1</span></code>, and so on.</p>
-<p>Whether it is a release-candidate or a full release, the GitHub tag pushed to the upstream repository triggers a series of GitHub workflows, including a check to verify whether the user executing the tag is authorized. When the package was created, <strong>Sir Lancelot</strong> entered sirlancelotbrave in response to the <code class="docutils literal notranslate"><span class="pre">maintainer_github_username</span></code> prompt. The <code class="docutils literal notranslate"><span class="pre">maintainer_github_username</span></code> specified person (this can be updated manually in the workflows) is the only GitHub user authorized to run this release workflow. Otherwise, the workflow will fail and the release process will not proceed. This ensures that only an authorized person can release the code. Once the workflow succeeds, it will then create a new pre-release/release on GitHub and publish the package to PyPI.</p>
+<p>Whether it is a release-candidate or a full release, the GitHub tag pushed to the upstream repository triggers a series of GitHub workflows, including a check to verify whether the user executing the tag is authorized. When the package was created, <strong>Sir Lancelot</strong> entered sirlancelotbrave in response to the <code class="docutils literal notranslate"><span class="pre">authorized_maintainer_github_username</span></code> prompt. This value is written to the <code class="docutils literal notranslate"><span class="pre">authorized_maintainer_github_username</span></code> workflow input, which identifies the only GitHub user authorized to run this release workflow and can be updated manually. Otherwise, the workflow will fail and the release process will not proceed. This ensures that only an authorized person can release the code. Once the workflow succeeds, it will then create a new pre-release/release on GitHub and publish the package to PyPI.</p>
 <p>We recommend to also make packages available on conda-forge which can host not just python and has powerful methods for checking the dependency tree of all packages. For hints for how to do this please visit <a class="reference internal" href="../release-guides/pypi-github.html#release-pypi-github"><span class="std std-ref">Publish on GitHub and to PyPI</span></a>.</p>
 <p>After verifying the package is available and functional, <strong>Sir Robin</strong> who created the GitHub Release issue, can close it which then completes the release lifecycle for the version.</p>
 </section>

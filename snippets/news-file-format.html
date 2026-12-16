@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Why do I need a news file for each PR? &mdash; scikit-package 0.3.1 documentation</title>
+  <title>Why do I need a news file for each PR? &mdash; scikit-package 0.4.0rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5869b996"></script>
+      <script src="../_static/documentation_options.js?v=2c570b0a"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -125,7 +125,7 @@
 <li><p>In your repository, confirm that the <code class="docutils literal notranslate"><span class="pre">news/TEMPLATE.rst</span></code> file exists.</p></li>
 <li><p>Make a copy of <code class="docutils literal notranslate"><span class="pre">news/TEMPLATE.rst</span></code> and name it <code class="docutils literal notranslate"><span class="pre">news/&lt;branch-name&gt;.rst</span></code>. You can automate the process of creating the news file and adding new items by running the commands:</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>package<span class="w"> </span>add<span class="w"> </span>news<span class="w"> </span>--add<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;&lt;Describe the main feature added in the PR.&gt;&quot;</span>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>package<span class="w"> </span>add<span class="w"> </span>news<span class="w"> </span>--add<span class="w"> </span>-m<span class="w"> </span><span class="s2">"&lt;Describe the main feature added in the PR.&gt;"</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -204,7 +204,7 @@
 <h1>My PR has trivial fixes that shouldn’t be in <code class="docutils literal notranslate"><span class="pre">CHANGELOG.rst</span></code>. Should I still create a news file?<a class="headerlink" href="#my-pr-has-trivial-fixes-that-shouldn-t-be-in-changelog-rst-should-i-still-create-a-news-file" title="Link to this heading"></a></h1>
 <p>Yes. In this case, we want to communicate to the reviewer(s) the reason it should not be in the <code class="docutils literal notranslate"><span class="pre">CHANGELOG.rst</span></code>. You can simply run the following:</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>package<span class="w"> </span>add<span class="w"> </span>news<span class="w"> </span>-n<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;&lt;brief-reason&gt;.&quot;</span>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>package<span class="w"> </span>add<span class="w"> </span>news<span class="w"> </span>-n<span class="w"> </span>-m<span class="w"> </span><span class="s2">"&lt;brief-reason&gt;."</span>
 </pre></div>
 </div>
 </div></blockquote>

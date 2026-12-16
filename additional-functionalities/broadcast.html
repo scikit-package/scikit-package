@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Broadcast a GitHub issue to multiple repositories with scikit-package &mdash; scikit-package 0.3.1 documentation</title>
+  <title>Broadcast a GitHub issue to multiple repositories with scikit-package &mdash; scikit-package 0.4.0rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5869b996"></script>
+      <script src="../_static/documentation_options.js?v=2c570b0a"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -203,18 +203,18 @@
 </div>
 <p>Example of <code class="docutils literal notranslate"><span class="pre">repos.json</span></code></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{
-    &quot;&lt;repo1&gt;&quot;: &quot;https://github.come/&lt;org-name&gt;/&lt;repo1&gt;&quot;,
-    &quot;&lt;repo2&gt;&quot;: &quot;https://github.come/&lt;org-name&gt;/&lt;repo2&gt;&quot;,
-    &quot;&lt;repo3&gt;&quot;: &quot;https://github.come/&lt;org-name&gt;/&lt;repo3&gt;&quot;,
-    &quot;&lt;repo4&gt;&quot;: &quot;https://github.come/&lt;org-name&gt;/&lt;repo4&gt;&quot;,
+    "&lt;repo1&gt;": "https://github.come/&lt;org-name&gt;/&lt;repo1&gt;",
+    "&lt;repo2&gt;": "https://github.come/&lt;org-name&gt;/&lt;repo2&gt;",
+    "&lt;repo3&gt;": "https://github.come/&lt;org-name&gt;/&lt;repo3&gt;",
+    "&lt;repo4&gt;": "https://github.come/&lt;org-name&gt;/&lt;repo4&gt;",
     ...
 }
 </pre></div>
 </div>
 <p>Example of <code class="docutils literal notranslate"><span class="pre">groups.json</span></code></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{
-    &quot;even_group&quot; : [&quot;&lt;repo2&gt;&quot;, &quot;&lt;repo4&gt;&quot;, ...],
-    &quot;odd_group&quot; : [&quot;&lt;repo1&gt;&quot;, &quot;&lt;repo3&gt;&quot;, ...],
+    "even_group" : ["&lt;repo2&gt;", "&lt;repo4&gt;", ...],
+    "odd_group" : ["&lt;repo1&gt;", "&lt;repo3&gt;", ...],
 }
 </pre></div>
 </div>
@@ -238,8 +238,8 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">repos.json</span></code></p>
 <blockquote>
 <div><div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{
-    &quot;repo1&quot;: &quot;https://github.come/MrNeutron/repo1&quot;,
-    &quot;repo2&quot;: &quot;https://github.come/MrNeutron/repo2&quot;
+    "repo1": "https://github.come/MrNeutron/repo1",
+    "repo2": "https://github.come/MrNeutron/repo2"
 }
 </pre></div>
 </div>
@@ -248,7 +248,7 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">groups.json</span></code></p>
 <blockquote>
 <div><div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{
-    &quot;tmp_group&quot; : [&quot;repo1&quot;, &quot;repo1&quot;]
+    "tmp_group" : ["repo1", "repo1"]
 }
 </pre></div>
 </div>
@@ -281,12 +281,12 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">repos.json</span></code></p>
 <blockquote>
 <div><div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{
-    &quot;repo1&quot;: &quot;https://github.come/MrNeutron/repo1&quot;,
-    &quot;repo2&quot;: &quot;https://github.come/MrNeutron/repo2&quot;,
-    &quot;repo3&quot;: &quot;https://github.come/MrNeutron/repo3&quot;,
-    &quot;repo4&quot;: &quot;https://github.come/MrNeutron/repo4&quot;,
-    &quot;repo101&quot;: &quot;https://github.come/MrNeutron/repo101&quot;,
-    &quot;repo102&quot;: &quot;https://github.come/MrNeutron/repo102&quot;
+    "repo1": "https://github.come/MrNeutron/repo1",
+    "repo2": "https://github.come/MrNeutron/repo2",
+    "repo3": "https://github.come/MrNeutron/repo3",
+    "repo4": "https://github.come/MrNeutron/repo4",
+    "repo101": "https://github.come/MrNeutron/repo101",
+    "repo102": "https://github.come/MrNeutron/repo102"
 }
 </pre></div>
 </div>
@@ -295,12 +295,12 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">groups.json</span></code></p>
 <blockquote>
 <div><div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{
-    &quot;even_group&quot; : [&quot;repo2&quot;, &quot;repo4&quot;, &quot;repo102&quot;],
-    &quot;odd_group&quot; : [&quot;repo1&quot;, &quot;repo3&quot;, &quot;repo101&quot;],
-    &quot;small_group&quot; : [&quot;repo1&quot;, &quot;repo2&quot;, &quot;repo3&quot;, &quot;repo4&quot;],
-    &quot;large_group&quot; : [ &quot;repo101&quot;, &quot;repo102&quot;],
-    &quot;prime_group&quot; : [&quot;repo2&quot;, &quot;repo3&quot;],
-    &quot;divisible_by_3_group&quot; : [&quot;repo3&quot;, &quot;repo102&quot;],
+    "even_group" : ["repo2", "repo4", "repo102"],
+    "odd_group" : ["repo1", "repo3", "repo101"],
+    "small_group" : ["repo1", "repo2", "repo3", "repo4"],
+    "large_group" : [ "repo101", "repo102"],
+    "prime_group" : ["repo2", "repo3"],
+    "divisible_by_3_group" : ["repo3", "repo102"],
     ...
 }
 </pre></div>
@@ -341,7 +341,7 @@
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{
     # other configurations
     # ...
-    &quot;url_to_repo_info&quot;: &quot;https://github.come/MrNeutron/repo-info&quot;
+    "url_to_repo_info": "https://github.come/MrNeutron/repo-info"
 }
 </pre></div>
 </div>

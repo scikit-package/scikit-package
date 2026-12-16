@@ -113,7 +113,7 @@ Second, **Mr Neutron** must build a virtual environment and install his new ``sc
 .. code-block:: bash
 
     $ cd ~/dev/diffraction-utils
-    $ conda create -n diff-utils-env python=3.14
+    $ conda create -n diff-utils-env python=3.15
     $ conda activate diff-utils-env
     $ conda install --file requirements/conda.txt
     $ pip install . --no-deps

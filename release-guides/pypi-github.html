@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Publish on GitHub and to PyPI &mdash; scikit-package 0.3.1 documentation</title>
+  <title>Publish on GitHub and to PyPI &mdash; scikit-package 0.4.0rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5869b996"></script>
+      <script src="../_static/documentation_options.js?v=2c570b0a"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -159,7 +159,7 @@
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>vulture
 <span class="c1">#### Example outputs after running vulture ####</span>
 vulture<span class="w"> </span>src/<span class="w"> </span>tests/
-tests/test_module1.py:22:<span class="w"> </span>unused<span class="w"> </span>import<span class="w"> </span><span class="s1">&#39;os&#39;</span><span class="w"> </span><span class="o">(</span><span class="m">100</span>%<span class="w"> </span>confidence<span class="o">)</span>
+tests/test_module1.py:22:<span class="w"> </span>unused<span class="w"> </span>import<span class="w"> </span><span class="s1">'os'</span><span class="w"> </span><span class="o">(</span><span class="m">100</span>%<span class="w"> </span>confidence<span class="o">)</span>
 </pre></div>
 </div>
 <p>Review the output and remove or suppress unused code when it is not needed to keep the release clean and maintainable.</p>
@@ -184,8 +184,8 @@ git<span class="w"> </span>push<span class="w"> </span>upstream<span class="w"> 
 <section id="full-release-after-pre-release">
 <h2>Full release after pre-release<a class="headerlink" href="#full-release-after-pre-release" title="Link to this heading"></a></h2>
 <ol class="arabic">
-<li><p>In your terminal, run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">main</span> <span class="pre">&amp;&amp;</span> <span class="pre">git</span> <span class="pre">pull</span> <span class="pre">upstream</span> <span class="pre">main</span></code> to sync with the main branch.</p></li>
-<li><p>Run the following:</p>
+<li><p>Make sure all pull requests for the release are merged. Then, in your terminal, run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">main</span> <span class="pre">&amp;&amp;</span> <span class="pre">git</span> <span class="pre">pull</span> <span class="pre">upstream</span> <span class="pre">main</span></code> to sync with the main branch.</p></li>
+<li><p>Run the following. The tag must be on the latest commit of <code class="docutils literal notranslate"><span class="pre">main</span></code>, not on a feature branch, because the release workflow commits the updated <code class="docutils literal notranslate"><span class="pre">CHANGELOG.rst</span></code> to <code class="docutils literal notranslate"><span class="pre">main</span></code>. The workflow stops with an error if the tag is anywhere else.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># For release, use *.*.* e.g., 1.0.0</span>
 git<span class="w"> </span>tag<span class="w"> </span>&lt;version&gt;
 git<span class="w"> </span>push<span class="w"> </span>upstream<span class="w"> </span>&lt;version&gt;

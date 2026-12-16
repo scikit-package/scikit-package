@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Example 4. Migrate an existing package to Level 5 &mdash; scikit-package 0.3.1 documentation</title>
+  <title>Example 4. Migrate an existing package to Level 5 &mdash; scikit-package 0.4.0rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5869b996"></script>
+      <script src="../_static/documentation_options.js?v=2c570b0a"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -161,8 +161,8 @@ $<span class="w"> </span>conda<span class="w"> </span>install<span class="w"> </
 he creates a <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> file (using <code class="docutils literal notranslate"><span class="pre">touch</span> <span class="pre">pyproject.toml</span></code>) and adds this code block:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[tool.black]
 line-length = 79
-include = &#39;\.pyi?$&#39;
-exclude = &#39;&#39;&#39;
+include = '\.pyi?$'
+exclude = '''
 /(
 \.git
 | \.hg
@@ -180,7 +180,7 @@ IUCr macros version 2.1.17: 2023/10/19
 | blib2to3
 | tests/data
 )/
-&#39;&#39;&#39;
+'''
 </pre></div>
 </div>
 <p>If he wants he can modify the configuration to conform to the standards of the project he is working on, but for <strong>flying-circus</strong> he is happy to take the <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> defaults.</p>
@@ -313,10 +313,10 @@ $<span class="w"> </span>cp<span class="w"> </span>-n<span class="w"> </span>../
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">-n</span></code> modifier in the cp command stands for “no clobber” and ensures that, if there is a file in the destination of the same name, the cp command will fail and the destination file will not be overwritten. Clearly this is not needed here, but it does no harm, and is a good habit to avoid errors in this migration process. When copying over entire directories, you would use the command <code class="docutils literal notranslate"><span class="pre">cp</span> <span class="pre">-n</span> <span class="pre">-r</span></code> where the <code class="docutils literal notranslate"><span class="pre">-r</span></code> means recursively and the copy command will copy all the subdirectories and their contents. Here the <code class="docutils literal notranslate"><span class="pre">-n</span></code> can be very important. However, pay attention to outputs from the cp command and make notes of any clashes that need to be manually resolved.</p>
 <p>After the code is moved over, it should be possible to build the code in the new package and have the tests pass. <strong>Sir Robin</strong> updates the files in the requirements directory, <code class="docutils literal notranslate"><span class="pre">docs.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">conda.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">pip.txt</span></code>, and <code class="docutils literal notranslate"><span class="pre">tests.txt</span></code>, adding any dependencies that are needed for the code to run. <strong>Sir Robin</strong> can then confirm everything works with the code in the new package by creating a new environment and running the tests with the following commands:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>flying-circus-env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.14
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>flying-circus-env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.15<span class="w"> </span>pip<span class="w"> </span>setuptools<span class="w"> </span>setuptools-git-versioning
 $<span class="w"> </span>conda<span class="w"> </span>install<span class="w"> </span>--file<span class="w"> </span>requirements/conda.txt
 $<span class="w"> </span>conda<span class="w"> </span>install<span class="w"> </span>--file<span class="w"> </span>requirements/tests.txt
-$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>--no-deps
+$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>--no-deps<span class="w"> </span>--no-build-isolation
 $<span class="w"> </span>pytest
 </pre></div>
 </div>

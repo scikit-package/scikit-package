@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Create conda package with conda-forge &mdash; scikit-package 0.3.1 documentation</title>
+  <title>Create conda package with conda-forge &mdash; scikit-package 0.4.0rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5869b996"></script>
+      <script src="../_static/documentation_options.js?v=2c570b0a"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -78,7 +78,15 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#how-do-i-release-a-new-version-i-have-the-conda-forge-feedstock">How do I release a new version? I have the conda-forge feedstock</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#can-i-automate-the-process-of-making-a-pr-to-the-feedstock-after-pypi-github-release">Can I automate the process of making a PR to the feedstock after PyPI/GitHub release?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#automate-the-feedstock-pr-for-an-existing-feedstock">Automate the feedstock PR for an existing feedstock</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#what-the-command-does-and-what-it-deliberately-leaves-to-you">What the command does, and what it deliberately leaves to you</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#before-you-start">Before you start</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#running-the-command">Running the command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#what-the-command-does-under-the-hood">What the command does under the hood</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#if-something-goes-wrong">If something goes wrong</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#after-the-pull-request-is-created">After the pull request is created</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#appendices">Appendices</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#appendix-1-how-do-i-do-pre-release">Appendix 1. How do I do pre-release?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#appendix-2-add-a-new-admin-to-the-conda-forge-feedstock">Appendix 2. Add a new admin to the conda-forge feedstock</a></li>
@@ -148,7 +156,7 @@
 </div></blockquote>
 <p>⏩️ I already have a conda-forge feedstock. It’s <strong>NOT</strong> my first time updating the package version. Can I automate this process?</p>
 <blockquote>
-<div><p>Yes! You can run the <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span> <span class="pre">conda-forge</span></code> command to prepare a PR for you. Please get started in <a class="reference internal" href="#conda-forge-pr-automate"><span class="std std-ref">Can I automate the process of making a PR to the feedstock after PyPI/GitHub release?</span></a>.</p>
+<div><p>Yes! You can run the <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span> <span class="pre">conda-forge</span></code> command to prepare a PR for you. Please get started in <a class="reference internal" href="#conda-forge-pr-automate"><span class="std std-ref">Automate the feedstock PR for an existing feedstock</span></a>.</p>
 </div></blockquote>
 </section>
 <section id="create-conda-package-for-the-frst-time">
@@ -196,7 +204,7 @@
 <dd class="field-even"><p>The version of the package.</p>
 </dd>
 <dt class="field-odd">min_python_version<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The minimum version of Python required. i.e., 3.12</p>
+<dd class="field-odd"><p>The minimum version of Python required. i.e., 3.13</p>
 </dd>
 <dt class="field-even">project_short_description<span class="colon">:</span></dt>
 <dd class="field-even"><p>The short description of the project.</p>
@@ -286,7 +294,7 @@
 <li><p>Copy the <span class="guilabel">SHA256</span> value.</p></li>
 <li><p>Create a PR to the feedstock repository.</p></li>
 <li><p>If you haven’t already, fork and clone the feedstock repository.</p></li>
-<li><p>Run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">main</span> <span class="pre">&amp;&amp;</span> <span class="pre">git</span> <span class="pre">pull</span> <span class="pre">upstream</span> <span class="pre">main</span></code> to sync with the main branch.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">main</span> <span class="pre">&amp;&amp;</span> <span class="pre">git</span> <span class="pre">pull</span> <span class="pre">upstream</span> <span class="pre">main</span></code> to sync with the default branch. A small number of feedstocks use a default branch other than <code class="docutils literal notranslate"><span class="pre">main</span></code>. If you are unsure, run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">show</span> <span class="pre">upstream</span></code> and substitute the branch it reports as <code class="docutils literal notranslate"><span class="pre">HEAD</span> <span class="pre">branch</span></code> here and in the pull request below.</p></li>
 <li><p>Run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">-b</span> <span class="pre">&lt;version-number&gt;</span></code> to create a new branch.</p></li>
 <li><p>Open <code class="docutils literal notranslate"><span class="pre">recipe/meta.yaml</span></code> and modify the <code class="docutils literal notranslate"><span class="pre">version</span></code> and <code class="docutils literal notranslate"><span class="pre">sha256</span></code>.</p></li>
 <li><p>Run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">recipe/meta.yaml</span> <span class="pre">&amp;&amp;</span> <span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-m</span> <span class="pre">&quot;release:</span> <span class="pre">ready</span> <span class="pre">for</span> <span class="pre">&lt;version-number&gt;&quot;</span></code>.</p></li>
@@ -299,28 +307,106 @@
 </ol>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
-<p>For your next release, you can automate Steps 1 through 12 by running <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span> <span class="pre">conda-forge</span></code> in your command line. Read the section below <a class="reference internal" href="#conda-forge-pr-automate"><span class="std std-ref">Can I automate the process of making a PR to the feedstock after PyPI/GitHub release?</span></a>.</p>
+<p>For your next release, you can automate Steps 1 through 12 by running <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span> <span class="pre">conda-forge</span></code> in your command line. Read the section below <a class="reference internal" href="#conda-forge-pr-automate"><span class="std std-ref">Automate the feedstock PR for an existing feedstock</span></a>.</p>
 </div>
 </section>
-<section id="can-i-automate-the-process-of-making-a-pr-to-the-feedstock-after-pypi-github-release">
-<span id="conda-forge-pr-automate"></span><h2>Can I automate the process of making a PR to the feedstock after PyPI/GitHub release?<a class="headerlink" href="#can-i-automate-the-process-of-making-a-pr-to-the-feedstock-after-pypi-github-release" title="Link to this heading"></a></h2>
-<p>Yes! We provide <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span> <span class="pre">conda-forge</span></code> to streamline the conda-forge release process after a PyPI release.</p>
+<section id="automate-the-feedstock-pr-for-an-existing-feedstock">
+<span id="conda-forge-pr-automate"></span><h2>Automate the feedstock PR for an existing feedstock<a class="headerlink" href="#automate-the-feedstock-pr-for-an-existing-feedstock" title="Link to this heading"></a></h2>
+<p>Once your package already has a feedstock, every new release repeats the same twelve mechanical steps from <a class="reference internal" href="#conda-forge-feedstock-release"><span class="std std-ref">How do I release a new version? I have the conda-forge feedstock</span></a>: look up the version and SHA256 on PyPI, sync your clone, branch, edit two lines of <code class="docutils literal notranslate"><span class="pre">meta.yaml</span></code>, commit, push, and open a PR. The <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span> <span class="pre">conda-forge</span></code> command does exactly those steps for you.</p>
+<section id="what-the-command-does-and-what-it-deliberately-leaves-to-you">
+<h3>What the command does, and what it deliberately leaves to you<a class="headerlink" href="#what-the-command-does-and-what-it-deliberately-leaves-to-you" title="Link to this heading"></a></h3>
+<p>The guiding idea is that the command automates only the parts that are purely mechanical and have exactly one correct answer. Anything that needs a human decision is left to you, because a wrong automated guess in a feedstock is much more expensive to undo than doing the step by hand.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>The command does this for you</p></th>
+<th class="head"><p>You still do this yourself</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Reads the latest stable version and its source distribution SHA256 from PyPI</p></td>
+<td><p>Releasing to PyPI in the first place</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rewrites <code class="docutils literal notranslate"><span class="pre">version</span></code> and <code class="docutils literal notranslate"><span class="pre">sha256</span></code> in <code class="docutils literal notranslate"><span class="pre">recipe/meta.yaml</span></code></p></td>
+<td><p>Any other change to the recipe, such as new or changed dependencies, a new license file, or a changed build script</p></td>
+</tr>
+<tr class="row-even"><td><p>Creates the release branch, commits, and pushes it to your fork</p></td>
+<td><p>Completing the checklists in the PR description</p></td>
+</tr>
+<tr class="row-odd"><td><p>Opens the pull request against the feedstock’s default branch</p></td>
+<td><p>Re-rendering the feedstock, if the recipe needs it</p></td>
+</tr>
+<tr class="row-even"><td><p>Restores your clone if any step fails</p></td>
+<td><p>Reviewing, requesting review, and merging</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The command reads the version and SHA256 from <strong>PyPI</strong>, not from your source tree. Release to PyPI first, as described in <a class="reference internal" href="pypi-github.html#release-pypi-github"><span class="std std-ref">Publish on GitHub and to PyPI</span></a>, and wait until the new version is visible at <code class="docutils literal notranslate"><span class="pre">https://pypi.org/project/&lt;package-name&gt;</span></code>. If you run the command before that, it will find only the previous version and tell you there is nothing to commit.</p>
+</div>
+</section>
+<section id="before-you-start">
+<h3>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading"></a></h3>
+<p>This is one-time setup. Once it is done, each subsequent release is a single command.</p>
 <ol class="arabic">
-<li><p>Open <code class="docutils literal notranslate"><span class="pre">~/.skpkgrc</span></code>.</p></li>
-<li><p>If you have not already, add <code class="docutils literal notranslate"><span class="pre">feedstock_path</span></code> where your cloned <code class="docutils literal notranslate"><span class="pre">&lt;package-name&gt;-feedstock</span></code> directories are located.</p>
+<li><p>Install the GitHub CLI and authenticate it. The command uses <code class="docutils literal notranslate"><span class="pre">gh</span></code> to look up your username and to open the pull request:</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>gh
+gh<span class="w"> </span>auth<span class="w"> </span>login
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>Choose one directory to hold all of your feedstock clones. Any location works; this guide uses <code class="docutils literal notranslate"><span class="pre">~/dev/feedstocks</span></code>.</p></li>
+<li><p>For each package you maintain, fork <code class="docutils literal notranslate"><span class="pre">https://github.com/conda-forge/&lt;package-name&gt;-feedstock</span></code> on GitHub, then clone <strong>your fork</strong> into that directory:</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/dev/feedstocks
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/&lt;your-github-username&gt;/&lt;package-name&gt;-feedstock.git
+</pre></div>
+</div>
+<p>The result should look like this, with one directory per feedstock and nothing else that ends in <code class="docutils literal notranslate"><span class="pre">-feedstock</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>~/dev/feedstocks/
+├── diffpy.structure-feedstock/
+│   └── recipe/meta.yaml
+├── diffpy.utils-feedstock/
+│   └── recipe/meta.yaml
+└── scikit-package-feedstock/
+    └── recipe/meta.yaml
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The directory name matters. The command strips <code class="docutils literal notranslate"><span class="pre">-feedstock</span></code> from the directory name and looks the remainder up on PyPI, so <code class="docutils literal notranslate"><span class="pre">diffpy.utils-feedstock</span></code> is looked up as <code class="docutils literal notranslate"><span class="pre">diffpy.utils</span></code>. A feedstock whose name does not match its PyPI project name is reported and skipped rather than guessed at.</p>
+</div>
+</div></blockquote>
+</li>
+<li><p>Check the remotes in each clone. <code class="docutils literal notranslate"><span class="pre">origin</span></code> must be your fork, because that is where the release branch is pushed from:</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/dev/feedstocks/&lt;package-name&gt;-feedstock
+git<span class="w"> </span>remote<span class="w"> </span>-v
+</pre></div>
+</div>
+<p>You do not need to add <code class="docutils literal notranslate"><span class="pre">upstream</span></code> by hand. If it is missing, the command adds it pointing at <code class="docutils literal notranslate"><span class="pre">https://github.com/conda-forge/&lt;package-name&gt;-feedstock.git</span></code>. If it is already set but points somewhere else, the command stops and tells you how to correct it, rather than opening a pull request against the wrong repository.</p>
+</div></blockquote>
+</li>
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">~/.skpkgrc</span></code> and add <code class="docutils literal notranslate"><span class="pre">feedstock_path</span></code>, pointing at the directory from Step 2:</p>
 <blockquote>
 <div><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;default_context&quot;</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">"default_context"</span><span class="p">:</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;maintainer_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;local-default-maintainer-name&gt;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;maintainer_email&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;local-default-maintainer-email&gt;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;maintainer_github_username&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;local-default-maintainer-github-username&gt;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;github_username_or_orgname&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;local-default-github-username-or-orgname&gt;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;contributors&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;local-default-contributors-name&gt;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;license_holders&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;local-default-license-holders-name&gt;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;project_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;local-default-project-name&gt;&quot;</span>
+<span class="w">        </span><span class="nt">"maintainer_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;local-default-maintainer-name&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"maintainer_email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;local-default-maintainer-email&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"authorized_maintainer_github_username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;local-default-maintainer-github-username&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"github_username_or_orgname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;local-default-github-username-or-orgname&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"contributors"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;local-default-contributors-name&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"license_holders"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;local-default-license-holders-name&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"project_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;local-default-project-name&gt;"</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;feedstock_path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;directory-path-containing-feedstocks&gt;&quot;</span>
+<span class="w">    </span><span class="nt">"feedstock_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;directory-path-containing-feedstocks&gt;"</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -330,11 +416,92 @@
 </div>
 </div></blockquote>
 </li>
-<li><p>Save <code class="docutils literal notranslate"><span class="pre">~/.skpkgrc</span></code>.</p></li>
-<li><p>Type <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span> <span class="pre">conda-forge</span></code>.</p></li>
-<li><p>Enter the number corresponding to the package. It will create a PR from <code class="docutils literal notranslate"><span class="pre">origin/&lt;latest-version&gt;</span></code> to <code class="docutils literal notranslate"><span class="pre">upstream/main</span></code>.</p></li>
-<li><p>Done! Finish the rest of the steps provided in <a class="reference internal" href="#conda-forge-feedstock-release"><span class="std std-ref">How do I release a new version? I have the conda-forge feedstock</span></a>.</p></li>
+<li><p>Save <code class="docutils literal notranslate"><span class="pre">~/.skpkgrc</span></code>. Setup is done.</p></li>
 </ol>
+</section>
+<section id="running-the-command">
+<h3>Running the command<a class="headerlink" href="#running-the-command" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Make sure the feedstock clone you are about to update has no uncommitted changes. The command creates the release branch from the feedstock’s default branch, so it refuses to run on a dirty clone rather than risk discarding your work. If <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> shows changes you want to keep, commit them or run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">stash</span></code> first.</p></li>
+<li><p>Run the command from anywhere:</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>package<span class="w"> </span>update<span class="w"> </span>conda-forge
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>The command lists each feedstock alongside the latest version and SHA256 it found on PyPI:</p>
+<blockquote>
+<div><div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Available feedstocks with the latest PyPI version/SHA256:
+  1. diffpy.structure, 3.2.0, SHA256: 4f1a2..
+  2. diffpy.utils, 3.6.0, SHA256: 9c0be..
+  3. scikit-package, 0.3.1, SHA256: 1b71d..
+Enter the corresponding number of the feedstock you want to update:
+</pre></div>
+</div>
+<p>Compare the version shown against the release you just made. If it is not the version you expect, PyPI has not caught up yet, or the release did not complete.</p>
+</div></blockquote>
+</li>
+<li><p>Enter the number of the feedstock you want to update, and the command does the rest. When it finishes, it prints the URL of the new pull request.</p></li>
+</ol>
+</section>
+<section id="what-the-command-does-under-the-hood">
+<h3>What the command does under the hood<a class="headerlink" href="#what-the-command-does-under-the-hood" title="Link to this heading"></a></h3>
+<p>Knowing the sequence makes it much easier to pick up by hand if you ever need to. After you choose a feedstock, the command:</p>
+<ol class="arabic simple">
+<li><p>Checks that the clone is clean, that <code class="docutils literal notranslate"><span class="pre">upstream</span></code> points at the right feedstock, and that a branch named after the new version does not already exist.</p></li>
+<li><p>Asks GitHub for the feedstock’s default branch. Most feedstocks use <code class="docutils literal notranslate"><span class="pre">main</span></code>, but not all do, so this is looked up rather than assumed.</p></li>
+<li><p>Checks out the default branch and pulls from <code class="docutils literal notranslate"><span class="pre">upstream</span></code>.</p></li>
+<li><p>Creates a branch named after the new version, for example <code class="docutils literal notranslate"><span class="pre">3.6.0</span></code>.</p></li>
+<li><p>Rewrites <code class="docutils literal notranslate"><span class="pre">version</span></code> and <code class="docutils literal notranslate"><span class="pre">sha256</span></code> in <code class="docutils literal notranslate"><span class="pre">recipe/meta.yaml</span></code>. Only the SHA256 belonging to the top-level <code class="docutils literal notranslate"><span class="pre">source</span></code> section is touched.</p></li>
+<li><p>Commits with the message <code class="docutils literal notranslate"><span class="pre">release:</span> <span class="pre">update</span> <span class="pre">to</span> <span class="pre">&lt;version&gt;</span></code>.</p></li>
+<li><p>Pushes the branch to <code class="docutils literal notranslate"><span class="pre">origin</span></code>, your fork.</p></li>
+<li><p>Opens a pull request titled <code class="docutils literal notranslate"><span class="pre">Release</span> <span class="pre">&lt;version&gt;</span></code> against the feedstock’s default branch.</p></li>
+</ol>
+</section>
+<section id="if-something-goes-wrong">
+<h3>If something goes wrong<a class="headerlink" href="#if-something-goes-wrong" title="Link to this heading"></a></h3>
+<p>If any step fails, the command puts your clone back on the branch it started on and removes the release branch, so you can fix the problem and simply run it again. The one exception is a failure <em>after</em> the commit has been made, such as the push being rejected: in that case the branch is kept, because it holds real work, and the command tells you the branch name so you can push it and open the PR by hand.</p>
+<p>Each error explains both what went wrong and what to do about it. The most common ones are:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 45.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Message</p></th>
+<th class="head"><p>What to do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">GitHub</span> <span class="pre">CLI</span> <span class="pre">('gh')</span> <span class="pre">was</span> <span class="pre">not</span> <span class="pre">found</span> <span class="pre">on</span> <span class="pre">your</span> <span class="pre">PATH</span></code></p></td>
+<td><p>Install it with <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">install</span> <span class="pre">-c</span> <span class="pre">conda-forge</span> <span class="pre">gh</span></code> and run <code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">auth</span> <span class="pre">login</span></code>. This is checked before anything is modified.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">feedstock</span> <span class="pre">clone</span> <span class="pre">in</span> <span class="pre">...</span> <span class="pre">has</span> <span class="pre">uncommitted</span> <span class="pre">changes</span></code></p></td>
+<td><p>Commit the changes, or set them aside with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">stash</span></code> in that clone, then run the command again.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">branch</span> <span class="pre">'&lt;version&gt;'</span> <span class="pre">already</span> <span class="pre">exists</span></code></p></td>
+<td><p>A previous attempt left the branch behind. Delete it with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span> <span class="pre">-D</span> <span class="pre">&lt;version&gt;</span></code> once you are sure it holds nothing you need.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">'upstream'</span> <span class="pre">remote</span> <span class="pre">in</span> <span class="pre">...</span> <span class="pre">points</span> <span class="pre">to</span> <span class="pre">...</span></code></p></td>
+<td><p>The clone’s <code class="docutils literal notranslate"><span class="pre">upstream</span></code> is not the conda-forge feedstock. Correct it with the <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">set-url</span></code> command shown in the message.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">There</span> <span class="pre">is</span> <span class="pre">nothing</span> <span class="pre">to</span> <span class="pre">commit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">meta.yaml</span></code> already has this version and SHA256. Either the release is already done, or PyPI has not yet published the new version.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Expected</span> <span class="pre">exactly</span> <span class="pre">one</span> <span class="pre">'sha256:'</span> <span class="pre">entry</span> <span class="pre">under</span> <span class="pre">'source:'</span></code></p></td>
+<td><p>The recipe declares more than one source, so there is no single correct hash to update. Edit <code class="docutils literal notranslate"><span class="pre">meta.yaml</span></code> by hand and open the PR manually.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">no</span> <span class="pre">source</span> <span class="pre">distribution</span> <span class="pre">on</span> <span class="pre">PyPI</span></code></p></td>
+<td><p>The feedstock directory name does not match a PyPI project with a source distribution. Check the directory name, or update that feedstock by hand.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="after-the-pull-request-is-created">
+<h3>After the pull request is created<a class="headerlink" href="#after-the-pull-request-is-created" title="Link to this heading"></a></h3>
+<p>The command stops once the pull request exists. Continue from Step 13 of <a class="reference internal" href="#conda-forge-feedstock-release"><span class="std std-ref">How do I release a new version? I have the conda-forge feedstock</span></a>: complete the checklists in the PR description, wait for CI, tag the maintainers for review, and confirm the new version appears at <code class="docutils literal notranslate"><span class="pre">https://anaconda.org/conda-forge/&lt;package-name&gt;</span></code> once the PR is merged.</p>
+</section>
 </section>
 <section id="appendices">
 <span id="conda-forge-pre-release"></span><h2>Appendices<a class="headerlink" href="#appendices" title="Link to this heading"></a></h2>

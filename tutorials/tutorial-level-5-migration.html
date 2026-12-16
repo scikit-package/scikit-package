@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Migrate your existing package with scikit-package &mdash; scikit-package 0.3.1 documentation</title>
+  <title>Migrate your existing package with scikit-package &mdash; scikit-package 0.4.0rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5869b996"></script>
+      <script src="../_static/documentation_options.js?v=2c570b0a"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -237,44 +237,23 @@ conda<span class="w"> </span>install<span class="w"> </span>black
 </div>
 </div></blockquote>
 </li>
-<li><p>Create a new branch called <code class="docutils literal notranslate"><span class="pre">black-edits</span></code> and create a new file called <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>:</p>
+<li><p>Create a new branch called <code class="docutils literal notranslate"><span class="pre">black-edits</span></code>:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>black-edits
 </pre></div>
 </div>
 </div></blockquote>
 </li>
-<li><p>If you do not have a <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> file, you can create one by running the following command:</p>
+<li><p>Add the standard Black configuration to <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>:</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>touch<span class="w"> </span>pyproject.toml
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>package<span class="w"> </span>add<span class="w"> </span>black-toml
 </pre></div>
 </div>
-</div></blockquote>
-</li>
-<li><p>Copy and paste the following content at the bottom of <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>:</p>
-<blockquote>
-<div><div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[tool.black]
-line-length = 79
-include = &#39;\.pyi?$&#39;
-exclude = &#39;&#39;&#39;
-/(
-    \.git
-| \.hg
-| \.mypy_cache
-| \.tox
-| \.venv
-| \.rst
-| \.txt
-| _build
-| buck-out
-| build
-| dist
-| blib2to3
-| tests/data
-)/
-&#39;&#39;&#39;
-</pre></div>
-</div>
+<p>This command creates <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> if it does not exist.
+If the file exists without Black configuration, the command appends
+the standard settings while preserving the existing content.</p>
+<p>If Black is already configured, the command leaves the file unchanged
+and prints the proposed settings for manual comparison.</p>
 </div></blockquote>
 </li>
 <li><p>Lint the code:</p>
@@ -291,7 +270,7 @@ exclude = &#39;&#39;&#39;
 <li><p>Push the changes to the <code class="docutils literal notranslate"><span class="pre">black-edits</span></code> branch:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>.
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;skpkg: apply black to all files in the project directory&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"skpkg: apply black to all files in the project directory"</span>
 git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>black-edits
 </pre></div>
 </div>
@@ -355,8 +334,8 @@ cp<span class="w"> </span>&lt;package-name&gt;/.flake8<span class="w"> </span>.
 </li>
 <li><p>When you run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code>, you will see the package you created under <code class="docutils literal notranslate"><span class="pre">Untracked</span> <span class="pre">files</span></code> with the package name you gave. At this step, you want to add and commit everything <strong>except</strong> this package. To do so, run the following commands and replace <code class="docutils literal notranslate"><span class="pre">&lt;package-name&gt;</span></code> with the name of your package:</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>--<span class="w"> </span>.<span class="w"> </span><span class="s1">&#39;:!&lt;package-name&gt;&#39;</span>
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;style: apply pre-commit hooks with no manual edits&quot;</span>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>--<span class="w"> </span>.<span class="w"> </span><span class="s1">':!&lt;package-name&gt;'</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"style: apply pre-commit hooks with no manual edits"</span>
 </pre></div>
 </div>
 </div></blockquote>
@@ -423,7 +402,7 @@ git<span class="w"> </span>checkout<span class="w"> </span>--track<span class="w
 <li><p>Once you are done with fixing the type of errors commit, push the changes to your branch</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>&lt;files-modified-to-fix-error&gt;
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;skpkg: fix &lt;theme&gt; errors&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"skpkg: fix &lt;theme&gt; errors"</span>
 git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>pre-commit-&lt;theme&gt;
 </pre></div>
 </div>
@@ -551,8 +530,8 @@ rm<span class="w"> </span>docs/source/api/&lt;package-name&gt;.example_package.r
 </li>
 <li><p>If any files have been added or modified in the way you like, you can add and commit the changes. Otherwise, you can skip this step:</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>src<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;skpkg: migrate src folder&quot;</span>
-git<span class="w"> </span>add<span class="w"> </span>tests<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;skpkg: migrate tests folder&quot;</span>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>src<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"skpkg: migrate src folder"</span>
+git<span class="w"> </span>add<span class="w"> </span>tests<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"skpkg: migrate tests folder"</span>
 </pre></div>
 </div>
 </div></blockquote>
@@ -581,18 +560,19 @@ Build tools needed for non-Python components (e.g., C/C++ libraries, compilers).
 <li><p>Add and commit the changes in the  <code class="docutils literal notranslate"><span class="pre">requirements</span></code> folder:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>requirements
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;skpkg: list dependencies in requirements folder&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"skpkg: list dependencies in requirements folder"</span>
 </pre></div>
 </div>
 </div></blockquote>
 </li>
 <li><p>Test your package from a new conda environment:</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>&lt;package-name&gt;-env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.14<span class="w"> </span><span class="se">\</span>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>&lt;package-name&gt;-env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.15<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>pip<span class="w"> </span>setuptools<span class="w"> </span>setuptools-git-versioning<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--file<span class="w"> </span>requirements/conda.txt<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--file<span class="w"> </span>requirements/tests.txt
 conda<span class="w"> </span>activate<span class="w"> </span>&lt;package-name&gt;-env
-pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>--no-deps
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>--no-deps<span class="w"> </span>--no-build-isolation
 pytest
 </pre></div>
 </div>
@@ -620,12 +600,12 @@ pytest
 <li><p>Add and commit the files in the <code class="docutils literal notranslate"><span class="pre">.github</span></code> folder:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>.github/workflows/tests-on-pr.yml<span class="w"> </span>.gitignore
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;skpkg: add CI and issue/PR templates&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"skpkg: add CI and issue/PR templates"</span>
 </pre></div>
 </div>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>If your package does not support the latest Python version of 3.14, you will need to specify the Python version supported by your package. Follow the instructions here to set the Python version under <code class="docutils literal notranslate"><span class="pre">.github/workflows</span></code> in <a class="reference internal" href="../support/frequently-asked-questions.html#faq-github-actions-python-versions"><span class="std std-ref">In Level 5, how do I set different Python versions for GitHub CI?</span></a>.</p>
+<p>If your package does not support the latest Python version of 3.15, you will need to specify the Python version supported by your package. Follow the instructions here to set the Python version under <code class="docutils literal notranslate"><span class="pre">.github/workflows</span></code> in <a class="reference internal" href="../support/frequently-asked-questions.html#faq-github-actions-python-versions"><span class="std std-ref">In Level 5, how do I set different Python versions for GitHub CI?</span></a>.</p>
 </div>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
@@ -636,7 +616,7 @@ git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </sp
 <li><p>Add and commit the <code class="docutils literal notranslate"><span class="pre">requirements</span></code> folder:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>requirements
-$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;skpkg: list dependencies in requirements folder&quot;</span>
+$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"skpkg: list dependencies in requirements folder"</span>
 </pre></div>
 </div>
 </div></blockquote>
@@ -644,7 +624,7 @@ $<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </spa
 <li><p>Add and commit <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>pyproject.toml
-$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;skpkg: add pyproject.toml&quot;</span>
+$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"skpkg: add pyproject.toml"</span>
 </pre></div>
 </div>
 </div></blockquote>
@@ -680,9 +660,9 @@ git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </
 <li><p>Add and commit configuration files:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>.pre-commit-config.yaml<span class="w"> </span>.codespell<span class="w"> </span>.flake8<span class="w"> </span>.isort.cfg
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;skpkg: add config files for pre-commit &quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"skpkg: add config files for pre-commit "</span>
 git<span class="w"> </span>add<span class="w"> </span>.readthedocs.yaml<span class="w"> </span>.codecov.yml<span class="w"> </span>.github
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;skpkg: add config files readthedocs, codecov, GitHub&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"skpkg: add config files readthedocs, codecov, GitHub"</span>
 </pre></div>
 </div>
 </div></blockquote>
@@ -730,7 +710,7 @@ rm<span class="w"> </span>-r<span class="w"> </span>docs/source/snippets/
 <li><p>Some files in <code class="docutils literal notranslate"><span class="pre">docs/source</span></code> may have been modified by <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code>. Manually check these files and decide whether you want to keep the changes made by <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> or not. After doing this, you can add and commit changes (if applicable):</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>docs/source
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;skpkg: migrate docs/source files&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"skpkg: migrate docs/source files"</span>
 </pre></div>
 </div>
 </div></blockquote>
@@ -746,7 +726,7 @@ git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </sp
 <li><p>Add and commit the changes:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>docs
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;skpkg: migrate documentation&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"skpkg: migrate documentation"</span>
 </pre></div>
 </div>
 </div></blockquote>
@@ -762,11 +742,11 @@ git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </sp
 <li><p>Add other public facing static files:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>AUTHORS.rst<span class="w"> </span>CHANGELOG.rst<span class="w"> </span>CODE-OF-CONDUCT.rst<span class="w"> </span>LICENSE.rst
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;skpkg: add config files for authors, changelog, code of conduct, license&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"skpkg: add config files for authors, changelog, code of conduct, license"</span>
 git<span class="w"> </span>add<span class="w"> </span>MANIFEST.in
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;skpkg: add MANIFEST.in&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"skpkg: add MANIFEST.in"</span>
 git<span class="w"> </span>add<span class="w"> </span>README.rst
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;skpkg: add README.rst&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"skpkg: add README.rst"</span>
 </pre></div>
 </div>
 </div></blockquote>
@@ -798,7 +778,7 @@ git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </sp
 <li><p>Add the news files:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>news
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;skpkg: add news files&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"skpkg: add news files"</span>
 </pre></div>
 </div>
 </div></blockquote>

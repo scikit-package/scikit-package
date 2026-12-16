@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>&lt;no title&gt; &mdash; scikit-package 0.3.1 documentation</title>
+  <title>&lt;no title&gt; &mdash; scikit-package 0.4.0rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5869b996"></script>
+      <script src="../_static/documentation_options.js?v=2c570b0a"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -126,78 +126,76 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>author_names</p></td>
-<td><p>The name(s) of the project author(s). Please separate names by commas.
-e.g. Simon Billinge, Sangjoon Lee</p></td>
+<tr class="row-even"><td><p>authors</p></td>
+<td><p>The name(s) of the project author(s), with optional email addresses. Use <code class="docutils literal notranslate"><span class="pre">Name</span></code>, <code class="docutils literal notranslate"><span class="pre">Name</span> <span class="pre">email</span></code>, or <code class="docutils literal notranslate"><span class="pre">Name</span> <span class="pre">&lt;email&gt;</span></code>. Please separate people with semicolons.
+e.g., Simon Billinge <a class="reference external" href="mailto:sbillinge&#37;&#52;&#48;ucsb&#46;edu">sbillinge<span>&#64;</span>ucsb<span>&#46;</span>edu</a>; Sangjoon Lee &lt;<a class="reference external" href="mailto:bobleesj&#37;&#52;&#48;stanford&#46;edu">bobleesj<span>&#64;</span>stanford<span>&#46;</span>edu</a>&gt;</p></td>
 </tr>
-<tr class="row-odd"><td><p>author_emails</p></td>
-<td><p>The author(s)’ email address. Please separated emails by commas. The number and order of emails should match author_names.
-e.g. <a class="reference external" href="mailto:sbillinge&#37;&#52;&#48;ucsb&#46;edu">sbillinge<span>&#64;</span>ucsb<span>&#46;</span>edu</a>, <a class="reference external" href="mailto:bobleesj&#37;&#52;&#48;stanford&#46;edu">bobleesj<span>&#64;</span>stanford<span>&#46;</span>edu</a></p></td>
+<tr class="row-odd"><td><p>maintainers</p></td>
+<td><p>The name(s) and optional email address(es) of the project maintainer(s), using the same format as authors. Defaults to the authors; press Enter to accept. Both roles are listed in <code class="docutils literal notranslate"><span class="pre">AUTHORS.rst</span></code>.
+e.g., Simon Billinge &lt;<a class="reference external" href="mailto:sbillinge&#37;&#52;&#48;ucsb&#46;edu">sbillinge<span>&#64;</span>ucsb<span>&#46;</span>edu</a>&gt;; Yuchen Xiao &lt;<a class="reference external" href="mailto:yxiao&#37;&#52;&#48;columbia&#46;edu">yxiao<span>&#64;</span>columbia<span>&#46;</span>edu</a>&gt;</p></td>
 </tr>
-<tr class="row-even"><td><p>maintainer_names</p></td>
-<td><p>The name(s) of the project maintainer(s). These persons will make the public releases. Please separate with commas.
-e.g., Simon Billinge, Yuchen Xiao</p></td>
+<tr class="row-even"><td><p>authorized_maintainer_github_username</p></td>
+<td><p>The single GitHub username authorized to publish releases, even if the project has multiple maintainers.
+Enter one username without <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>, spaces, commas, or semicolons.
+e.g., sbillinge</p></td>
 </tr>
-<tr class="row-odd"><td><p>maintainer_emails</p></td>
-<td><p>The maintainer(s)’ email address. Please separate with commas. The number and order of emails should match maintainer_names.
-e.g., <a class="reference external" href="mailto:sbillinge&#37;&#52;&#48;ucsb&#46;edu">sbillinge<span>&#64;</span>ucsb<span>&#46;</span>edu</a>, <a class="reference external" href="mailto:yxiao&#37;&#52;&#48;columbia&#46;edu">yxiao<span>&#64;</span>columbia<span>&#46;</span>edu</a></p></td>
+<tr class="row-odd"><td><p>security_contact</p></td>
+<td><p>The name and email address published in <code class="docutils literal notranslate"><span class="pre">SECURITY.md</span></code>. Defaults to the first maintainer with an email address, then the first author with one.
+e.g., Jane Smith &lt;<a class="reference external" href="mailto:security&#37;&#52;&#48;example&#46;org">security<span>&#64;</span>example<span>&#46;</span>org</a>&gt;</p></td>
 </tr>
-<tr class="row-even"><td><p>maintainer_github_usernames</p></td>
-<td><p>The maintainer(s)’ GitHub username. Please separate with commas. The number and order of emails should match maintainer_names.
-e.g., simon-gh, yuchen-gh</p></td>
+<tr class="row-even"><td><p>contributors</p></td>
+<td><p>Individuals or groups contributing to the project, separated by commas. Defaults to the author names. <code class="docutils literal notranslate"><span class="pre">and</span> <span class="pre">contributors</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">project</span></code> is added to the end automatically, so do not type it yourself.
+e.g., Sangjoon Lee, Simon Billinge</p></td>
 </tr>
-<tr class="row-odd"><td><p>contributors</p></td>
-<td><p>Individuals or groups contributing to the project.
-e.g., Sangjoon Lee, Simon Billinge, Billinge Group members</p></td>
-</tr>
-<tr class="row-even"><td><p>license_holders</p></td>
+<tr class="row-odd"><td><p>license_holders</p></td>
 <td><p>The license holders listed in <code class="docutils literal notranslate"><span class="pre">LICENSE.rst</span></code>.
-e.g., diffpy.utils contributors</p></td>
+Defaults to <code class="docutils literal notranslate"><span class="pre">Contributors</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">&lt;project_name&gt;</span> <span class="pre">project</span></code>.
+e.g., Contributors to the diffpy.utils project</p></td>
 </tr>
-<tr class="row-odd"><td><p>project_name</p></td>
+<tr class="row-even"><td><p>project_name</p></td>
 <td><p>The name displayed in the <code class="docutils literal notranslate"><span class="pre">README.rst</span></code> and documentation.
 Use <code class="docutils literal notranslate"><span class="pre">name-with-hyphens</span></code> e.g., <code class="docutils literal notranslate"><span class="pre">my-package</span></code>.
 To support namespace imports, see <a class="reference internal" href="../support/frequently-asked-questions.html#faq-project-setup-namespace"><span class="std std-ref">FAQ</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>github_username_or_orgname</p></td>
+<tr class="row-odd"><td><p>github_username_or_orgname</p></td>
 <td><p>The GitHub username or organization name.
 e.g., sbillinge or billingegroup</p></td>
 </tr>
-<tr class="row-odd"><td><p>github_repo_name</p></td>
+<tr class="row-even"><td><p>github_repo_name</p></td>
 <td><p>The GitHub repository name.
 Use <code class="docutils literal notranslate"><span class="pre">name-with-hyphens</span></code> e.g., my-package</p></td>
 </tr>
-<tr class="row-even"><td><p>conda_pypi_package_dist_name</p></td>
+<tr class="row-odd"><td><p>conda_pypi_package_dist_name</p></td>
 <td><p>The name used for publishing to PyPI and conda-forge.
 Use <code class="docutils literal notranslate"><span class="pre">name-with-hyphens</span></code> e.g., my-package</p></td>
 </tr>
-<tr class="row-odd"><td><p>package_dir_name</p></td>
+<tr class="row-even"><td><p>package_dir_name</p></td>
 <td><p>The name of the package directory under <code class="docutils literal notranslate"><span class="pre">src</span></code>. This name will be used in
 when importing modules from this package.
 Use <code class="docutils literal notranslate"><span class="pre">name_with_underscores</span></code> e.g., my_package</p></td>
 </tr>
-<tr class="row-even"><td><p>project_short_description</p></td>
+<tr class="row-odd"><td><p>project_short_description</p></td>
 <td><p>A brief description of the project, shown in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.
 e.g., A Python package standard for scientific code</p></td>
 </tr>
-<tr class="row-odd"><td><p>project_keywords</p></td>
+<tr class="row-even"><td><p>project_keywords</p></td>
 <td><p>A list of keywords included in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.
 e.g., PDF, diffraction, neutron, x-ray</p></td>
 </tr>
-<tr class="row-even"><td><p>min_python_version</p></td>
+<tr class="row-odd"><td><p>min_python_version</p></td>
 <td><p>The minimum supported Python version.
-e.g. 3.12.  Current practice (<a class="reference external" href="https://scientific-python.org/specs/spec-0000/">SPEC 0 specification</a>) is to drop support
-for Python versions that were released more than 72 months ago.</p></td>
+e.g. 3.13.  Current practice (<a class="reference external" href="https://scientific-python.org/specs/spec-0000/">SPEC 0 specification</a>) is to drop support
+for Python versions that were released more than 36 months ago.</p></td>
 </tr>
-<tr class="row-odd"><td><p>max_python_version</p></td>
+<tr class="row-even"><td><p>max_python_version</p></td>
 <td><p>The maximum supported Python version
-e.g. 3.14.  Ideally, the current latest version.</p></td>
+e.g. 3.15.  Ideally, the current latest version.</p></td>
 </tr>
-<tr class="row-even"><td><p>needs_c_code_compiled</p></td>
+<tr class="row-odd"><td><p>needs_c_code_compiled</p></td>
 <td><p>Specifies whether C code compilation is required.
 For pure Python packages, the default value is <code class="docutils literal notranslate"><span class="pre">No</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>has_gui_tests</p></td>
+<tr class="row-even"><td><p>has_gui_tests</p></td>
 <td><p>Specifies whether GUI tests are included.
 For most packages, the default value is <code class="docutils literal notranslate"><span class="pre">No</span></code> but will be
 yes if your app has a gui and there are tests that run the GUI.</p></td>

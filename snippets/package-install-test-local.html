@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>&lt;no title&gt; &mdash; scikit-package 0.3.1 documentation</title>
+  <title>&lt;no title&gt; &mdash; scikit-package 0.4.0rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5869b996"></script>
+      <script src="../_static/documentation_options.js?v=2c570b0a"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -117,10 +117,12 @@
   <ol class="arabic">
 <li><p>Create a new conda environment. Let’s call this environment <code class="docutils literal notranslate"><span class="pre">my-package-env</span></code>:</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>my-package-env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.14<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--file<span class="w"> </span>requirements/conda.txt<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--file<span class="w"> </span>requirements/tests.txt
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>my-package-env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.15<span class="w"> </span>pip<span class="w"> </span>setuptools<span class="w"> </span>setuptools-git-versioning<span class="w"> </span>--file<span class="w"> </span>requirements/conda.txt<span class="w"> </span>--file<span class="w"> </span>requirements/tests.txt
 </pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Package names must be listed <strong>before</strong> the <code class="docutils literal notranslate"><span class="pre">--file</span></code> options, as shown above. <code class="docutils literal notranslate"><span class="pre">conda</span></code> does not accept them afterwards.</p>
 </div>
 </div></blockquote>
 </li>
@@ -133,9 +135,10 @@
 </li>
 <li><p>Build and install the package locally:</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>--no-deps
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>--no-deps<span class="w"> </span>--no-build-isolation
 </pre></div>
 </div>
+<p>The goal of these three flags together is that <strong>every package in the environment comes from conda-forge, exactly as it will in production</strong>, and <code class="docutils literal notranslate"><span class="pre">pip</span></code> does nothing except link your local source code into the environment. Nothing is downloaded from PyPI.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>What is the <code class="docutils literal notranslate"><span class="pre">-e</span></code> flag?</p>
@@ -145,6 +148,12 @@
 <p class="admonition-title">Note</p>
 <p>What is the <code class="docutils literal notranslate"><span class="pre">--no-deps</span></code> flag?</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">--no-deps</span></code> flag tells pip not to install any dependencies listed in <code class="docutils literal notranslate"><span class="pre">requirements/pip.txt</span></code>. This is because we have already installed the dependencies in the conda environment using the command above.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>What is the <code class="docutils literal notranslate"><span class="pre">--no-build-isolation</span></code> flag?</p>
+<p>To build your package, pip needs the build backend listed under <code class="docutils literal notranslate"><span class="pre">[build-system]</span></code> in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>, which for a <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> project is <code class="docutils literal notranslate"><span class="pre">setuptools</span></code> and <code class="docutils literal notranslate"><span class="pre">setuptools-git-versioning</span></code>. By default pip ignores what is already installed and downloads its own copies <strong>from PyPI</strong> into a temporary environment. <code class="docutils literal notranslate"><span class="pre">--no-deps</span></code> does not prevent this, because the build backend is not a dependency of your package.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">--no-build-isolation</span></code> flag tells pip to use the build backend already installed in your conda environment instead, which is why <code class="docutils literal notranslate"><span class="pre">setuptools</span></code> and <code class="docutils literal notranslate"><span class="pre">setuptools-git-versioning</span></code> are added to the <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">create</span></code> command above.</p>
 </div>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>

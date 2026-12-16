@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>(Level 5) Share your code as a publicly installable package &mdash; scikit-package 0.3.1 documentation</title>
+  <title>(Level 5) Share your code as a publicly installable package &mdash; scikit-package 0.4.0rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5869b996"></script>
+      <script src="../_static/documentation_options.js?v=2c570b0a"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -239,78 +239,76 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>author_names</p></td>
-<td><p>The name(s) of the project author(s). Please separate names by commas.
-e.g. Simon Billinge, Sangjoon Lee</p></td>
+<tr class="row-even"><td><p>authors</p></td>
+<td><p>The name(s) of the project author(s), with optional email addresses. Use <code class="docutils literal notranslate"><span class="pre">Name</span></code>, <code class="docutils literal notranslate"><span class="pre">Name</span> <span class="pre">email</span></code>, or <code class="docutils literal notranslate"><span class="pre">Name</span> <span class="pre">&lt;email&gt;</span></code>. Please separate people with semicolons.
+e.g., Simon Billinge <a class="reference external" href="mailto:sbillinge&#37;&#52;&#48;ucsb&#46;edu">sbillinge<span>&#64;</span>ucsb<span>&#46;</span>edu</a>; Sangjoon Lee &lt;<a class="reference external" href="mailto:bobleesj&#37;&#52;&#48;stanford&#46;edu">bobleesj<span>&#64;</span>stanford<span>&#46;</span>edu</a>&gt;</p></td>
 </tr>
-<tr class="row-odd"><td><p>author_emails</p></td>
-<td><p>The author(s)’ email address. Please separated emails by commas. The number and order of emails should match author_names.
-e.g. <a class="reference external" href="mailto:sbillinge&#37;&#52;&#48;ucsb&#46;edu">sbillinge<span>&#64;</span>ucsb<span>&#46;</span>edu</a>, <a class="reference external" href="mailto:bobleesj&#37;&#52;&#48;stanford&#46;edu">bobleesj<span>&#64;</span>stanford<span>&#46;</span>edu</a></p></td>
+<tr class="row-odd"><td><p>maintainers</p></td>
+<td><p>The name(s) and optional email address(es) of the project maintainer(s), using the same format as authors. Defaults to the authors; press Enter to accept. Both roles are listed in <code class="docutils literal notranslate"><span class="pre">AUTHORS.rst</span></code>.
+e.g., Simon Billinge &lt;<a class="reference external" href="mailto:sbillinge&#37;&#52;&#48;ucsb&#46;edu">sbillinge<span>&#64;</span>ucsb<span>&#46;</span>edu</a>&gt;; Yuchen Xiao &lt;<a class="reference external" href="mailto:yxiao&#37;&#52;&#48;columbia&#46;edu">yxiao<span>&#64;</span>columbia<span>&#46;</span>edu</a>&gt;</p></td>
 </tr>
-<tr class="row-even"><td><p>maintainer_names</p></td>
-<td><p>The name(s) of the project maintainer(s). These persons will make the public releases. Please separate with commas.
-e.g., Simon Billinge, Yuchen Xiao</p></td>
+<tr class="row-even"><td><p>authorized_maintainer_github_username</p></td>
+<td><p>The single GitHub username authorized to publish releases, even if the project has multiple maintainers.
+Enter one username without <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>, spaces, commas, or semicolons.
+e.g., sbillinge</p></td>
 </tr>
-<tr class="row-odd"><td><p>maintainer_emails</p></td>
-<td><p>The maintainer(s)’ email address. Please separate with commas. The number and order of emails should match maintainer_names.
-e.g., <a class="reference external" href="mailto:sbillinge&#37;&#52;&#48;ucsb&#46;edu">sbillinge<span>&#64;</span>ucsb<span>&#46;</span>edu</a>, <a class="reference external" href="mailto:yxiao&#37;&#52;&#48;columbia&#46;edu">yxiao<span>&#64;</span>columbia<span>&#46;</span>edu</a></p></td>
+<tr class="row-odd"><td><p>security_contact</p></td>
+<td><p>The name and email address published in <code class="docutils literal notranslate"><span class="pre">SECURITY.md</span></code>. Defaults to the first maintainer with an email address, then the first author with one.
+e.g., Jane Smith &lt;<a class="reference external" href="mailto:security&#37;&#52;&#48;example&#46;org">security<span>&#64;</span>example<span>&#46;</span>org</a>&gt;</p></td>
 </tr>
-<tr class="row-even"><td><p>maintainer_github_usernames</p></td>
-<td><p>The maintainer(s)’ GitHub username. Please separate with commas. The number and order of emails should match maintainer_names.
-e.g., simon-gh, yuchen-gh</p></td>
+<tr class="row-even"><td><p>contributors</p></td>
+<td><p>Individuals or groups contributing to the project, separated by commas. Defaults to the author names. <code class="docutils literal notranslate"><span class="pre">and</span> <span class="pre">contributors</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">project</span></code> is added to the end automatically, so do not type it yourself.
+e.g., Sangjoon Lee, Simon Billinge</p></td>
 </tr>
-<tr class="row-odd"><td><p>contributors</p></td>
-<td><p>Individuals or groups contributing to the project.
-e.g., Sangjoon Lee, Simon Billinge, Billinge Group members</p></td>
-</tr>
-<tr class="row-even"><td><p>license_holders</p></td>
+<tr class="row-odd"><td><p>license_holders</p></td>
 <td><p>The license holders listed in <code class="docutils literal notranslate"><span class="pre">LICENSE.rst</span></code>.
-e.g., diffpy.utils contributors</p></td>
+Defaults to <code class="docutils literal notranslate"><span class="pre">Contributors</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">&lt;project_name&gt;</span> <span class="pre">project</span></code>.
+e.g., Contributors to the diffpy.utils project</p></td>
 </tr>
-<tr class="row-odd"><td><p>project_name</p></td>
+<tr class="row-even"><td><p>project_name</p></td>
 <td><p>The name displayed in the <code class="docutils literal notranslate"><span class="pre">README.rst</span></code> and documentation.
 Use <code class="docutils literal notranslate"><span class="pre">name-with-hyphens</span></code> e.g., <code class="docutils literal notranslate"><span class="pre">my-package</span></code>.
 To support namespace imports, see <a class="reference internal" href="../support/frequently-asked-questions.html#faq-project-setup-namespace"><span class="std std-ref">FAQ</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>github_username_or_orgname</p></td>
+<tr class="row-odd"><td><p>github_username_or_orgname</p></td>
 <td><p>The GitHub username or organization name.
 e.g., sbillinge or billingegroup</p></td>
 </tr>
-<tr class="row-odd"><td><p>github_repo_name</p></td>
+<tr class="row-even"><td><p>github_repo_name</p></td>
 <td><p>The GitHub repository name.
 Use <code class="docutils literal notranslate"><span class="pre">name-with-hyphens</span></code> e.g., my-package</p></td>
 </tr>
-<tr class="row-even"><td><p>conda_pypi_package_dist_name</p></td>
+<tr class="row-odd"><td><p>conda_pypi_package_dist_name</p></td>
 <td><p>The name used for publishing to PyPI and conda-forge.
 Use <code class="docutils literal notranslate"><span class="pre">name-with-hyphens</span></code> e.g., my-package</p></td>
 </tr>
-<tr class="row-odd"><td><p>package_dir_name</p></td>
+<tr class="row-even"><td><p>package_dir_name</p></td>
 <td><p>The name of the package directory under <code class="docutils literal notranslate"><span class="pre">src</span></code>. This name will be used in
 when importing modules from this package.
 Use <code class="docutils literal notranslate"><span class="pre">name_with_underscores</span></code> e.g., my_package</p></td>
 </tr>
-<tr class="row-even"><td><p>project_short_description</p></td>
+<tr class="row-odd"><td><p>project_short_description</p></td>
 <td><p>A brief description of the project, shown in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.
 e.g., A Python package standard for scientific code</p></td>
 </tr>
-<tr class="row-odd"><td><p>project_keywords</p></td>
+<tr class="row-even"><td><p>project_keywords</p></td>
 <td><p>A list of keywords included in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.
 e.g., PDF, diffraction, neutron, x-ray</p></td>
 </tr>
-<tr class="row-even"><td><p>min_python_version</p></td>
+<tr class="row-odd"><td><p>min_python_version</p></td>
 <td><p>The minimum supported Python version.
-e.g. 3.12.  Current practice (<a class="reference external" href="https://scientific-python.org/specs/spec-0000/">SPEC 0 specification</a>) is to drop support
-for Python versions that were released more than 72 months ago.</p></td>
+e.g. 3.13.  Current practice (<a class="reference external" href="https://scientific-python.org/specs/spec-0000/">SPEC 0 specification</a>) is to drop support
+for Python versions that were released more than 36 months ago.</p></td>
 </tr>
-<tr class="row-odd"><td><p>max_python_version</p></td>
+<tr class="row-even"><td><p>max_python_version</p></td>
 <td><p>The maximum supported Python version
-e.g. 3.14.  Ideally, the current latest version.</p></td>
+e.g. 3.15.  Ideally, the current latest version.</p></td>
 </tr>
-<tr class="row-even"><td><p>needs_c_code_compiled</p></td>
+<tr class="row-odd"><td><p>needs_c_code_compiled</p></td>
 <td><p>Specifies whether C code compilation is required.
 For pure Python packages, the default value is <code class="docutils literal notranslate"><span class="pre">No</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>has_gui_tests</p></td>
+<tr class="row-even"><td><p>has_gui_tests</p></td>
 <td><p>Specifies whether GUI tests are included.
 For most packages, the default value is <code class="docutils literal notranslate"><span class="pre">No</span></code> but will be
 yes if your app has a gui and there are tests that run the GUI.</p></td>
@@ -324,7 +322,11 @@ yes if your app has a gui and there are tests that run the GUI.</p></td>
 </div>
 </div></blockquote>
 </li>
-<li><p>Now type <code class="docutils literal notranslate"><span class="pre">ls</span></code> to check a new folder has been created.</p></li>
+<li><p>Now type <code class="docutils literal notranslate"><span class="pre">ls</span></code> to check a new folder has been created.</p>
+<blockquote>
+<div><p>The new folder contains <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>, which gives coding agents the group standards, and <code class="docutils literal notranslate"><span class="pre">CLAUDE.md</span></code>, which makes Claude Code load <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>. Add the instructions that apply only to your project to <code class="docutils literal notranslate"><span class="pre">CLAUDE.md</span></code>. <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span></code> replaces <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> with the latest version and keeps your <code class="docutils literal notranslate"><span class="pre">CLAUDE.md</span></code>. If your coding agent does not load <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> automatically, ask it to read the file.</p>
+</div></blockquote>
+</li>
 </ol>
 </section>
 <section id="install-your-package-locally">
@@ -332,10 +334,12 @@ yes if your app has a gui and there are tests that run the GUI.</p></td>
 <ol class="arabic">
 <li><p>Create a new conda environment. Let’s call this environment <code class="docutils literal notranslate"><span class="pre">my-package-env</span></code>:</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>my-package-env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.14<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--file<span class="w"> </span>requirements/conda.txt<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--file<span class="w"> </span>requirements/tests.txt
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>my-package-env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.15<span class="w"> </span>pip<span class="w"> </span>setuptools<span class="w"> </span>setuptools-git-versioning<span class="w"> </span>--file<span class="w"> </span>requirements/conda.txt<span class="w"> </span>--file<span class="w"> </span>requirements/tests.txt
 </pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Package names must be listed <strong>before</strong> the <code class="docutils literal notranslate"><span class="pre">--file</span></code> options, as shown above. <code class="docutils literal notranslate"><span class="pre">conda</span></code> does not accept them afterwards.</p>
 </div>
 </div></blockquote>
 </li>
@@ -348,9 +352,10 @@ yes if your app has a gui and there are tests that run the GUI.</p></td>
 </li>
 <li><p>Build and install the package locally:</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>--no-deps
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>--no-deps<span class="w"> </span>--no-build-isolation
 </pre></div>
 </div>
+<p>The goal of these three flags together is that <strong>every package in the environment comes from conda-forge, exactly as it will in production</strong>, and <code class="docutils literal notranslate"><span class="pre">pip</span></code> does nothing except link your local source code into the environment. Nothing is downloaded from PyPI.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>What is the <code class="docutils literal notranslate"><span class="pre">-e</span></code> flag?</p>
@@ -360,6 +365,12 @@ yes if your app has a gui and there are tests that run the GUI.</p></td>
 <p class="admonition-title">Note</p>
 <p>What is the <code class="docutils literal notranslate"><span class="pre">--no-deps</span></code> flag?</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">--no-deps</span></code> flag tells pip not to install any dependencies listed in <code class="docutils literal notranslate"><span class="pre">requirements/pip.txt</span></code>. This is because we have already installed the dependencies in the conda environment using the command above.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>What is the <code class="docutils literal notranslate"><span class="pre">--no-build-isolation</span></code> flag?</p>
+<p>To build your package, pip needs the build backend listed under <code class="docutils literal notranslate"><span class="pre">[build-system]</span></code> in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>, which for a <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> project is <code class="docutils literal notranslate"><span class="pre">setuptools</span></code> and <code class="docutils literal notranslate"><span class="pre">setuptools-git-versioning</span></code>. By default pip ignores what is already installed and downloads its own copies <strong>from PyPI</strong> into a temporary environment. <code class="docutils literal notranslate"><span class="pre">--no-deps</span></code> does not prevent this, because the build backend is not a dependency of your package.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">--no-build-isolation</span></code> flag tells pip to use the build backend already installed in your conda environment instead, which is why <code class="docutils literal notranslate"><span class="pre">setuptools</span></code> and <code class="docutils literal notranslate"><span class="pre">setuptools-git-versioning</span></code> are added to the <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">create</span></code> command above.</p>
 </div>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
@@ -412,7 +423,7 @@ make<span class="w"> </span>html
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p>You can use a <code class="docutils literal notranslate"><span class="pre">alias</span></code> shortcut. Open <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> in your text editor and add the following line:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">alias</span><span class="w"> </span><span class="nv">doc</span><span class="o">=</span><span class="s1">&#39;cd docs &amp;&amp; make html &amp;&amp; open build/html/index.html &amp;&amp; cd ..&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">alias</span><span class="w"> </span><span class="nv">doc</span><span class="o">=</span><span class="s1">'cd docs &amp;&amp; make html &amp;&amp; open build/html/index.html &amp;&amp; cd ..'</span>
 </pre></div>
 </div>
 <p>Apply the changes to your current terminal session:</p>
@@ -466,7 +477,7 @@ git<span class="w"> </span>branch<span class="w"> </span>-M<span class="w"> </sp
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>README.md<span class="w">   </span><span class="c1"># If you are using Level 4</span>
 git<span class="w"> </span>add<span class="w"> </span>README.rst<span class="w">  </span><span class="c1"># If you are using Level 5</span>
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;docs: add README&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"docs: add README"</span>
 git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>main
 </pre></div>
 </div>
@@ -570,7 +581,7 @@ git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>skpkg-public
 git<span class="w"> </span>add<span class="w"> </span>.
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;skpkg: start a new level 5 project with skpkg&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"skpkg: start a new level 5 project with skpkg"</span>
 git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>skpkg-public
 </pre></div>
 </div>
@@ -618,7 +629,7 @@ git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span
 <li><p>Push the change to the remote GitHub repository.</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>news/skpkg-public.rst
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;chore: Add news item for skpkg-public&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"chore: Add news item for skpkg-public"</span>
 git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>skpkg-public
 </pre></div>
 </div>
@@ -692,7 +703,7 @@ git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </
 <li><p>Modify any file that you want. Then, stage and commit the changes:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>&lt;file-modified-added-deleted&gt;
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;feat: &lt;your commit message&gt;&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"feat: &lt;your commit message&gt;"</span>
 </pre></div>
 </div>
 </div></blockquote>
@@ -728,7 +739,7 @@ git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </sp
 </section>
 <section id="set-up-default-prompt-values">
 <h3>Set up default prompt values<a class="headerlink" href="#set-up-default-prompt-values" title="Link to this heading"></a></h3>
-<p>When you create a new project in Level 3, 4 or 5, you will be prompted to enter the values for some variables, like <code class="docutils literal notranslate"><span class="pre">maintainer_name</span></code>, <code class="docutils literal notranslate"><span class="pre">maintainer_email</span></code> and <code class="docutils literal notranslate"><span class="pre">maintainer_github_username</span></code>. These variables have default values in the package. It can save your time and reduce errors if you can change the default values that are more relevant for your installation of <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code>.</p>
+<p>When you create a new project in Level 5, you will be prompted to enter the values for some variables, like <code class="docutils literal notranslate"><span class="pre">authors</span></code>, <code class="docutils literal notranslate"><span class="pre">maintainers</span></code> and <code class="docutils literal notranslate"><span class="pre">authorized_maintainer_github_username</span></code>. These variables have default values in the package. It can save your time and reduce errors if you can change the default values that are more relevant for your installation of <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code>.</p>
 <p>To set up your own default promprt values, please refer to <a class="reference internal" href="../support/frequently-asked-questions.html#faq-set-default-prompt-value"><span class="std std-ref">How can I change the default values that appear in the prompt when creating projects in Level 3,4,5?</span></a>.</p>
 </section>
 <section id="update-your-level-5-packages-without-manual-file-migration">

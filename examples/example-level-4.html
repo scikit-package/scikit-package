@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Example 1. Create your first Level 4 package &mdash; scikit-package 0.3.1 documentation</title>
+  <title>Example 1. Create your first Level 4 package &mdash; scikit-package 0.4.0rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5869b996"></script>
+      <script src="../_static/documentation_options.js?v=2c570b0a"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -215,7 +215,7 @@ matplotlib
 <p>In general, <code class="docutils literal notranslate"><span class="pre">conda.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">pip.txt</span></code> will contain the same list of dependencies. They are the dependencies that will be installed when installing from conda and PyPI, respectively. The reason we need separate files is that some packages have a different name on Conda and PyPI, respectively. For example, to install the lightest-weight vesrsion of <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>, for historical reasons, the Conda package is called <code class="docutils literal notranslate"><span class="pre">matplotlib-base</span></code> while it is <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> on PyPI. Any other such differences in package names across conda-forge and PyPI can also be handled this way.</p>
 <p>Second, <strong>Mr Neutron</strong> must build a virtual environment and install his new <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> package in it. <strong>Mr Neutron</strong> decides to create a new conda environment dedicated for his <code class="docutils literal notranslate"><span class="pre">diffraction-utils</span></code> package (he could have chosen to install the package in one of his existing environments). He first deactivates the <code class="docutils literal notranslate"><span class="pre">skpkg-env</span></code> (conda deactivate) as he has finished the work of using <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> to create a new project. He then creates a new conda environment called <code class="docutils literal notranslate"><span class="pre">diff-utils-env</span></code> using Python 3.14, installing the dependencies listed under <code class="docutils literal notranslate"><span class="pre">conda.txt</span></code>, and builds and installs his own <code class="docutils literal notranslate"><span class="pre">diffraction-utils</span></code> package, using the following commands:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/dev/diffraction-utils
-$<span class="w"> </span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>diff-utils-env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.14
+$<span class="w"> </span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>diff-utils-env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.15
 $<span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>diff-utils-env
 $<span class="w"> </span>conda<span class="w"> </span>install<span class="w"> </span>--file<span class="w"> </span>requirements/conda.txt
 $<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.<span class="w"> </span>--no-deps
@@ -247,7 +247,7 @@ $<span class="w"> </span>git<span class="w"> </span>init
 </div>
 <p><strong>Mr Neutron</strong> then creates the first commit through the following commands:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>.
-$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;initial commit of the package files&quot;</span>
+$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"initial commit of the package files"</span>
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">.</span></code> command adds all the files in the current directory (including subdirectories) to the list of files that will be committed to the database next time the user makes a commit. The <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code> command actually commits those edits and changes to the database with a clear commit message describing the edits.</p>
@@ -259,7 +259,7 @@ $<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </spa
 </pre></div>
 </div>
 <p>Now, every time <strong>Mr Neutron</strong> runs git commit -m “&lt;commit message&gt;”, he will see in the terminal the hooks being executed, for example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;chore: implement local precommit hooks&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"chore: implement local precommit hooks"</span>
 black...........................................................Passed
 prettier........................................................Passed
 docformatter....................................................Passed

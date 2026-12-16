@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Billinge Group standards &mdash; scikit-package 0.3.1 documentation</title>
+  <title>Billinge Group standards &mdash; scikit-package 0.4.0rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5869b996"></script>
+      <script src="../_static/documentation_options.js?v=2c570b0a"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -167,7 +167,7 @@
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>feat: A new feature has been added.
 fix: A bug has been fixed.
 docs: Documentation changes only.
-style: Changes that don&#39;t affect code functionality (e.g., formatting, whitespace).
+style: Changes that don't affect code functionality (e.g., formatting, whitespace).
 refactor: Code changes that neither fix a bug nor add a feature.
 perf: Performance improvements.
 test: Adding missing tests or correcting existing ones.
@@ -240,7 +240,7 @@ skpkg: Using scikit-package to create a new package or maintain an existing pack
 <li><p>In your repository, confirm that the <code class="docutils literal notranslate"><span class="pre">news/TEMPLATE.rst</span></code> file exists.</p></li>
 <li><p>Make a copy of <code class="docutils literal notranslate"><span class="pre">news/TEMPLATE.rst</span></code> and name it <code class="docutils literal notranslate"><span class="pre">news/&lt;branch-name&gt;.rst</span></code>. You can automate the process of creating the news file and adding new items by running the commands:</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>package<span class="w"> </span>add<span class="w"> </span>news<span class="w"> </span>--add<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;&lt;Describe the main feature added in the PR.&gt;&quot;</span>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>package<span class="w"> </span>add<span class="w"> </span>news<span class="w"> </span>--add<span class="w"> </span>-m<span class="w"> </span><span class="s2">"&lt;Describe the main feature added in the PR.&gt;"</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -319,7 +319,7 @@ skpkg: Using scikit-package to create a new package or maintain an existing pack
 <h3>My PR has trivial fixes that shouldn’t be in <code class="docutils literal notranslate"><span class="pre">CHANGELOG.rst</span></code>. Should I still create a news file?<a class="headerlink" href="#my-pr-has-trivial-fixes-that-shouldn-t-be-in-changelog-rst-should-i-still-create-a-news-file" title="Link to this heading"></a></h3>
 <p>Yes. In this case, we want to communicate to the reviewer(s) the reason it should not be in the <code class="docutils literal notranslate"><span class="pre">CHANGELOG.rst</span></code>. You can simply run the following:</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>package<span class="w"> </span>add<span class="w"> </span>news<span class="w"> </span>-n<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;&lt;brief-reason&gt;.&quot;</span>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>package<span class="w"> </span>add<span class="w"> </span>news<span class="w"> </span>-n<span class="w"> </span>-m<span class="w"> </span><span class="s2">"&lt;brief-reason&gt;."</span>
 </pre></div>
 </div>
 </div></blockquote>
@@ -356,24 +356,24 @@ skpkg: Using scikit-package to create a new package or maintain an existing pack
 <li><p>Use <code class="docutils literal notranslate"><span class="pre">C1:</span> <span class="pre">Start</span> <span class="pre">with</span> <span class="pre">a</span> <span class="pre">capital</span> <span class="pre">letter...</span></code> or <code class="docutils literal notranslate"><span class="pre">Case</span> <span class="pre">1:</span> <span class="pre">Start...</span></code> for each condition under <code class="docutils literal notranslate"><span class="pre">&#64;pytest.mark.parametrize</span></code>.</p></li>
 <li><p>If applicable, group similar test conditions under a single case. Numerate each test condition.</p></li>
 <li><p>Divide a test case comment into two parts: <code class="docutils literal notranslate"><span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">z</span> <span class="pre">(conditions),</span> <span class="pre">expect...</span></code>. Ensure there is a <code class="docutils literal notranslate"><span class="pre">expect</span></code> keyword after the test conditions provided.</p></li>
+<li><p>Give every parametrized case a short descriptive id with <code class="docutils literal notranslate"><span class="pre">pytest.param(...,</span> <span class="pre">id=&quot;...&quot;)</span></code>, using hyphens between words. Keep the id next to the case data so they stay together when cases are added or reordered. The id names the case in pytest reports and <code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-k</span></code>; the <code class="docutils literal notranslate"><span class="pre">C1</span></code> comment still explains the conditions and expected result.</p></li>
 <li><p>Use descriptive yet concise variable names for expected values (e.g., <code class="docutils literal notranslate"><span class="pre">expected_xarrays</span></code> instead of <code class="docutils literal notranslate"><span class="pre">expected</span></code>)</p></li>
 <li><p>Order test cases from the most general to edge cases. This helps readers understand the basic function behavior first before utilizing or encountering unusual features or behaviors.</p></li>
 <li><p>Consider moving reusable code objects to <code class="docutils literal notranslate"><span class="pre">conftest.py</span></code>. See warning messages and objects defined in <a class="reference external" href="https://github.com/diffpy/diffpy.utils/blob/main/tests/conftest.py">https://github.com/diffpy/diffpy.utils/blob/main/tests/conftest.py</a> available in each test function in <a class="reference external" href="https://github.com/diffpy/diffpy.utils/blob/main/tests/test_diffraction_objects.py/">https://github.com/diffpy/diffpy.utils/blob/main/tests/test_diffraction_objects.py/</a></p></li>
 </ol>
 <p>Pytest example 1</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span>
-    <span class="s2">&quot;xtype, expected_xarray&quot;</span><span class="p">,</span>
+    <span class="s2">"xtype, expected_xarray"</span><span class="p">,</span>
     <span class="p">[</span>
         <span class="c1"># Test whether on_xtype returns the correct xarray values</span>
-        <span class="c1"># C1: tth to tth, expect no change in xarray value</span>
-        <span class="c1"># 1. &quot;tth&quot; provided, expect tth</span>
-        <span class="c1"># 2. &quot;2theta&quot; provided, expect tth</span>
-        <span class="p">(</span><span class="s2">&quot;tth&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">])),</span>
-        <span class="p">(</span><span class="s2">&quot;2theta&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">])),</span>
-        <span class="c1"># C2: &quot;q&quot; provided, expect q converted from tth</span>
-        <span class="p">(</span><span class="s2">&quot;q&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.51764</span><span class="p">,</span> <span class="mi">1</span><span class="p">])),</span>
-        <span class="c1"># C3: &quot;d&quot; provided, expect d converted from tth</span>
-        <span class="p">(</span><span class="s2">&quot;d&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">12.13818</span><span class="p">,</span> <span class="mf">6.28319</span><span class="p">])),</span>
+        <span class="c1"># C1: "tth" provided, expect tth</span>
+        <span class="n">pytest</span><span class="o">.</span><span class="n">param</span><span class="p">(</span><span class="s2">"tth"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">]),</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"tth"</span><span class="p">),</span>
+        <span class="c1"># C2: "2theta" provided, expect tth</span>
+        <span class="n">pytest</span><span class="o">.</span><span class="n">param</span><span class="p">(</span><span class="s2">"2theta"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">]),</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"2theta-alias"</span><span class="p">),</span>
+        <span class="c1"># C3: "q" provided, expect q converted from tth</span>
+        <span class="n">pytest</span><span class="o">.</span><span class="n">param</span><span class="p">(</span><span class="s2">"q"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.51764</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"q-from-tth"</span><span class="p">),</span>
+        <span class="c1"># C4: "d" provided, expect d converted from tth</span>
+        <span class="n">pytest</span><span class="o">.</span><span class="n">param</span><span class="p">(</span><span class="s2">"d"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">12.13818</span><span class="p">,</span> <span class="mf">6.28319</span><span class="p">]),</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"d-from-tth"</span><span class="p">),</span>
     <span class="p">],</span>
 <span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_on_xtype</span><span class="p">(</span><span class="n">xtype</span><span class="p">,</span> <span class="n">expected_xarray</span><span class="p">,</span> <span class="n">do_minimal_tth</span><span class="p">):</span>
@@ -382,51 +382,53 @@ skpkg: Using scikit-package to create a new package or maintain an existing pack
 </div>
 <p>Pytest example 2 - multi-line arguments</p>
 <ul class="simple">
-<li><p>Add <cite># C1:</cite> inside within <cite>( … )</cite>. More examples <a class="reference external" href="https://github.com/diffpy/diffpy.utils/pull/277">here</a>.</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">C1:</span></code> on the opening line of <code class="docutils literal notranslate"><span class="pre">pytest.param(...)</span></code>. More examples <a class="reference external" href="https://github.com/diffpy/diffpy.utils/pull/277">here</a>.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span>
-    <span class="s2">&quot;do_args_1, do_args_2, expected_equality, wavelength_warning_expected&quot;</span><span class="p">,</span>
+    <span class="s2">"do_args_1, do_args_2, expected_equality, wavelength_warning_expected"</span><span class="p">,</span>
     <span class="p">[</span>
         <span class="c1"># Test when __eq__ returns True and False</span>
-        <span class="p">(</span>  <span class="c1"># C1: Identical args, expect equality</span>
+        <span class="n">pytest</span><span class="o">.</span><span class="n">param</span><span class="p">(</span>  <span class="c1"># C1: Identical args, expect equality</span>
             <span class="p">{</span>
-                <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;same&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;scat_quantity&quot;</span><span class="p">:</span> <span class="s2">&quot;x-ray&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;wavelength&quot;</span><span class="p">:</span> <span class="mf">0.71</span><span class="p">,</span>
-                <span class="s2">&quot;xtype&quot;</span><span class="p">:</span> <span class="s2">&quot;q&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;xarray&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]),</span>
-                <span class="s2">&quot;yarray&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">200.0</span><span class="p">]),</span>
-                <span class="s2">&quot;metadata&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;thing1&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"same"</span><span class="p">,</span>
+                <span class="s2">"scat_quantity"</span><span class="p">:</span> <span class="s2">"x-ray"</span><span class="p">,</span>
+                <span class="s2">"wavelength"</span><span class="p">:</span> <span class="mf">0.71</span><span class="p">,</span>
+                <span class="s2">"xtype"</span><span class="p">:</span> <span class="s2">"q"</span><span class="p">,</span>
+                <span class="s2">"xarray"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]),</span>
+                <span class="s2">"yarray"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">200.0</span><span class="p">]),</span>
+                <span class="s2">"metadata"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"thing1"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
             <span class="p">},</span>
             <span class="p">{</span>
-                <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;same&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;scat_quantity&quot;</span><span class="p">:</span> <span class="s2">&quot;x-ray&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;wavelength&quot;</span><span class="p">:</span> <span class="mf">0.71</span><span class="p">,</span>
-                <span class="s2">&quot;xtype&quot;</span><span class="p">:</span> <span class="s2">&quot;q&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;xarray&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]),</span>
-                <span class="s2">&quot;yarray&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">200.0</span><span class="p">]),</span>
-                <span class="s2">&quot;metadata&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;thing1&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"same"</span><span class="p">,</span>
+                <span class="s2">"scat_quantity"</span><span class="p">:</span> <span class="s2">"x-ray"</span><span class="p">,</span>
+                <span class="s2">"wavelength"</span><span class="p">:</span> <span class="mf">0.71</span><span class="p">,</span>
+                <span class="s2">"xtype"</span><span class="p">:</span> <span class="s2">"q"</span><span class="p">,</span>
+                <span class="s2">"xarray"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]),</span>
+                <span class="s2">"yarray"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">200.0</span><span class="p">]),</span>
+                <span class="s2">"metadata"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"thing1"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
             <span class="p">},</span>
             <span class="kc">True</span><span class="p">,</span>
             <span class="kc">False</span><span class="p">,</span>
+            <span class="nb">id</span><span class="o">=</span><span class="s2">"identical-args"</span><span class="p">,</span>
         <span class="p">),</span>
-        <span class="p">(</span>  <span class="c1"># C2: Different names, expect inequality</span>
+        <span class="n">pytest</span><span class="o">.</span><span class="n">param</span><span class="p">(</span>  <span class="c1"># C2: Different names, expect inequality</span>
             <span class="p">{</span>
-                <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;something&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;xtype&quot;</span><span class="p">:</span> <span class="s2">&quot;tth&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;xarray&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
-                <span class="s2">&quot;yarray&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
-                <span class="s2">&quot;metadata&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;thing1&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;thing2&quot;</span><span class="p">:</span> <span class="s2">&quot;thing2&quot;</span><span class="p">},</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"something"</span><span class="p">,</span>
+                <span class="s2">"xtype"</span><span class="p">:</span> <span class="s2">"tth"</span><span class="p">,</span>
+                <span class="s2">"xarray"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+                <span class="s2">"yarray"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+                <span class="s2">"metadata"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"thing1"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"thing2"</span><span class="p">:</span> <span class="s2">"thing2"</span><span class="p">},</span>
             <span class="p">},</span>
             <span class="p">{</span>
-                <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;something else&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;xtype&quot;</span><span class="p">:</span> <span class="s2">&quot;tth&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;xarray&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
-                <span class="s2">&quot;yarray&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
-                <span class="s2">&quot;metadata&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;thing1&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;thing2&quot;</span><span class="p">:</span> <span class="s2">&quot;thing2&quot;</span><span class="p">},</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"something else"</span><span class="p">,</span>
+                <span class="s2">"xtype"</span><span class="p">:</span> <span class="s2">"tth"</span><span class="p">,</span>
+                <span class="s2">"xarray"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+                <span class="s2">"yarray"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+                <span class="s2">"metadata"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"thing1"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"thing2"</span><span class="p">:</span> <span class="s2">"thing2"</span><span class="p">},</span>
             <span class="p">},</span>
             <span class="kc">False</span><span class="p">,</span>
             <span class="kc">True</span><span class="p">,</span>
+            <span class="nb">id</span><span class="o">=</span><span class="s2">"different-names"</span><span class="p">,</span>
         <span class="p">),</span>
     <span class="p">],</span>
 <span class="p">)</span>
@@ -512,13 +514,13 @@ should clearly state,</p>
 <li><p>what to use instead</p></li>
 </ul>
 <p>For this example,</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">base</span> <span class="o">=</span> <span class="s2">&quot;diffpy.package.MyClass&quot;</span>
-<span class="n">removal_version</span> <span class="o">=</span> <span class="s2">&quot;4.0.0&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">base</span> <span class="o">=</span> <span class="s2">"diffpy.package.MyClass"</span>
+<span class="n">removal_version</span> <span class="o">=</span> <span class="s2">"4.0.0"</span>
 
 <span class="n">myFunction_deprecation_msg</span> <span class="o">=</span> <span class="n">build_deprecation_message</span><span class="p">(</span>
     <span class="n">base</span><span class="p">,</span>
-    <span class="s2">&quot;myFunction&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;my_function&quot;</span><span class="p">,</span>
+    <span class="s2">"myFunction"</span><span class="p">,</span>
+    <span class="s2">"my_function"</span><span class="p">,</span>
     <span class="n">removal_version</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
@@ -532,7 +534,7 @@ should clearly state,</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MyClass</span><span class="p">:</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">my_function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Perform an important calculation.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Perform an important calculation."""</span>
         <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="mi">2</span>
 </pre></div>
 </div>
@@ -556,16 +558,16 @@ deprecated function.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MyClass</span><span class="p">:</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">my_function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Perform an important calculation.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Perform an important calculation."""</span>
         <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="mi">2</span>
 
     <span class="nd">@deprecated</span><span class="p">(</span><span class="n">myFunction_deprecation_msg</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">myFunction</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;This function has been deprecated and will be removed in</span>
+<span class="w">        </span><span class="sd">"""This function has been deprecated and will be removed in</span>
 <span class="sd">        version 4.0.0.</span>
 
 <span class="sd">        Please use diffpy.package.MyClass.my_function instead.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">my_function</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -630,15 +632,16 @@ not require any additional internal refactoring.</p>
 <section id="verify-the-deprecation-warning">
 <h3>Verify the deprecation warning<a class="headerlink" href="#verify-the-deprecation-warning" title="Link to this heading"></a></h3>
 <p>Install the package locally and run the test suite,</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="o">.</span>
-<span class="n">pip</span> <span class="n">install</span> <span class="n">pytest</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">conda</span> <span class="n">install</span> <span class="o">-</span><span class="n">c</span> <span class="n">conda</span><span class="o">-</span><span class="n">forge</span> <span class="n">pytest</span>
+<span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">e</span> <span class="o">.</span> <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">deps</span> <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">build</span><span class="o">-</span><span class="n">isolation</span>
 <span class="n">pytest</span>
 </pre></div>
 </div>
+<p>See <a class="reference internal" href="../support/frequently-asked-questions.html#faq-dependency-management"><span class="std std-ref">Dependency management</span></a> for why dependencies are installed from conda-forge rather than PyPI.</p>
 <p>If done correctly, pytest should pass and emit a warning when using <code class="docutils literal notranslate"><span class="pre">myFunction</span></code>.
 The message should look something like,</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">&#39;diffpy.package.MyClass.myFunction&#39;</span> <span class="ow">is</span> <span class="n">deprecated</span> <span class="ow">and</span> <span class="n">will</span> <span class="n">be</span> <span class="n">removed</span>
-<span class="ow">in</span> <span class="n">version</span> <span class="mf">4.0.0</span><span class="o">.</span> <span class="n">Please</span> <span class="n">use</span> <span class="s1">&#39;diffpy.package.MyClass.my_function&#39;</span> <span class="n">instead</span><span class="o">.</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'diffpy.package.MyClass.myFunction'</span> <span class="ow">is</span> <span class="n">deprecated</span> <span class="ow">and</span> <span class="n">will</span> <span class="n">be</span> <span class="n">removed</span>
+<span class="ow">in</span> <span class="n">version</span> <span class="mf">4.0.0</span><span class="o">.</span> <span class="n">Please</span> <span class="n">use</span> <span class="s1">'diffpy.package.MyClass.my_function'</span> <span class="n">instead</span><span class="o">.</span>
 </pre></div>
 </div>
 </section>

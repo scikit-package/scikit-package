@@ -174,13 +174,13 @@ Here are the steps you can follow to override the default values for Level 5 usa
     {
       "default_context":
         {
-            "maintainer_name": "<local-default-maintainer-name>",
-            "maintainer_email": "<local-default-maintainer-email>",
-            "maintainer_github_username": "<local-default-maintainer-github-username>",
+            "authors": "Your Name <you@example.org>",
+            "maintainers": "Your Name <you@example.org>",
+            "authorized_maintainer_github_username": "<local-default-maintainer-github-username>",
             "github_username_or_orgname": "<local-default-github-username-or-orgname>",
             "contributors": "<local-default-contributors-name>",
             "license_holders": "<local-default-license-holders-name>",
-            "project_name": "<local-default-project-name>",
+            "project_name": "<local-default-project-name>"
         }
     }
 
@@ -232,6 +232,18 @@ Release:
   .. note::
     Here, we don't want to bump a new version. As the next step, delete the Git tag in the local by running ``git tag -d <tagname>`` and visit ``https://github.com/<org-or-username>/<package-name>/tags`` to delete it in the remote. Then, follow the same process for a full release by creating a new tag and pushing it to the remote.
 
+- Did you encounter ``Tag <version> is not on the latest commit of the main branch``, or ``Your local changes to the following files would be overwritten by checkout: CHANGELOG.rst``? The tag was created on a commit that is not the latest commit on ``main``, for example on a feature branch or before the last pull request was merged. A full release updates ``CHANGELOG.rst`` on ``main``, so the tag must be on the latest commit of ``main``. Merge all pull requests for the release, then delete the tag and create it again on ``main``:
+
+  .. code-block:: bash
+
+     git push upstream :refs/tags/<version>
+     git tag -d <version>
+     git checkout main && git pull upstream main
+     git tag <version>
+     git push upstream <version>
+
+  Here, we don't want to bump a new version, as no release was made.
+
 How is the package version set and retrieved?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -263,6 +275,60 @@ To exclude files globally, use ``globally-exclude``:
    global-exclude .DS_Store  # Exclude Mac filesystem artifacts.
    global-exclude __pycache__  # Exclude Python cache directories.
    global-exclude .git*  # Exclude git files and directories.
+
+.. _faq-runtime-data:
+
+How do I include data files that my package needs at runtime?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some packages need data files at runtime, such as pre-computed coefficients.
+This applies only to small data files that the code needs in order to run.
+Data used only for tests, examples, or documentation should not be shipped
+with the package. Place runtime data files inside your package under ``src``
+so they are installed together with the code:
+
+.. code-block:: text
+
+  ├── src
+  │   ├── <package_name>
+  │   │   ├── __init__.py
+  │   │   ├── functions.py
+  │   │   └── data
+  │   │       ├── coefficients.csv
+  │   │       └── table.xy
+
+The ``MANIFEST.in`` file in ``scikit-package`` already includes everything
+under ``src`` with ``graft src``. To make it explicit that these files must be
+installed with the package, also add the following to ``pyproject.toml``:
+
+.. code-block:: toml
+
+  [tool.setuptools.package-data]
+  "<package_name>" = ["data/*"]
+
+For a namespace package, use the full import name, e.g., ``"diffpy.labpdfproc"``.
+
+In your code, locate the files with ``importlib.resources.files``, the
+standard-library way to access data inside an installed package, instead of
+building paths from ``__file__``:
+
+.. code-block:: python
+
+  from importlib.resources import files
+
+  import numpy as np
+
+  data_dir = files("<package_name>") / "data"
+  coefficients = np.loadtxt(data_dir / "coefficients.csv", delimiter=",")
+
+``files()`` finds the data wherever the package is installed, whether from
+PyPI, conda-forge, or a local ``pip install .``. A path relative to the
+current working directory, such as ``"data/coefficients.csv"``, only works
+when the code is run from a particular directory.
+
+.. seealso::
+
+  For a working example, see https://github.com/diffpy/diffpy.labpdfproc/pull/216.
 
 Why have we decided to include test files in the PyPI source distribution?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -456,14 +522,22 @@ GitHub Actions
 In Level 5, how do I set different Python versions for GitHub CI?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-By default, GitHub CI uses the Python versions declared in the
-``Programming Language :: Python ::`` classifiers in ``pyproject.toml``.
+By default, GitHub CI uses ``requires-python`` in ``pyproject.toml``.
+Keep this field up to date when changing the package's Python support:
 
 .. code-block:: toml
 
-  'Programming Language :: Python :: 3.12'
-  'Programming Language :: Python :: 3.13'
-  'Programming Language :: Python :: 3.14'
+  [project]
+  requires-python = ">=3.13, <3.16"
+
+This example selects Python 3.13, 3.14, and 3.15. Automatic selection supports
+one-line ranges of the form ``>=3.x, <3.y``, with minor versions only.
+Other forms, including open-ended ranges and patch-specific constraints,
+stop the workflow with an error. Use explicit workflow versions when a
+different selection is needed.
+
+If ``requires-python`` is absent, CI uses the
+``Programming Language :: Python ::`` classifiers instead.
 
 You may override the Python versions above (those in ``pyproject.toml``)
 for GitHub CI workflows by specifying them directly in the workflow files:
@@ -479,7 +553,7 @@ for GitHub CI workflows by specifying them directly in the workflow files:
           project: scikit-package
           c_extension: false
           headless: false
-          python_version: 3.12
+          python_version: 3.14
         secrets:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
@@ -494,9 +568,9 @@ for GitHub CI workflows by specifying them directly in the workflow files:
           project: scikit-package
           c_extension: false
           headless: false
-          python_version: 3.12
+          python_version: 3.14
 
-3. Add ``python_versions`` in ``.github/workflows/_matrix-and-codecov-on-merge-to-main.yml``:
+3. Add ``python_versions`` in ``.github/workflows/matrix-and-codecov.yml``:
 
 .. code-block:: yaml
 
@@ -507,10 +581,11 @@ for GitHub CI workflows by specifying them directly in the workflow files:
           project: scikit-package
           c_extension: false
           headless: false
-          python_versions: "3.11,3.12"
+          python_versions: "3.13,3.14"
 
-If no Python versions are provided in either ``pyproject.toml`` or the workflow
-files, the default Python version used in GitHub CI is |PYTHON_MAX_VERSION|.
+If neither source provides versions and there is no workflow override,
+CI uses the scikit-package default versions. Single-version jobs use the
+latest selected version.
 
 In Level 5, what are the workflows running in each pull request?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -526,9 +601,9 @@ In Level 5, what are the workflows running in each pull request?
 In Level 5, I see that another workflow is running once a PR is merged to ``main``. What is it?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The workflow ``.github/workflows/matrix-and-codecov-on-merge-to-main.yml`` is triggered. The goal is to ensure the latest code is tested not only on Linux but also across multiple operating systems and Python versions. This workflow runs tests on macOS (both Apple Silicon and Intel chips), Linux, and Windows and against three different Python versions, including the latest configured version. To modify the Python versions used in the workflows, refer to :ref:`faq-github-actions-python-versions`.
+The workflow ``.github/workflows/matrix-and-codecov.yml`` is triggered. The goal is to ensure the latest code is tested not only on Linux but also across multiple operating systems and Python versions. This workflow runs tests on macOS (both Apple Silicon and Intel chips), Linux, and Windows and against three different Python versions, including the latest configured version. To modify the Python versions used in the workflows, refer to :ref:`faq-github-actions-python-versions`.
 
-.. note:: These workflow files call scripts located at https://github.com/scikit-package/release-scripts, which are centrally managed by the ``scikit-package`` development team. This centralized approach ensures that individual packages do not need to be updated separately when adding support for new Python versions or operating systems.
+.. note:: These workflow files call scripts located at https://github.com/scikit-package/release-scripts, which are centrally managed by the ``scikit-package`` development team. Each workflow file calls one fixed release of these scripts, shown after the ``@`` in its ``uses:`` line. To move your package to a newer release of the scripts, for example to add support for a new Python version or operating system, run ``package update``, which replaces these workflow files with the ones in the latest ``scikit-package`` release.
 
 I am encountering a 'build' is requesting 'pull-requests: write' error. How do I fix it?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -572,7 +647,7 @@ To do so, you can enter the ``run:`` command under the ``with:`` section in the 
       echo "Done installing <package-name>"
     ...
 
-- In Level 5, the relevant workflow files are ``.github/workflows/matrix-and-codecov-on-merge-to-main.yml`` and ``.github/workflows/tests-on-pr.yml``.
+- In Level 5, the relevant workflow files are ``.github/workflows/matrix-and-codecov.yml`` and ``.github/workflows/tests-on-pr.yml``.
 - In Level 4, the relevant workflow file is ``.github/workflows/_tests-on-pr-no-codecov-no-headless.yml``.
 
 Here we provide a bit more context on how the ``run:`` commands are used. The extra CLI commands are inserted into the reusable GitHub workflow under the ``Run extra user-defined CLI commands`` section of the reusable workflow file:
@@ -600,11 +675,11 @@ After this step, the reusable workflow then runs the ``pytest`` command. To see 
 I have a private repo and don't have a Codecov paid plan.  Can I modify the CI workflows for this situation?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-By default, the workflows in ``tests-on-pr.yml`` and ``matrix-and-codecov-on-merge-to-main.yml`` will have a section that uploads the code coverage to Codecov, and CI will fail if unsuccessful. Codecov is available for free on public repositories but requires a paid plan to run on private repositories. In the latter case, if you would like to turn off Codecov, we offer an alternative CI workflow that runs the tests without it.
+By default, the workflows in ``tests-on-pr.yml`` and ``matrix-and-codecov.yml`` will have a section that uploads the code coverage to Codecov, and CI will fail if unsuccessful. Codecov is available for free on public repositories but requires a paid plan to run on private repositories. In the latter case, if you would like to turn off Codecov, we offer an alternative CI workflow that runs the tests without it.
 
-In addition to being able to customize additional commands to be run in the ``run:`` section (see :ref:`faq-github-actions-extra-cli-commands` above), you can also change the workflows that you want your repository to run. By default, ``scikit-package`` will run the ``tests-on-pr.yml`` and ``matrix-and-codecov-on-merge-to-main.yml`` workflows in the ``scikit-package/release-scripts`` repository. It is possible to override this default and run a different workflow for your CI if it is available in ``scikit-package/release-scripts``. For example, for the situation above we offer we offer ``tests-on-pr-no-codecov.yml`` and ``matrix-no-codecov-on-merge-to-main.yml`` which run the tests without Codecov.
+In addition to being able to customize additional commands to be run in the ``run:`` section (see :ref:`faq-github-actions-extra-cli-commands` above), you can also change the workflows that you want your repository to run. By default, ``scikit-package`` will run the ``tests-on-pr.yml`` and ``matrix-and-codecov.yml`` workflows in the ``scikit-package/release-scripts`` repository. It is possible to override this default and run a different workflow for your CI if it is available in ``scikit-package/release-scripts``. For example, for the situation above we offer we offer ``tests-on-pr-no-codecov.yml`` and ``matrix-no-codecov-on-merge-to-main.yml`` which run the tests without Codecov.
 
-To do so, you can modify the script that your workflow files are calling in the ``uses:`` section. Normally, you'd be calling the following in ``tests-on-pr.yml`` and ``matrix-and-codecov-on-merge-to-main.yml``, respectively.
+To do so, you can modify the script that your workflow files are calling in the ``uses:`` section. Normally, you'd be calling the following in ``tests-on-pr.yml`` and ``matrix-and-codecov.yml``, respectively.
 
 .. code-block:: yaml
 
@@ -614,7 +689,7 @@ To do so, you can modify the script that your workflow files are calling in the 
 
   uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov-on-merge-to-main.yml@v0
 
-Instead, call the following in ``tests-on-pr.yml`` and ``matrix-and-codecov-on-merge-to-main.yml``, respectively.
+Instead, call the following in ``tests-on-pr.yml`` and ``matrix-and-codecov.yml``, respectively.
 
 .. code-block:: yaml
 
@@ -647,7 +722,7 @@ What are ``docs.txt``, ``tests.txt``, ``build.txt``, and ``conda.txt`` files und
 
 :conda.txt: list all Conda packages required for running the package in GitHub CI. It should be typically identcal as the ``pip.txt`` file.
 
-:tests.txt: packages required for the testing suite to ensure all tests pass.
+:tests.txt: packages required for the testing suite to ensure all tests pass. It also lists ``scikit-package`` so that the ``package`` CLI, e.g., ``package add news``, is available in the package environment without switching to the ``skpkg-env`` environment.
 
 :docs.txt: packages required for building the package documentation page.
 
@@ -890,38 +965,78 @@ Add a description of the edits made in this PR. This should be a user-facing hig
 Maintaining ``scikit-package``
 ------------------------------
 
-How can I locally install ``scikit-package`` with edits I've made to the source code?
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. _faq-test-local-edits:
 
-The ``package update`` and ``package create public`` commands automatically reuse templates saved locally to
-``~/.cookiecutters/``. If you have made local edits to these commands and want to use/test them,
-begin by moving into the ``scikit-package`` repository on your local machine and locally install
-the package,
+How do I test changes I've made to ``scikit-package`` locally?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. code-block:: bash
+How you test depends on what you changed:
 
-    cd path/to/local/scikit-package
-    pip install .
+- If you changed the Python code in ``src/``, see `Testing a code change`_ below.
+- If you changed the template, meaning ``cookiecutter.json``, ``hooks/``, or anything
+  inside ``{{ cookiecutter.github_repo_name }}/``, see `Testing a template change`_ below.
 
-Then remove the existing template in the ``.cookiecutters/`` directory and
-copy the current version of the ``scikit-package`` repository to the ``.cookiecutters/`` directory,
+Testing a code change
+"""""""""""""""""""""
 
-.. code-block:: bash
+#. Set up the development environment described in the ``README``, then install
+   your local ``scikit-package`` in editable mode,
 
-  rm -rf ~/.cookiecutters/scikit-package
-  cp -R . ~/.cookiecutters/scikit-package
+   .. code-block:: bash
 
-If you want to test a git version of the template, you can also ``git clone``
-the repository to the ``.cookiecutters/`` directory,
+       cd path/to/local/scikit-package
+       pip install -e . --no-deps --no-build-isolation
 
-.. code-block:: bash
+#. Run the tests,
 
-  rm -rf ~/.cookiecutters/scikit-package
-  git clone https://github.com/scikit-package/scikit-package ~/.cookiecutters/scikit-package
+   .. code-block:: bash
 
-Then run ``package create`` or ``package update`` command and
-reply ``n`` to the first prompt asking you to redownload.
+       pytest
 
+#. Try the ``package`` command you changed. Because the install is editable,
+   your edits are used right away without reinstalling.
+
+Testing a template change
+"""""""""""""""""""""""""
+
+By default, ``package create public`` uses the latest released template from
+GitHub, so it will not see your edits. Use the ``-e`` (``--editable``) option to
+point it at your local repository instead.
+
+#. Install your local ``scikit-package`` in editable mode, as in step 1 of
+   `Testing a code change`_.
+
+#. Make an empty folder outside the repository and move into it,
+
+   .. code-block:: bash
+
+       mkdir ~/template-test
+       cd ~/template-test
+
+#. Build a test project from your local template,
+
+   .. code-block:: bash
+
+       package create -e path/to/local/scikit-package public
+
+   Put ``-e <path>`` before ``public``. Press Enter to accept each default answer.
+
+#. Open the new project folder (``diffpy.my-project`` if you kept the default
+   project name) and check that the files you edited in the template look the
+   way you expect.
+
+#. Delete the test folder when you are done,
+
+   .. code-block:: bash
+
+       cd ~
+       rm -rf ~/template-test
+
+.. note::
+
+   ``-e`` uses your local template exactly as it is on disk, including any
+   uncommitted edits, and still applies your ``~/.skpkgrc`` settings. It works
+   with ``package create public`` and ``package create manuscript``.
 
 When should we expect different Python versions to be supported in the GitHub workflows?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -939,9 +1054,57 @@ In https://github.com/scikit-package/scikit-package:
    :header-rows: 1
 
    * - File
-     - Variables to update
-   * - ``docs/source/conf.py``
-     - ``PYTHON_DEFAULT_MAX_VERSION`` and ``PYTHON_DEFAULT_MIN_VERSION``
+     - What to update
+   * - ``cookiecutter.json``
+     - ``minimum_supported_python_version`` and
+       ``maximum_supported_python_version``, the defaults for new and updated
+       packages. The documentation reads its version numbers from here.
+   * - ``hooks/post_gen_project.py``
+     - ``DEFAULT_MIN_PYTHON_VERSION`` and ``DEFAULT_MAX_PYTHON_VERSION``
+   * - ``pyproject.toml``
+     - ``requires-python`` and the ``Programming Language :: Python ::``
+       classifiers of ``scikit-package`` itself
+   * - ``README.rst`` and ``docs/source``
+     - The ``conda create ... python=3.x`` examples and the example prompts
+       and workflow snippets that show a version number
+
+Then run ``pytest``. The tests fail if the first three files disagree.
 
 In https://github.com/scikit-package/release-scripts, please modify the following file
 ``.github/workflows/_get-python-versions.yml`` for new fallback Python versions.
+
+A package moves to the new versions when it runs ``package update``. The
+supported Python versions saved in the ``cookiecutter.json`` of the package
+are not used, so the prompts show the new defaults. A package that needs
+other versions types them at the prompts.
+
+.. _faq-update-release-scripts-version:
+
+Which files should be modified when there is a new release of ``release-scripts``?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The workflow files of a new package are part of the template in this
+repository. They are copies of the files in ``.github/workflows/templates`` of
+https://github.com/scikit-package/release-scripts at one release, and they call
+the reusable workflows of that same release. No file is downloaded when a
+package is created or updated.
+
+To move the template to a new release of ``release-scripts``, in
+https://github.com/scikit-package/scikit-package:
+
+.. list-table::
+   :header-rows: 1
+
+   * - File
+     - What to update
+   * - ``{{ cookiecutter.github_repo_name }}/.github/workflows/*.yml``
+     - Replace with the files in ``.github/workflows/templates`` at the new
+       release tag, without editing them.
+   * - ``hooks/post_gen_project.py``
+     - ``RELEASE_SCRIPTS_VERSION``, and ``WORKFLOW_INPUT`` if the new files
+       use a new placeholder.
+
+Then run ``pytest``. The tests generate a package from the template and fail
+if a workflow file is missing or a placeholder is not filled in. Packages
+receive the new workflow files when they run ``package update`` after the next
+``scikit-package`` release.

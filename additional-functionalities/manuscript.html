@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Create a configured LaTeX manuscript folder with scikit-package &mdash; scikit-package 0.3.1 documentation</title>
+  <title>Create a configured LaTeX manuscript folder with scikit-package &mdash; scikit-package 0.4.0rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5869b996"></script>
+      <script src="../_static/documentation_options.js?v=2c570b0a"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -72,7 +72,12 @@
 <li class="toctree-l3"><a class="reference internal" href="#example">Example</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#want-a-new-manuscript-template">Want a new manuscript template?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#want-a-new-manuscript-template">Want a new manuscript template?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#how-journal-templates-work">How journal templates work</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#add-a-new-journal-template">Add a new journal template</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#make-the-new-template-available-in-package-create-manuscript">Make the new template available in <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">create</span> <span class="pre">manuscript</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="broadcast.html">Broadcast a GitHub issue to multiple repositories with <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code></a></li>
@@ -129,7 +134,7 @@
            <div itemprop="articleBody">
              
   <section id="create-a-configured-latex-manuscript-folder-with-scikit-package">
-<h1>Create a configured LaTeX manuscript folder with <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code><a class="headerlink" href="#create-a-configured-latex-manuscript-folder-with-scikit-package" title="Link to this heading"></a></h1>
+<span id="package-create-manuscript"></span><h1>Create a configured LaTeX manuscript folder with <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code><a class="headerlink" href="#create-a-configured-latex-manuscript-folder-with-scikit-package" title="Link to this heading"></a></h1>
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
 <p>This is a tutorial for using <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> to create a configured manuscript folder by running the command</p>
@@ -254,7 +259,7 @@ touch<span class="w"> </span>my-bib-file.bib
 </li>
 <li><p>Commit the change and sync the <code class="docutils literal notranslate"><span class="pre">my-latex-repo-example</span></code> repository in GitHub.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>.
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s1">&#39;skpkg: initialize a LaTeX repository&#39;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s1">'skpkg: initialize a LaTeX repository'</span>
 git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
 </pre></div>
 </div>
@@ -272,8 +277,45 @@ package<span class="w"> </span>create<span class="w"> </span>manuscript
 </section>
 </section>
 <section id="want-a-new-manuscript-template">
-<h2>Want a new manuscript template?<a class="headerlink" href="#want-a-new-manuscript-template" title="Link to this heading"></a></h2>
-<p>Feel free to contribute it! You are welcome to create issues and PRs in <a class="reference external" href="https://github.com/scikit-package/scikit-package-manuscript">scikit-package-manuscript</a>.</p>
+<span id="manuscript-add-journal-template"></span><h2>Want a new manuscript template?<a class="headerlink" href="#want-a-new-manuscript-template" title="Link to this heading"></a></h2>
+<p>Feel free to contribute it! Journal templates live in the <a class="reference external" href="https://github.com/scikit-package/scikit-package-manuscript">scikit-package-manuscript</a> repository. If you are not familiar with GitHub, please open an issue there and attach the journal’s LaTeX files, and we will add the template for you. Otherwise, follow the steps below.</p>
+<section id="how-journal-templates-work">
+<h3>How journal templates work<a class="headerlink" href="#how-journal-templates-work" title="Link to this heading"></a></h3>
+<p>Each journal template is a folder under <code class="docutils literal notranslate"><span class="pre">templates/</span></code> in <code class="docutils literal notranslate"><span class="pre">scikit-package-manuscript</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">templates/article</span></code>, <code class="docutils literal notranslate"><span class="pre">templates/iucr</span></code> and <code class="docutils literal notranslate"><span class="pre">templates/revtex</span></code>. When you run <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">create</span> <span class="pre">manuscript</span></code> and choose a <code class="docutils literal notranslate"><span class="pre">journal_template</span></code>, every file in that folder is copied into your new manuscript folder. Then the files from your <code class="docutils literal notranslate"><span class="pre">user_latex_repo_url</span></code> repository are copied in, and <code class="docutils literal notranslate"><span class="pre">manuscript.tex</span></code> is edited as follows:</p>
+<ul class="simple">
+<li><p>All <code class="docutils literal notranslate"><span class="pre">\usepackage</span></code> lines, together with the contents of <code class="docutils literal notranslate"><span class="pre">usepackages.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">newcommands.txt</span></code>, are placed directly below the <code class="docutils literal notranslate"><span class="pre">\documentclass</span></code> line.</p></li>
+<li><p>Any <code class="docutils literal notranslate"><span class="pre">\bibliography{...}</span></code> line is replaced by a single <code class="docutils literal notranslate"><span class="pre">\bibliography{...}</span></code> line that lists every <code class="docutils literal notranslate"><span class="pre">.bib</span></code> file in the manuscript folder, placed directly above <code class="docutils literal notranslate"><span class="pre">\end{document}</span></code>. Lines such as <code class="docutils literal notranslate"><span class="pre">\bibliographystyle{...}</span></code> are kept.</p></li>
+</ul>
+</section>
+<section id="add-a-new-journal-template">
+<h3>Add a new journal template<a class="headerlink" href="#add-a-new-journal-template" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Fork and clone <a class="reference external" href="https://github.com/scikit-package/scikit-package-manuscript">scikit-package-manuscript</a>, then create a new branch from <code class="docutils literal notranslate"><span class="pre">main</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">-b</span> <span class="pre">&lt;journal-name&gt;</span></code>.</p></li>
+<li><p>Create a folder <code class="docutils literal notranslate"><span class="pre">templates/&lt;journal-name&gt;</span></code>. Use a short lowercase name with hyphens, e.g. <code class="docutils literal notranslate"><span class="pre">phil-trans-a</span></code>. This name is what users will see in the <code class="docutils literal notranslate"><span class="pre">journal_template</span></code> prompt.</p></li>
+<li><p>Copy the journal’s LaTeX files (<code class="docutils literal notranslate"><span class="pre">.cls</span></code>, <code class="docutils literal notranslate"><span class="pre">.sty</span></code>, <code class="docutils literal notranslate"><span class="pre">.bst</span></code>, logos, etc.) into <code class="docutils literal notranslate"><span class="pre">templates/&lt;journal-name&gt;</span></code>.</p></li>
+<li><p>Add the main LaTeX file and name it <code class="docutils literal notranslate"><span class="pre">manuscript.tex</span></code>. If the journal calls its example file something else, e.g. <code class="docutils literal notranslate"><span class="pre">template.tex</span></code>, rename it. <code class="docutils literal notranslate"><span class="pre">manuscript.tex</span></code> must contain a <code class="docutils literal notranslate"><span class="pre">\documentclass</span></code> line and an <code class="docutils literal notranslate"><span class="pre">\end{document}</span></code> line. Put a <code class="docutils literal notranslate"><span class="pre">\bibliography{...}</span></code> line and the journal’s <code class="docutils literal notranslate"><span class="pre">\bibliographystyle{...}</span></code> line where the reference list should appear. We recommend copying <code class="docutils literal notranslate"><span class="pre">rebuttal.tex</span></code> and <code class="docutils literal notranslate"><span class="pre">supplementary-information.tex</span></code> from <code class="docutils literal notranslate"><span class="pre">templates/article</span></code> as well, so that every template provides the same set of files.</p></li>
+<li><p>Remove files that should not be in every new manuscript, such as LaTeX build files (<code class="docutils literal notranslate"><span class="pre">.aux</span></code>, <code class="docutils literal notranslate"><span class="pre">.log</span></code>, <code class="docutils literal notranslate"><span class="pre">.out</span></code>, <code class="docutils literal notranslate"><span class="pre">.bbl</span></code>) and the compiled PDF of the example. Avoid generic file names like <code class="docutils literal notranslate"><span class="pre">newcommands.txt</span></code> or <code class="docutils literal notranslate"><span class="pre">usepackages.txt</span></code>, because a file with the same name in a user’s LaTeX repository makes <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">create</span> <span class="pre">manuscript</span></code> stop with a <code class="docutils literal notranslate"><span class="pre">FileExistsError</span></code>.</p></li>
+<li><p>Add the template name to the <code class="docutils literal notranslate"><span class="pre">journal_template</span></code> list in <code class="docutils literal notranslate"><span class="pre">cookiecutter.json</span></code> at the top level of the repository. The first entry in the list is the default.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"journal_template"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"article"</span><span class="p">,</span><span class="w"> </span><span class="s2">"iucr"</span><span class="p">,</span><span class="w"> </span><span class="s2">"revtex"</span><span class="p">,</span><span class="w"> </span><span class="s2">"phil-trans-a"</span><span class="p">,</span><span class="w"> </span><span class="s2">"&lt;journal-name&gt;"</span><span class="p">],</span>
+</pre></div>
+</div>
+</li>
+<li><p>Add a news item under <code class="docutils literal notranslate"><span class="pre">news/</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">*</span> <span class="pre">Add</span> <span class="pre">&lt;journal</span> <span class="pre">name&gt;</span> <span class="pre">template.</span></code> under <code class="docutils literal notranslate"><span class="pre">**Added:**</span></code>. See <a class="reference internal" href="../programming-guides/billinge-group-standards.html#news-item-practice"><span class="std std-ref">Writing news items for release notes</span></a> for more information.</p></li>
+<li><p>Test the template on your computer before making a PR. Run <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">create</span></code> with the <code class="docutils literal notranslate"><span class="pre">-e</span></code> (editable) option and the path to your local <code class="docutils literal notranslate"><span class="pre">scikit-package-manuscript</span></code> folder, from an empty folder:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>~/test-manuscripts
+<span class="nb">cd</span><span class="w"> </span>~/test-manuscripts
+package<span class="w"> </span>create<span class="w"> </span>-e<span class="w"> </span>&lt;path-to-your-scikit-package-manuscript&gt;<span class="w"> </span>manuscript
+</pre></div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">-e</span></code>, <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">create</span> <span class="pre">manuscript</span></code> uses the template files exactly as they are in your local folder, including changes you have not committed, instead of the latest release on GitHub. Choose <code class="docutils literal notranslate"><span class="pre">&lt;journal-name&gt;</span></code> for <code class="docutils literal notranslate"><span class="pre">journal_template</span></code>. Then compile <code class="docutils literal notranslate"><span class="pre">manuscript.tex</span></code> in the new folder, e.g. with <code class="docutils literal notranslate"><span class="pre">pdflatex</span></code> and <code class="docutils literal notranslate"><span class="pre">bibtex</span></code>, or by uploading the folder to Overleaf, and check the PDF. Repeat until you are happy with the result.</p>
+</li>
+<li><p>Commit your changes, push the branch to your fork, and create a PR to the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch of <code class="docutils literal notranslate"><span class="pre">scikit-package-manuscript</span></code>. In the PR description, ask the maintainer to merge the PR and release a new version of <code class="docutils literal notranslate"><span class="pre">scikit-package-manuscript</span></code>.</p></li>
+</ol>
+</section>
+<section id="make-the-new-template-available-in-package-create-manuscript">
+<h3>Make the new template available in <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">create</span> <span class="pre">manuscript</span></code><a class="headerlink" href="#make-the-new-template-available-in-package-create-manuscript" title="Link to this heading"></a></h3>
+<p>Without <code class="docutils literal notranslate"><span class="pre">-e</span></code>, <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">create</span> <span class="pre">manuscript</span></code> uses the latest GitHub release of <code class="docutils literal notranslate"><span class="pre">scikit-package-manuscript</span></code>, not its <code class="docutils literal notranslate"><span class="pre">main</span></code> branch. A new template therefore becomes available to everyone only after the maintainer merges your PR and makes a new release using the normal release workflow. Once the new version appears at <a class="reference external" href="https://github.com/scikit-package/scikit-package-manuscript/releases">https://github.com/scikit-package/scikit-package-manuscript/releases</a>, run <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">create</span> <span class="pre">manuscript</span></code> and confirm that <code class="docutils literal notranslate"><span class="pre">&lt;journal-name&gt;</span></code> is offered in the <code class="docutils literal notranslate"><span class="pre">journal_template</span></code> prompt.</p>
+</section>
 </section>
 </section>
 

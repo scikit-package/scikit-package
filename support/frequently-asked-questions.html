@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frequently asked questions (FAQ) &mdash; scikit-package 0.3.1 documentation</title>
+  <title>Frequently asked questions (FAQ) &mdash; scikit-package 0.4.0rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5869b996"></script>
+      <script src="../_static/documentation_options.js?v=2c570b0a"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -110,6 +110,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#release-ci-failed-what-should-i-do">Release CI failed. What should I do?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#how-is-the-package-version-set-and-retrieved">How is the package version set and retrieved?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#how-do-i-include-exclude-files-in-pypi-release">How do I include/exclude files in PyPI release?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-do-i-include-data-files-that-my-package-needs-at-runtime">How do I include data files that my package needs at runtime?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#why-have-we-decided-to-include-test-files-in-the-pypi-source-distribution">Why have we decided to include test files in the PyPI source distribution?</a></li>
 </ul>
 </li>
@@ -157,9 +158,14 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#maintaining-scikit-package">Maintaining <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#how-can-i-locally-install-scikit-package-with-edits-i-ve-made-to-the-source-code">How can I locally install <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> with edits I’ve made to the source code?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-do-i-test-changes-i-ve-made-to-scikit-package-locally">How do I test changes I’ve made to <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> locally?</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#testing-a-code-change">Testing a code change</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#testing-a-template-change">Testing a template change</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="#when-should-we-expect-different-python-versions-to-be-supported-in-the-github-workflows">When should we expect different Python versions to be supported in the GitHub workflows?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#which-files-should-be-modified-when-there-is-a-new-python-version">Which files should be modified when there is a new Python version?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#which-files-should-be-modified-when-there-is-a-new-release-of-release-scripts">Which files should be modified when there is a new release of <code class="docutils literal notranslate"><span class="pre">release-scripts</span></code>?</a></li>
 </ul>
 </li>
 </ul>
@@ -346,15 +352,15 @@ For the purposes of branding and also differentiating packages with similar name
 </ol>
 <blockquote>
 <div><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;default_context&quot;</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">"default_context"</span><span class="p">:</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;maintainer_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;local-default-maintainer-name&gt;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;maintainer_email&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;local-default-maintainer-email&gt;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;maintainer_github_username&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;local-default-maintainer-github-username&gt;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;github_username_or_orgname&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;local-default-github-username-or-orgname&gt;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;contributors&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;local-default-contributors-name&gt;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;license_holders&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;local-default-license-holders-name&gt;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;project_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;local-default-project-name&gt;&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"authors"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Your Name &lt;you@example.org&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"maintainers"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Your Name &lt;you@example.org&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"authorized_maintainer_github_username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;local-default-maintainer-github-username&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"github_username_or_orgname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;local-default-github-username-or-orgname&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"contributors"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;local-default-contributors-name&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"license_holders"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;local-default-license-holders-name&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"project_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;local-default-project-name&gt;"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
@@ -403,6 +409,16 @@ For the purposes of branding and also differentiating packages with similar name
 <p>Here, we don’t want to bump a new version. As the next step, delete the Git tag in the local by running <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">tag</span> <span class="pre">-d</span> <span class="pre">&lt;tagname&gt;</span></code> and visit <code class="docutils literal notranslate"><span class="pre">https://github.com/&lt;org-or-username&gt;/&lt;package-name&gt;/tags</span></code> to delete it in the remote. Then, follow the same process for a full release by creating a new tag and pushing it to the remote.</p>
 </div>
 </li>
+<li><p>Did you encounter <code class="docutils literal notranslate"><span class="pre">Tag</span> <span class="pre">&lt;version&gt;</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">latest</span> <span class="pre">commit</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">main</span> <span class="pre">branch</span></code>, or <code class="docutils literal notranslate"><span class="pre">Your</span> <span class="pre">local</span> <span class="pre">changes</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">following</span> <span class="pre">files</span> <span class="pre">would</span> <span class="pre">be</span> <span class="pre">overwritten</span> <span class="pre">by</span> <span class="pre">checkout:</span> <span class="pre">CHANGELOG.rst</span></code>? The tag was created on a commit that is not the latest commit on <code class="docutils literal notranslate"><span class="pre">main</span></code>, for example on a feature branch or before the last pull request was merged. A full release updates <code class="docutils literal notranslate"><span class="pre">CHANGELOG.rst</span></code> on <code class="docutils literal notranslate"><span class="pre">main</span></code>, so the tag must be on the latest commit of <code class="docutils literal notranslate"><span class="pre">main</span></code>. Merge all pull requests for the release, then delete the tag and create it again on <code class="docutils literal notranslate"><span class="pre">main</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>push<span class="w"> </span>upstream<span class="w"> </span>:refs/tags/&lt;version&gt;
+git<span class="w"> </span>tag<span class="w"> </span>-d<span class="w"> </span>&lt;version&gt;
+git<span class="w"> </span>checkout<span class="w"> </span>main<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>pull<span class="w"> </span>upstream<span class="w"> </span>main
+git<span class="w"> </span>tag<span class="w"> </span>&lt;version&gt;
+git<span class="w"> </span>push<span class="w"> </span>upstream<span class="w"> </span>&lt;version&gt;
+</pre></div>
+</div>
+<p>Here, we don’t want to bump a new version, as no release was made.</p>
+</li>
 </ul>
 </section>
 <section id="how-is-the-package-version-set-and-retrieved">
@@ -427,6 +443,50 @@ global-exclude .DS_Store  # Exclude Mac filesystem artifacts.
 global-exclude __pycache__  # Exclude Python cache directories.
 global-exclude .git*  # Exclude git files and directories.
 </pre></div>
+</div>
+</section>
+<section id="how-do-i-include-data-files-that-my-package-needs-at-runtime">
+<span id="faq-runtime-data"></span><h3>How do I include data files that my package needs at runtime?<a class="headerlink" href="#how-do-i-include-data-files-that-my-package-needs-at-runtime" title="Link to this heading"></a></h3>
+<p>Some packages need data files at runtime, such as pre-computed coefficients.
+This applies only to small data files that the code needs in order to run.
+Data used only for tests, examples, or documentation should not be shipped
+with the package. Place runtime data files inside your package under <code class="docutils literal notranslate"><span class="pre">src</span></code>
+so they are installed together with the code:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>├── src
+│   ├── &lt;package_name&gt;
+│   │   ├── __init__.py
+│   │   ├── functions.py
+│   │   └── data
+│   │       ├── coefficients.csv
+│   │       └── table.xy
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">MANIFEST.in</span></code> file in <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> already includes everything
+under <code class="docutils literal notranslate"><span class="pre">src</span></code> with <code class="docutils literal notranslate"><span class="pre">graft</span> <span class="pre">src</span></code>. To make it explicit that these files must be
+installed with the package, also add the following to <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[tool.setuptools.package-data]</span>
+<span class="s2">"&lt;package_name&gt;"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"data/*"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>For a namespace package, use the full import name, e.g., <code class="docutils literal notranslate"><span class="pre">&quot;diffpy.labpdfproc&quot;</span></code>.</p>
+<p>In your code, locate the files with <code class="docutils literal notranslate"><span class="pre">importlib.resources.files</span></code>, the
+standard-library way to access data inside an installed package, instead of
+building paths from <code class="docutils literal notranslate"><span class="pre">__file__</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">importlib.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">files</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">data_dir</span> <span class="o">=</span> <span class="n">files</span><span class="p">(</span><span class="s2">"&lt;package_name&gt;"</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"data"</span>
+<span class="n">coefficients</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">data_dir</span> <span class="o">/</span> <span class="s2">"coefficients.csv"</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="s2">","</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">files()</span></code> finds the data wherever the package is installed, whether from
+PyPI, conda-forge, or a local <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">.</span></code>. A path relative to the
+current working directory, such as <code class="docutils literal notranslate"><span class="pre">&quot;data/coefficients.csv&quot;</span></code>, only works
+when the code is run from a particular directory.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>For a working example, see <a class="reference external" href="https://github.com/diffpy/diffpy.labpdfproc/pull/216">https://github.com/diffpy/diffpy.labpdfproc/pull/216</a>.</p>
 </div>
 </section>
 <section id="why-have-we-decided-to-include-test-files-in-the-pypi-source-distribution">
@@ -470,7 +530,7 @@ make<span class="w"> </span>html
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p>You can use a <code class="docutils literal notranslate"><span class="pre">alias</span></code> shortcut. Open <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> in your text editor and add the following line:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">alias</span><span class="w"> </span><span class="nv">doc</span><span class="o">=</span><span class="s1">&#39;cd docs &amp;&amp; make html &amp;&amp; open build/html/index.html &amp;&amp; cd ..&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">alias</span><span class="w"> </span><span class="nv">doc</span><span class="o">=</span><span class="s1">'cd docs &amp;&amp; make html &amp;&amp; open build/html/index.html &amp;&amp; cd ..'</span>
 </pre></div>
 </div>
 <p>Apply the changes to your current terminal session:</p>
@@ -530,33 +590,33 @@ sphinxcontrib-apidoc
 <li><p>Replace the following code block in your <code class="docutils literal notranslate"><span class="pre">docs/source/conf.py</span></code> file from</p>
 <blockquote>
 <div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">extensions</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;sphinx.ext.autodoc&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sphinx.ext.napoleon&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sphinx.ext.todo&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sphinx.ext.viewcode&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sphinx.ext.intersphinx&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sphinx_rtd_theme&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sphinx_copybutton&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;m2r2&quot;</span><span class="p">,</span>
+    <span class="s2">"sphinx.ext.autodoc"</span><span class="p">,</span>
+    <span class="s2">"sphinx.ext.napoleon"</span><span class="p">,</span>
+    <span class="s2">"sphinx.ext.todo"</span><span class="p">,</span>
+    <span class="s2">"sphinx.ext.viewcode"</span><span class="p">,</span>
+    <span class="s2">"sphinx.ext.intersphinx"</span><span class="p">,</span>
+    <span class="s2">"sphinx_rtd_theme"</span><span class="p">,</span>
+    <span class="s2">"sphinx_copybutton"</span><span class="p">,</span>
+    <span class="s2">"m2r2"</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
 <p>to</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">extensions</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;sphinxcontrib.apidoc&quot;</span><span class="p">,</span>  <span class="c1"># Add this extension to run sphinx-apidoc</span>
-    <span class="s2">&quot;sphinx.ext.napoleon&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sphinx.ext.todo&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sphinx.ext.viewcode&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sphinx.ext.intersphinx&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sphinx_rtd_theme&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sphinx_copybutton&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;m2r2&quot;</span><span class="p">,</span>
+    <span class="s2">"sphinxcontrib.apidoc"</span><span class="p">,</span>  <span class="c1"># Add this extension to run sphinx-apidoc</span>
+    <span class="s2">"sphinx.ext.napoleon"</span><span class="p">,</span>
+    <span class="s2">"sphinx.ext.todo"</span><span class="p">,</span>
+    <span class="s2">"sphinx.ext.viewcode"</span><span class="p">,</span>
+    <span class="s2">"sphinx.ext.intersphinx"</span><span class="p">,</span>
+    <span class="s2">"sphinx_rtd_theme"</span><span class="p">,</span>
+    <span class="s2">"sphinx_copybutton"</span><span class="p">,</span>
+    <span class="s2">"m2r2"</span><span class="p">,</span>
 <span class="p">]</span>
 
 <span class="c1"># Configure where to find the source code and write API .rst files</span>
-<span class="n">apidoc_module_dir</span> <span class="o">=</span> <span class="s1">&#39;../../src/&lt;package_dir_name&gt;&#39;</span>
-<span class="n">apidoc_output_dir</span> <span class="o">=</span> <span class="s1">&#39;api&#39;</span>
-<span class="n">apidoc_excluded_paths</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;tests&#39;</span><span class="p">]</span>
+<span class="n">apidoc_module_dir</span> <span class="o">=</span> <span class="s1">'../../src/&lt;package_dir_name&gt;'</span>
+<span class="n">apidoc_output_dir</span> <span class="o">=</span> <span class="s1">'api'</span>
+<span class="n">apidoc_excluded_paths</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'tests'</span><span class="p">]</span>
 <span class="n">apidoc_separate_modules</span> <span class="o">=</span> <span class="kc">True</span>
 </pre></div>
 </div>
@@ -674,12 +734,12 @@ sphinxcontrib-apidoc
 <span id="faq-doc-favicon-logo"></span><h3>How do I add a favicon and logo to the documentation?<a class="headerlink" href="#how-do-i-add-a-favicon-and-logo-to-the-documentation" title="Link to this heading"></a></h3>
 <p>In <code class="docutils literal notranslate"><span class="pre">docs/source/conf.py</span></code>, add the following lines:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">html_theme_options</span> <span class="o">=</span> <span class="p">{</span>
-  <span class="s2">&quot;navigation_with_keys&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-  <span class="s2">&quot;logo_only&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+  <span class="s2">"navigation_with_keys"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+  <span class="s2">"logo_only"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
 <span class="p">}</span>
 
-<span class="n">html_favicon</span> <span class="o">=</span> <span class="s2">&quot;&lt;path-to-favicon&gt;&quot;</span>
-<span class="n">html_logo</span> <span class="o">=</span> <span class="s2">&quot;&lt;path-to-logo&gt;&quot;</span>
+<span class="n">html_favicon</span> <span class="o">=</span> <span class="s2">"&lt;path-to-favicon&gt;"</span>
+<span class="n">html_logo</span> <span class="o">=</span> <span class="s2">"&lt;path-to-logo&gt;"</span>
 </pre></div>
 </div>
 <p>The clickable logo will be displayed above the menu bar on the left side of the page.</p>
@@ -700,13 +760,19 @@ sphinxcontrib-apidoc
 <span id="faq-github-actions"></span><h2>GitHub Actions<a class="headerlink" href="#github-actions" title="Link to this heading"></a></h2>
 <section id="in-level-5-how-do-i-set-different-python-versions-for-github-ci">
 <span id="faq-github-actions-python-versions"></span><h3>In Level 5, how do I set different Python versions for GitHub CI?<a class="headerlink" href="#in-level-5-how-do-i-set-different-python-versions-for-github-ci" title="Link to this heading"></a></h3>
-<p>By default, GitHub CI uses the Python versions declared in the
-<code class="docutils literal notranslate"><span class="pre">Programming</span> <span class="pre">Language</span> <span class="pre">::</span> <span class="pre">Python</span> <span class="pre">::</span></code> classifiers in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.</p>
-<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="s1">&#39;Programming Language :: Python :: 3.12&#39;</span>
-<span class="s1">&#39;Programming Language :: Python :: 3.13&#39;</span>
-<span class="s1">&#39;Programming Language :: Python :: 3.14&#39;</span>
+<p>By default, GitHub CI uses <code class="docutils literal notranslate"><span class="pre">requires-python</span></code> in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.
+Keep this field up to date when changing the package’s Python support:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project]</span>
+<span class="n">requires-python</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"&gt;=3.13, &lt;3.16"</span>
 </pre></div>
 </div>
+<p>This example selects Python 3.13, 3.14, and 3.15. Automatic selection supports
+one-line ranges of the form <code class="docutils literal notranslate"><span class="pre">&gt;=3.x,</span> <span class="pre">&lt;3.y</span></code>, with minor versions only.
+Other forms, including open-ended ranges and patch-specific constraints,
+stop the workflow with an error. Use explicit workflow versions when a
+different selection is needed.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">requires-python</span></code> is absent, CI uses the
+<code class="docutils literal notranslate"><span class="pre">Programming</span> <span class="pre">Language</span> <span class="pre">::</span> <span class="pre">Python</span> <span class="pre">::</span></code> classifiers instead.</p>
 <p>You may override the Python versions above (those in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>)
 for GitHub CI workflows by specifying them directly in the workflow files:</p>
 <ol class="arabic simple">
@@ -719,7 +785,7 @@ for GitHub CI workflows by specifying them directly in the workflow files:</p>
 <span class="w">      </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package</span>
 <span class="w">      </span><span class="nt">c_extension</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">      </span><span class="nt">headless</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">      </span><span class="nt">python_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.12</span>
+<span class="w">      </span><span class="nt">python_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.14</span>
 <span class="w">    </span><span class="nt">secrets</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">CODECOV_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.CODECOV_TOKEN }}</span>
 </pre></div>
@@ -734,11 +800,11 @@ for GitHub CI workflows by specifying them directly in the workflow files:</p>
 <span class="w">      </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package</span>
 <span class="w">      </span><span class="nt">c_extension</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">      </span><span class="nt">headless</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">      </span><span class="nt">python_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.12</span>
+<span class="w">      </span><span class="nt">python_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.14</span>
 </pre></div>
 </div>
 <ol class="arabic simple" start="3">
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">python_versions</span></code> in <code class="docutils literal notranslate"><span class="pre">.github/workflows/_matrix-and-codecov-on-merge-to-main.yml</span></code>:</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">python_versions</span></code> in <code class="docutils literal notranslate"><span class="pre">.github/workflows/matrix-and-codecov.yml</span></code>:</p></li>
 </ol>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">jobs</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">matrix-coverage</span><span class="p">:</span>
@@ -747,11 +813,12 @@ for GitHub CI workflows by specifying them directly in the workflow files:</p>
 <span class="w">      </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package</span>
 <span class="w">      </span><span class="nt">c_extension</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">      </span><span class="nt">headless</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">      </span><span class="nt">python_versions</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;3.11,3.12&quot;</span>
+<span class="w">      </span><span class="nt">python_versions</span><span class="p">:</span><span class="w"> </span><span class="s">"3.13,3.14"</span>
 </pre></div>
 </div>
-<p>If no Python versions are provided in either <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> or the workflow
-files, the default Python version used in GitHub CI is 3.14.</p>
+<p>If neither source provides versions and there is no workflow override,
+CI uses the scikit-package default versions. Single-version jobs use the
+latest selected version.</p>
 </section>
 <section id="in-level-5-what-are-the-workflows-running-in-each-pull-request">
 <h3>In Level 5, what are the workflows running in each pull request?<a class="headerlink" href="#in-level-5-what-are-the-workflows-running-in-each-pull-request" title="Link to this heading"></a></h3>
@@ -764,10 +831,10 @@ files, the default Python version used in GitHub CI is 3.14.</p>
 </section>
 <section id="in-level-5-i-see-that-another-workflow-is-running-once-a-pr-is-merged-to-main-what-is-it">
 <h3>In Level 5, I see that another workflow is running once a PR is merged to <code class="docutils literal notranslate"><span class="pre">main</span></code>. What is it?<a class="headerlink" href="#in-level-5-i-see-that-another-workflow-is-running-once-a-pr-is-merged-to-main-what-is-it" title="Link to this heading"></a></h3>
-<p>The workflow <code class="docutils literal notranslate"><span class="pre">.github/workflows/matrix-and-codecov-on-merge-to-main.yml</span></code> is triggered. The goal is to ensure the latest code is tested not only on Linux but also across multiple operating systems and Python versions. This workflow runs tests on macOS (both Apple Silicon and Intel chips), Linux, and Windows and against three different Python versions, including the latest configured version. To modify the Python versions used in the workflows, refer to <a class="reference internal" href="#faq-github-actions-python-versions"><span class="std std-ref">In Level 5, how do I set different Python versions for GitHub CI?</span></a>.</p>
+<p>The workflow <code class="docutils literal notranslate"><span class="pre">.github/workflows/matrix-and-codecov.yml</span></code> is triggered. The goal is to ensure the latest code is tested not only on Linux but also across multiple operating systems and Python versions. This workflow runs tests on macOS (both Apple Silicon and Intel chips), Linux, and Windows and against three different Python versions, including the latest configured version. To modify the Python versions used in the workflows, refer to <a class="reference internal" href="#faq-github-actions-python-versions"><span class="std std-ref">In Level 5, how do I set different Python versions for GitHub CI?</span></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>These workflow files call scripts located at <a class="reference external" href="https://github.com/scikit-package/release-scripts">https://github.com/scikit-package/release-scripts</a>, which are centrally managed by the <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> development team. This centralized approach ensures that individual packages do not need to be updated separately when adding support for new Python versions or operating systems.</p>
+<p>These workflow files call scripts located at <a class="reference external" href="https://github.com/scikit-package/release-scripts">https://github.com/scikit-package/release-scripts</a>, which are centrally managed by the <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> development team. Each workflow file calls one fixed release of these scripts, shown after the <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> in its <code class="docutils literal notranslate"><span class="pre">uses:</span></code> line. To move your package to a newer release of the scripts, for example to add support for a new Python version or operating system, run <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span></code>, which replaces these workflow files with the ones in the latest <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> release.</p>
 </div>
 </section>
 <section id="i-am-encountering-a-build-is-requesting-pull-requests-write-error-how-do-i-fix-it">
@@ -807,12 +874,12 @@ files, the default Python version used in GitHub CI is 3.14.</p>
 <span class="w">  </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;package-name&gt;</span>
 <span class="w">  </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
 <span class="w">    </span><span class="no">pip install &lt;package-name&gt;</span>
-<span class="w">    </span><span class="no">echo &quot;Done installing &lt;package-name&gt;&quot;</span>
+<span class="w">    </span><span class="no">echo "Done installing &lt;package-name&gt;"</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>In Level 5, the relevant workflow files are <code class="docutils literal notranslate"><span class="pre">.github/workflows/matrix-and-codecov-on-merge-to-main.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">.github/workflows/tests-on-pr.yml</span></code>.</p></li>
+<li><p>In Level 5, the relevant workflow files are <code class="docutils literal notranslate"><span class="pre">.github/workflows/matrix-and-codecov.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">.github/workflows/tests-on-pr.yml</span></code>.</p></li>
 <li><p>In Level 4, the relevant workflow file is <code class="docutils literal notranslate"><span class="pre">.github/workflows/_tests-on-pr-no-codecov-no-headless.yml</span></code>.</p></li>
 </ul>
 <p>Here we provide a bit more context on how the <code class="docutils literal notranslate"><span class="pre">run:</span></code> commands are used. The extra CLI commands are inserted into the reusable GitHub workflow under the <code class="docutils literal notranslate"><span class="pre">Run</span> <span class="pre">extra</span> <span class="pre">user-defined</span> <span class="pre">CLI</span> <span class="pre">commands</span></code> section of the reusable workflow file:</p>
@@ -827,7 +894,7 @@ files, the default Python version used in GitHub CI is 3.14.</p>
 
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Run extra user-defined CLI commands</span>
 <span class="w">  </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<span class="w">    </span><span class="no">echo &quot;${{ inputs.run }}&quot; &gt; user-commands.sh</span>
+<span class="w">    </span><span class="no">echo "${{ inputs.run }}" &gt; user-commands.sh</span>
 <span class="w">    </span><span class="no">bash user-commands.sh</span>
 </pre></div>
 </div>
@@ -835,16 +902,16 @@ files, the default Python version used in GitHub CI is 3.14.</p>
 </section>
 <section id="i-have-a-private-repo-and-don-t-have-a-codecov-paid-plan-can-i-modify-the-ci-workflows-for-this-situation">
 <span id="faq-private-repo-no-codecov"></span><h3>I have a private repo and don’t have a Codecov paid plan.  Can I modify the CI workflows for this situation?<a class="headerlink" href="#i-have-a-private-repo-and-don-t-have-a-codecov-paid-plan-can-i-modify-the-ci-workflows-for-this-situation" title="Link to this heading"></a></h3>
-<p>By default, the workflows in <code class="docutils literal notranslate"><span class="pre">tests-on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-and-codecov-on-merge-to-main.yml</span></code> will have a section that uploads the code coverage to Codecov, and CI will fail if unsuccessful. Codecov is available for free on public repositories but requires a paid plan to run on private repositories. In the latter case, if you would like to turn off Codecov, we offer an alternative CI workflow that runs the tests without it.</p>
-<p>In addition to being able to customize additional commands to be run in the <code class="docutils literal notranslate"><span class="pre">run:</span></code> section (see <a class="reference internal" href="#faq-github-actions-extra-cli-commands"><span class="std std-ref">How can I add extra CLI commands in the GitHub workflow for running tests?</span></a> above), you can also change the workflows that you want your repository to run. By default, <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> will run the <code class="docutils literal notranslate"><span class="pre">tests-on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-and-codecov-on-merge-to-main.yml</span></code> workflows in the <code class="docutils literal notranslate"><span class="pre">scikit-package/release-scripts</span></code> repository. It is possible to override this default and run a different workflow for your CI if it is available in <code class="docutils literal notranslate"><span class="pre">scikit-package/release-scripts</span></code>. For example, for the situation above we offer we offer <code class="docutils literal notranslate"><span class="pre">tests-on-pr-no-codecov.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-no-codecov-on-merge-to-main.yml</span></code> which run the tests without Codecov.</p>
-<p>To do so, you can modify the script that your workflow files are calling in the <code class="docutils literal notranslate"><span class="pre">uses:</span></code> section. Normally, you’d be calling the following in <code class="docutils literal notranslate"><span class="pre">tests-on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-and-codecov-on-merge-to-main.yml</span></code>, respectively.</p>
+<p>By default, the workflows in <code class="docutils literal notranslate"><span class="pre">tests-on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-and-codecov.yml</span></code> will have a section that uploads the code coverage to Codecov, and CI will fail if unsuccessful. Codecov is available for free on public repositories but requires a paid plan to run on private repositories. In the latter case, if you would like to turn off Codecov, we offer an alternative CI workflow that runs the tests without it.</p>
+<p>In addition to being able to customize additional commands to be run in the <code class="docutils literal notranslate"><span class="pre">run:</span></code> section (see <a class="reference internal" href="#faq-github-actions-extra-cli-commands"><span class="std std-ref">How can I add extra CLI commands in the GitHub workflow for running tests?</span></a> above), you can also change the workflows that you want your repository to run. By default, <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> will run the <code class="docutils literal notranslate"><span class="pre">tests-on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-and-codecov.yml</span></code> workflows in the <code class="docutils literal notranslate"><span class="pre">scikit-package/release-scripts</span></code> repository. It is possible to override this default and run a different workflow for your CI if it is available in <code class="docutils literal notranslate"><span class="pre">scikit-package/release-scripts</span></code>. For example, for the situation above we offer we offer <code class="docutils literal notranslate"><span class="pre">tests-on-pr-no-codecov.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-no-codecov-on-merge-to-main.yml</span></code> which run the tests without Codecov.</p>
+<p>To do so, you can modify the script that your workflow files are calling in the <code class="docutils literal notranslate"><span class="pre">uses:</span></code> section. Normally, you’d be calling the following in <code class="docutils literal notranslate"><span class="pre">tests-on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-and-codecov.yml</span></code>, respectively.</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@v0</span>
 </pre></div>
 </div>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_matrix-and-codecov-on-merge-to-main.yml@v0</span>
 </pre></div>
 </div>
-<p>Instead, call the following in <code class="docutils literal notranslate"><span class="pre">tests-on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-and-codecov-on-merge-to-main.yml</span></code>, respectively.</p>
+<p>Instead, call the following in <code class="docutils literal notranslate"><span class="pre">tests-on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-and-codecov.yml</span></code>, respectively.</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_tests-on-pr-no-codecov.yml@v0</span>
 </pre></div>
 </div>
@@ -871,7 +938,7 @@ files, the default Python version used in GitHub CI is 3.14.</p>
 <dd class="field-even"><p>list all Conda packages required for running the package in GitHub CI. It should be typically identcal as the <code class="docutils literal notranslate"><span class="pre">pip.txt</span></code> file.</p>
 </dd>
 <dt class="field-odd">tests.txt<span class="colon">:</span></dt>
-<dd class="field-odd"><p>packages required for the testing suite to ensure all tests pass.</p>
+<dd class="field-odd"><p>packages required for the testing suite to ensure all tests pass. It also lists <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> so that the <code class="docutils literal notranslate"><span class="pre">package</span></code> CLI, e.g., <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">add</span> <span class="pre">news</span></code>, is available in the package environment without switching to the <code class="docutils literal notranslate"><span class="pre">skpkg-env</span></code> environment.</p>
 </dd>
 <dt class="field-even">docs.txt<span class="colon">:</span></dt>
 <dd class="field-even"><p>packages required for building the package documentation page.</p>
@@ -1008,7 +1075,7 @@ git<span class="w"> </span>pull<span class="w"> </span>upstream<span class="w"> 
 </pre></div>
 </div>
 <p>Then, now you want to commit the changes with a message describing the changes.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;docs: added a FAQ section in the README&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"docs: added a FAQ section in the README"</span>
 </pre></div>
 </div>
 <p>Now, you want to push the changes to the <code class="docutils literal notranslate"><span class="pre">origin</span></code> repository under your account. Recall <code class="docutils literal notranslate"><span class="pre">origin</span></code> refers to the forked repository under your account hosted by GitHub.</p>
@@ -1035,11 +1102,11 @@ git<span class="w"> </span>pull<span class="w"> </span>upstream<span class="w"> 
 <section id="how-can-i-automate-the-process-of-creating-a-new-file-from-the-command-line">
 <span id="faq-github-news-automate"></span><h3>How can I automate the process of creating a new file from the command line?<a class="headerlink" href="#how-can-i-automate-the-process-of-creating-a-new-file-from-the-command-line" title="Link to this heading"></a></h3>
 <p>Add the following line to <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> or <code class="docutils literal notranslate"><span class="pre">~/.zshrc</span></code> file:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">alias</span><span class="w"> </span><span class="nv">cpnews</span><span class="o">=</span><span class="s2">&quot;cp news/TEMPLATE.rst news/</span><span class="k">$(</span>git<span class="w"> </span>rev-parse<span class="w"> </span>--abbrev-ref<span class="w"> </span>HEAD<span class="k">)</span><span class="s2">.rst&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">alias</span><span class="w"> </span><span class="nv">cpnews</span><span class="o">=</span><span class="s2">"cp news/TEMPLATE.rst news/</span><span class="k">$(</span>git<span class="w"> </span>rev-parse<span class="w"> </span>--abbrev-ref<span class="w"> </span>HEAD<span class="k">)</span><span class="s2">.rst"</span>
 </pre></div>
 </div>
 <p>Optionally, if you also want to apply <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code> for the <code class="docutils literal notranslate"><span class="pre">news/&lt;branch-name&gt;.rst</span></code> created, you can use the following command instead:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">alias</span><span class="w"> </span><span class="nv">cpnews</span><span class="o">=</span><span class="s1">&#39;cp news/TEMPLATE.rst news/$(git rev-parse --abbrev-ref HEAD).rst &amp;&amp; git add news/$(git rev-parse --abbrev-ref HEAD).rst&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">alias</span><span class="w"> </span><span class="nv">cpnews</span><span class="o">=</span><span class="s1">'cp news/TEMPLATE.rst news/$(git rev-parse --abbrev-ref HEAD).rst &amp;&amp; git add news/$(git rev-parse --abbrev-ref HEAD).rst'</span>
 </pre></div>
 </div>
 <p>Run the following command to apply the shell configuration:</p>
@@ -1057,30 +1124,70 @@ git<span class="w"> </span>pull<span class="w"> </span>upstream<span class="w"> 
 </section>
 <section id="maintaining-scikit-package">
 <h2>Maintaining <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code><a class="headerlink" href="#maintaining-scikit-package" title="Link to this heading"></a></h2>
-<section id="how-can-i-locally-install-scikit-package-with-edits-i-ve-made-to-the-source-code">
-<h3>How can I locally install <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> with edits I’ve made to the source code?<a class="headerlink" href="#how-can-i-locally-install-scikit-package-with-edits-i-ve-made-to-the-source-code" title="Link to this heading"></a></h3>
-<p>The <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span></code> and <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">create</span> <span class="pre">public</span></code> commands automatically reuse templates saved locally to
-<code class="docutils literal notranslate"><span class="pre">~/.cookiecutters/</span></code>. If you have made local edits to these commands and want to use/test them,
-begin by moving into the <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> repository on your local machine and locally install
-the package,</p>
+<section id="how-do-i-test-changes-i-ve-made-to-scikit-package-locally">
+<span id="faq-test-local-edits"></span><h3>How do I test changes I’ve made to <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> locally?<a class="headerlink" href="#how-do-i-test-changes-i-ve-made-to-scikit-package-locally" title="Link to this heading"></a></h3>
+<p>How you test depends on what you changed:</p>
+<ul class="simple">
+<li><p>If you changed the Python code in <code class="docutils literal notranslate"><span class="pre">src/</span></code>, see <a class="reference internal" href="#testing-a-code-change">Testing a code change</a> below.</p></li>
+<li><p>If you changed the template, meaning <code class="docutils literal notranslate"><span class="pre">cookiecutter.json</span></code>, <code class="docutils literal notranslate"><span class="pre">hooks/</span></code>, or anything
+inside <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">cookiecutter.github_repo_name</span> <span class="pre">}}/</span></code>, see <a class="reference internal" href="#testing-a-template-change">Testing a template change</a> below.</p></li>
+</ul>
+<section id="testing-a-code-change">
+<h4>Testing a code change<a class="headerlink" href="#testing-a-code-change" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Set up the development environment described in the <code class="docutils literal notranslate"><span class="pre">README</span></code>, then install
+your local <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> in editable mode,</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>path/to/local/scikit-package
-pip<span class="w"> </span>install<span class="w"> </span>.
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>--no-deps<span class="w"> </span>--no-build-isolation
 </pre></div>
 </div>
-<p>Then remove the existing template in the <code class="docutils literal notranslate"><span class="pre">.cookiecutters/</span></code> directory and
-copy the current version of the <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> repository to the <code class="docutils literal notranslate"><span class="pre">.cookiecutters/</span></code> directory,</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rm<span class="w"> </span>-rf<span class="w"> </span>~/.cookiecutters/scikit-package
-cp<span class="w"> </span>-R<span class="w"> </span>.<span class="w"> </span>~/.cookiecutters/scikit-package
+</li>
+<li><p>Run the tests,</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pytest
 </pre></div>
 </div>
-<p>If you want to test a git version of the template, you can also <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code>
-the repository to the <code class="docutils literal notranslate"><span class="pre">.cookiecutters/</span></code> directory,</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rm<span class="w"> </span>-rf<span class="w"> </span>~/.cookiecutters/scikit-package
-git<span class="w"> </span>clone<span class="w"> </span>https://github.com/scikit-package/scikit-package<span class="w"> </span>~/.cookiecutters/scikit-package
+</li>
+<li><p>Try the <code class="docutils literal notranslate"><span class="pre">package</span></code> command you changed. Because the install is editable,
+your edits are used right away without reinstalling.</p></li>
+</ol>
+</section>
+<section id="testing-a-template-change">
+<h4>Testing a template change<a class="headerlink" href="#testing-a-template-change" title="Link to this heading"></a></h4>
+<p>By default, <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">create</span> <span class="pre">public</span></code> uses the latest released template from
+GitHub, so it will not see your edits. Use the <code class="docutils literal notranslate"><span class="pre">-e</span></code> (<code class="docutils literal notranslate"><span class="pre">--editable</span></code>) option to
+point it at your local repository instead.</p>
+<ol class="arabic">
+<li><p>Install your local <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> in editable mode, as in step 1 of
+<a class="reference internal" href="#testing-a-code-change">Testing a code change</a>.</p></li>
+<li><p>Make an empty folder outside the repository and move into it,</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>~/template-test
+<span class="nb">cd</span><span class="w"> </span>~/template-test
 </pre></div>
 </div>
-<p>Then run <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">create</span></code> or <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span></code> command and
-reply <code class="docutils literal notranslate"><span class="pre">n</span></code> to the first prompt asking you to redownload.</p>
+</li>
+<li><p>Build a test project from your local template,</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>package<span class="w"> </span>create<span class="w"> </span>-e<span class="w"> </span>path/to/local/scikit-package<span class="w"> </span>public
+</pre></div>
+</div>
+<p>Put <code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">&lt;path&gt;</span></code> before <code class="docutils literal notranslate"><span class="pre">public</span></code>. Press Enter to accept each default answer.</p>
+</li>
+<li><p>Open the new project folder (<code class="docutils literal notranslate"><span class="pre">diffpy.my-project</span></code> if you kept the default
+project name) and check that the files you edited in the template look the
+way you expect.</p></li>
+<li><p>Delete the test folder when you are done,</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
+rm<span class="w"> </span>-rf<span class="w"> </span>~/template-test
+</pre></div>
+</div>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">-e</span></code> uses your local template exactly as it is on disk, including any
+uncommitted edits, and still applies your <code class="docutils literal notranslate"><span class="pre">~/.skpkgrc</span></code> settings. It works
+with <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">create</span> <span class="pre">public</span></code> and <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">create</span> <span class="pre">manuscript</span></code>.</p>
+</div>
+</section>
 </section>
 <section id="when-should-we-expect-different-python-versions-to-be-supported-in-the-github-workflows">
 <h3>When should we expect different Python versions to be supported in the GitHub workflows?<a class="headerlink" href="#when-should-we-expect-different-python-versions-to-be-supported-in-the-github-workflows" title="Link to this heading"></a></h3>
@@ -1093,17 +1200,66 @@ reply <code class="docutils literal notranslate"><span class="pre">n</span></cod
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>File</p></th>
-<th class="head"><p>Variables to update</p></th>
+<th class="head"><p>What to update</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">docs/source/conf.py</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PYTHON_DEFAULT_MAX_VERSION</span></code> and <code class="docutils literal notranslate"><span class="pre">PYTHON_DEFAULT_MIN_VERSION</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cookiecutter.json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">minimum_supported_python_version</span></code> and
+<code class="docutils literal notranslate"><span class="pre">maximum_supported_python_version</span></code>, the defaults for new and updated
+packages. The documentation reads its version numbers from here.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hooks/post_gen_project.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DEFAULT_MIN_PYTHON_VERSION</span></code> and <code class="docutils literal notranslate"><span class="pre">DEFAULT_MAX_PYTHON_VERSION</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">requires-python</span></code> and the <code class="docutils literal notranslate"><span class="pre">Programming</span> <span class="pre">Language</span> <span class="pre">::</span> <span class="pre">Python</span> <span class="pre">::</span></code>
+classifiers of <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> itself</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">README.rst</span></code> and <code class="docutils literal notranslate"><span class="pre">docs/source</span></code></p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">create</span> <span class="pre">...</span> <span class="pre">python=3.x</span></code> examples and the example prompts
+and workflow snippets that show a version number</p></td>
 </tr>
 </tbody>
 </table>
+<p>Then run <code class="docutils literal notranslate"><span class="pre">pytest</span></code>. The tests fail if the first three files disagree.</p>
 <p>In <a class="reference external" href="https://github.com/scikit-package/release-scripts">https://github.com/scikit-package/release-scripts</a>, please modify the following file
 <code class="docutils literal notranslate"><span class="pre">.github/workflows/_get-python-versions.yml</span></code> for new fallback Python versions.</p>
+<p>A package moves to the new versions when it runs <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span></code>. The
+supported Python versions saved in the <code class="docutils literal notranslate"><span class="pre">cookiecutter.json</span></code> of the package
+are not used, so the prompts show the new defaults. A package that needs
+other versions types them at the prompts.</p>
+</section>
+<section id="which-files-should-be-modified-when-there-is-a-new-release-of-release-scripts">
+<span id="faq-update-release-scripts-version"></span><h3>Which files should be modified when there is a new release of <code class="docutils literal notranslate"><span class="pre">release-scripts</span></code>?<a class="headerlink" href="#which-files-should-be-modified-when-there-is-a-new-release-of-release-scripts" title="Link to this heading"></a></h3>
+<p>The workflow files of a new package are part of the template in this
+repository. They are copies of the files in <code class="docutils literal notranslate"><span class="pre">.github/workflows/templates</span></code> of
+<a class="reference external" href="https://github.com/scikit-package/release-scripts">https://github.com/scikit-package/release-scripts</a> at one release, and they call
+the reusable workflows of that same release. No file is downloaded when a
+package is created or updated.</p>
+<p>To move the template to a new release of <code class="docutils literal notranslate"><span class="pre">release-scripts</span></code>, in
+<a class="reference external" href="https://github.com/scikit-package/scikit-package">https://github.com/scikit-package/scikit-package</a>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>What to update</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">cookiecutter.github_repo_name</span> <span class="pre">}}/.github/workflows/*.yml</span></code></p></td>
+<td><p>Replace with the files in <code class="docutils literal notranslate"><span class="pre">.github/workflows/templates</span></code> at the new
+release tag, without editing them.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hooks/post_gen_project.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RELEASE_SCRIPTS_VERSION</span></code>, and <code class="docutils literal notranslate"><span class="pre">WORKFLOW_INPUT</span></code> if the new files
+use a new placeholder.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Then run <code class="docutils literal notranslate"><span class="pre">pytest</span></code>. The tests generate a package from the template and fail
+if a workflow file is missing or a placeholder is not filled in. Packages
+receive the new workflow files when they run <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span></code> after the next
+<code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> release.</p>
 </section>
 </section>
 </section>

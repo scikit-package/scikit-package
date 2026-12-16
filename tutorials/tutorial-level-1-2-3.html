@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>(Level 1-3) Reuse code within a file, across files and folders &mdash; scikit-package 0.3.1 documentation</title>
+  <title>(Level 1-3) Reuse code within a file, across files and folders &mdash; scikit-package 0.4.0rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5869b996"></script>
+      <script src="../_static/documentation_options.js?v=2c570b0a"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -232,7 +232,7 @@ touch<span class="w"> </span>shared_functions.py
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">dot_product</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
-<span class="w">     </span><span class="sd">&quot;&quot;&quot;Calculate the dot product of two vectors.&quot;&quot;&quot;</span>
+<span class="w">     </span><span class="sd">"""Calculate the dot product of two vectors."""</span>
      <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
 
 <span class="c1"># Reusing the function within the same file</span>
@@ -421,7 +421,7 @@ conda<span class="w"> </span>install<span class="w"> </span>scikit-package
 <h3>Run code after setting PYTHONPATH<a class="headerlink" href="#run-code-after-setting-pythonpath" title="Link to this heading"></a></h3>
 <p>Before running code, you need to set the <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code> environment variable to the current working directory.</p>
 <ol class="arabic">
-<li><p>Type <code class="docutils literal notranslate"><span class="pre">pwd</span></code> in your command-line tool to see the present working directory.</p>
+<li><p>Type <code class="docutils literal notranslate"><span class="pre">pwd</span></code> (<code class="docutils literal notranslate"><span class="pre">cd</span></code> in Windows Command Prompt) to see the present working directory.</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">pwd</span>
 </pre></div>
@@ -429,13 +429,16 @@ conda<span class="w"> </span>install<span class="w"> </span>scikit-package
 <p>For a macOS user, it will print something like <code class="docutils literal notranslate"><span class="pre">/Users/imac/dev/data-analysis-projects</span></code>.</p>
 </div></blockquote>
 </li>
-<li><p>Replace <code class="docutils literal notranslate"><span class="pre">&lt;path-to-your-workspace-folder&gt;</span></code> with the output of <code class="docutils literal notranslate"><span class="pre">pwd</span></code> in the command below:</p>
+<li><p>Replace <code class="docutils literal notranslate"><span class="pre">&lt;path-to-your-workspace-folder&gt;</span></code> with the path above in the command for your shell:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># For macOS/Linux/Git for Windows user</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">PYTHONPATH</span><span class="si">}</span><span class="s2">:&lt;path-to-your-workspace-folder&gt;&quot;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">PYTHONPATH</span><span class="si">}</span><span class="s2">:&lt;path-to-your-workspace-folder&gt;"</span>
 
-<span class="c1"># For Windows (Powershell) user</span>
-env:PYTHONPATH<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$env</span><span class="s2">:PYTHONPATH;&lt;path-to-your-workspace-folder&gt;&quot;</span>
+<span class="c1"># For Windows PowerShell</span>
+<span class="nv">$env</span>:PYTHONPATH<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="nv">$env</span><span class="s2">:PYTHONPATH;&lt;path-to-your-workspace-folder&gt;"</span>
+
+<span class="c1"># For Windows Command Prompt</span>
+<span class="nb">set</span><span class="w"> </span><span class="s2">"PYTHONPATH=%PYTHONPATH%;&lt;path-to-your-workspace-folder&gt;"</span>
 </pre></div>
 </div>
 </div></blockquote>
@@ -452,7 +455,7 @@ conda<span class="w"> </span>install<span class="w"> </span>--file<span class="w
 </div>
 </div></blockquote>
 </li>
-<li><p>Run the code in <code class="docutils literal notranslate"><span class="pre">proj_one/proj_one_code.py</span></code>:</p>
+<li><p>Run the code in <code class="docutils literal notranslate"><span class="pre">proj-one/proj_one_code.py</span></code>:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>proj-one
 python<span class="w"> </span>proj_one_code.py
@@ -563,10 +566,10 @@ notepad<span class="w"> </span><span class="nv">$PROFILE</span>
 <li><p>Add the command to set <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code> at the end of the file:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># For macOS/Linux/Git for Windows</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;export PYTHONPATH=&quot;${PYTHONPATH}:/path/to/your/workspace_folder&quot;&#39;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s1">'export PYTHONPATH="${PYTHONPATH}:/path/to/your/workspace_folder"'</span>
 
 <span class="c1"># For Windows (PowerShell)</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;$env:PYTHONPATH = &quot;$env:PYTHONPATH;/path/to/your/workspace_folder&quot;&#39;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s1">'$env:PYTHONPATH = "$env:PYTHONPATH;/path/to/your/workspace_folder"'</span>
 </pre></div>
 </div>
 </div></blockquote>
