@@ -48,6 +48,7 @@ def update_package(
     old_project_dir = Path().cwd().parents[0]
     current_project_dir = old_project_dir / github_repo_name
     copy_all_files(old_project_dir, current_project_dir, exists_ok=True)
+    keep_project_claude_md(old_project_dir, current_project_dir)
     # remove example files
     example_files_not_in_src = [
         f"docs/source/api/{package_dir_name}.example_package.rst",
@@ -67,6 +68,34 @@ def update_package(
     for file in example_files:
         example_file = current_project_dir / file
         example_file.unlink()
+
+
+def keep_project_claude_md(old_project_dir, current_project_dir):
+    """Keep the project's own CLAUDE.md and make it import AGENTS.md.
+
+    AGENTS.md holds the group standards and always comes from the
+    template. CLAUDE.md holds the project's own instructions, so the old
+    one replaces the template's. Claude Code does not read AGENTS.md
+    when a CLAUDE.md exists unless the CLAUDE.md imports it, so the
+    import is added if it is missing.
+
+    Parameters
+    ----------
+    old_project_dir : Path
+        The path to the project before the update.
+    current_project_dir : Path
+        The path to the updated project.
+    """
+    agents_import = "@AGENTS.md"
+    old_claude_md = old_project_dir / "CLAUDE.md"
+    # A CLAUDE.md that links to AGENTS.md has no content of its own.
+    if not old_claude_md.is_file() or old_claude_md.is_symlink():
+        return
+    instructions = old_claude_md.read_text(encoding="utf-8")
+    if agents_import not in instructions:
+        instructions = f"{agents_import}\n\n{instructions}"
+    current_claude_md = current_project_dir / "CLAUDE.md"
+    current_claude_md.write_text(instructions, encoding="utf-8")
 
 
 def __gen_init__(module_name):
