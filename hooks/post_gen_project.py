@@ -2,12 +2,26 @@ import re
 import shutil
 from pathlib import Path
 
-import requests
-
 from scikit_package.utils.io import copy_all_files
 
 # All cookie-cutter hooks run on project root, but good to enforce
 ROOT = Path.cwd()
+
+# The release of scikit-package/release-scripts that the workflow files in
+# the .github/workflows directory of the template were copied from, and that
+# they call. Update the files and this version together.
+RELEASE_SCRIPTS_VERSION = "0.2.0"
+WORKFLOW_INPUT = {
+    "PROJECT": "{{ cookiecutter.project_name }}",
+    "MAINTAINER_GITHUB_USERNAME": "{{ cookiecutter.authorized_maintainer_github_username }}",
+    "C_EXTENSION": str(
+        "{{ cookiecutter.project_needs_c_code_compiled }}" == "Yes"
+    ).lower(),
+    "HEADLESS": str(
+        "{{ cookiecutter.project_has_gui_tests }}" == "Yes"
+    ).lower(),
+    "VERSION": RELEASE_SCRIPTS_VERSION,
+}
 
 
 def resolve_namespace_package_name(
@@ -189,79 +203,59 @@ def wrapper_setup():
         spfile.write(__gen_setuppy__())
 
 
-def update_workflow():
-    """Generate GitHub workflow .yml files with user input."""
-    CENTRAL_REPO_ORG = "scikit-package"
-    CENTRAL_REPO_NAME = "release-scripts"
-    CENTRAL_WORKFLOW_DIR = ".github/workflows/templates"
-    LOCAL_WORKFLOW_DIR = ROOT / ".github" / "workflows"
+def fill_workflow_placeholders(content, workflow_input):
+    """Replace the placeholders in the content of a workflow file.
 
-    workflow_input = {
-        "PROJECT": "{{ cookiecutter.project_name }}",
-        "MAINTAINER_GITHUB_USERNAME": "{{ cookiecutter.authorized_maintainer_github_username }}",
-        "C_EXTENSION": str(
-            "{{ cookiecutter.project_needs_c_code_compiled }}" == "Yes"
-        ).lower(),
-        "HEADLESS": str(
-            "{{ cookiecutter.project_has_gui_tests }}" == "Yes"
-        ).lower(),
-        "VERSION": "v0",
-    }
+    A placeholder is a key and a default value, separated by a slash and
+    enclosed in double curly braces, such as ``PROJECT/PROJECT_NAME``.
+    GitHub expressions, such as ``secrets.PYPI_TOKEN`` in double curly
+    braces, have no slash and are left as they are.
 
-    def get_central_workflows():
-        """Get GitHub workflows from scikit-package/release-scripts."""
-        base_url = f"https://api.github.com/repos/{CENTRAL_REPO_ORG}/{CENTRAL_REPO_NAME}/contents/{CENTRAL_WORKFLOW_DIR}"
-        response = requests.get(base_url, timeout=5)
-        if response.status_code != 200:
-            raise Exception(
-                f"Failed to fetch central workflows: {response.status_code}"
-            )
+    Parameters
+    ----------
+    content : str
+        The content of the workflow file.
+    workflow_input : dict
+        The values to write, keyed by placeholder key. A placeholder
+        whose key is not in the dict is replaced by its default.
 
-        workflows = {}
-        for file in response.json():
-            if file["type"] == "file" and file["name"].endswith(".yml"):
-                content_response = requests.get(
-                    file["download_url"], timeout=5
-                )
-                if content_response.status_code == 200:
-                    workflows[file["name"]] = content_response.text
-        return workflows
+    Returns
+    -------
+    str
+        The content with every placeholder replaced.
+    """
 
-    def update_workflow_params(content):
-        """Replace placeholder parameters in workflow .yml files with
-        user input."""
+    def replace_match(match):
+        key = match.group(1)
+        default = match.group(2)
+        return str(workflow_input.get(key, default))
 
-        def replace_match(match):
-            key = match.group(1)
-            default = match.group(2)
-            return str(workflow_input.get(key, default))
+    pattern = re.compile(r"\{\{\s*(\w+)\s*/\s*([^\s\}]+)\s*\}\}")
+    return pattern.sub(replace_match, content)
 
-        pattern = re.compile(r"\{\{\s*(\w+)\s*/\s*([^\s\}]+)\s*\}\}")
-        return pattern.sub(replace_match, content)
 
-    def update_local_workflows(central_workflows):
-        """Replace existing GitHub workflow files with latest from
-        scikit- package/release-scripts."""
-        local_workflows = set(f.name for f in LOCAL_WORKFLOW_DIR.glob("*.yml"))
-        central_workflow_names = set(central_workflows.keys())
+def update_workflow(workflow_dir=None, workflow_input=None):
+    """Fill in the GitHub workflow .yml files with user input.
 
-        for name, content in central_workflows.items():
-            local_file = LOCAL_WORKFLOW_DIR / name
+    The workflow files come with the template, so no network is needed.
 
-            content = update_workflow_params(content)
-
-            with open(local_file, "w", encoding="utf-8") as file:
-                file.write(content)
-
-        for name in local_workflows - central_workflow_names:
-            (LOCAL_WORKFLOW_DIR / name).unlink()
-
-    try:
-        LOCAL_WORKFLOW_DIR.mkdir(parents=True, exist_ok=True)
-        central_workflows = get_central_workflows()
-        update_local_workflows(central_workflows)
-    except Exception as e:
-        print(f"Error: {str(e)}")
+    Parameters
+    ----------
+    workflow_dir : Path, optional
+        The directory that holds the workflow files. The default is
+        ``.github/workflows`` in the generated project.
+    workflow_input : dict, optional
+        The values to write, keyed by placeholder key. The default is
+        the user input given to cookiecutter.
+    """
+    if workflow_dir is None:
+        workflow_dir = ROOT / ".github" / "workflows"
+    if workflow_input is None:
+        workflow_input = WORKFLOW_INPUT
+    for workflow_file in sorted(workflow_dir.glob("*.yml")):
+        content = workflow_file.read_text(encoding="utf-8")
+        content = fill_workflow_placeholders(content, workflow_input)
+        workflow_file.write_text(content, encoding="utf-8", newline="\n")
 
 
 def main():

@@ -1,0 +1,19 @@
+name: Tests on PR
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+# The tests only read the repository.
+permissions:
+  contents: read
+
+jobs:
+  tests-on-pr:
+    uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@{{ VERSION/v0 }}
+    with:
+      project: {{ PROJECT/PROJECT_NAME }}
+      c_extension: {{ C_EXTENSION/false }}
+      headless: {{ HEADLESS/false }}
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}

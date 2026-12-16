@@ -62,6 +62,7 @@ repos:
         additional_dependencies:
           - "prettier@^3.2.4"
         types: [yaml, markdown, json]
+        exclude: '^{{ cookiecutter.github_repo_name }}/\.github/workflows/.*\.yml$' # the workflow files contain {{ KEY/default }} placeholders that prettier would rewrite
   # docformatter - PEP 257 compliant docstring formatter
   - repo: https://github.com/PyCQA/docformatter
     rev: v1.7.8
