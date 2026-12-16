@@ -321,8 +321,19 @@ def update_conda_forge():
 
 
 def update(args):
+    """Update a conda-forge recipe or an existing package.
+
+    Without a subcommand, update the package in the current directory
+    with the latest release of the GitHub template or, if a local
+    template path is given with ``-e``, with that template as it is on
+    disk.
+    """
     subcmd = args.subcommand
     if subcmd == "conda-forge":
         update_conda_forge()
     elif subcmd is None:
-        cookie.run(SKPKG_GITHUB_URL, update=True)
+        template_path = getattr(args, "editable", None)
+        if template_path:
+            cookie.run(update=True, template_path=template_path)
+        else:
+            cookie.run(SKPKG_GITHUB_URL, update=True)
