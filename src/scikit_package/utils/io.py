@@ -162,7 +162,12 @@ def get_latest_release_tag(owner, repo):
     return response.json()["tag_name"]
 
 
-def get_config_cmd(config_file=config_file, proj_config_file=proj_config_file):
+def get_config_cmd(
+    config_file=config_file,
+    proj_config_file=proj_config_file,
+    *,
+    extra_context=None,
+):
     """Return the cookiecutter arguments for the saved settings.
 
     The settings saved in the project become the default answers to the
@@ -178,6 +183,8 @@ def get_config_cmd(config_file=config_file, proj_config_file=proj_config_file):
     proj_config_file : Path
         The path to the settings saved in the project,
         ``cookiecutter.json`` by default.
+    extra_context : dict, optional
+        The checked settings to use instead of rereading the project file.
 
     Returns
     -------
@@ -187,8 +194,9 @@ def get_config_cmd(config_file=config_file, proj_config_file=proj_config_file):
     config_cmd = []
     if config_file.exists():
         config_cmd.extend(["--config-file", str(config_file)])
-    if proj_config_file.exists():
+    if extra_context is None and proj_config_file.exists():
         extra_context = read_skpkg_config(proj_config_file)
+    if extra_context:
         extra_context_cmd = []
         for key, value in extra_context.items():
             if isinstance(value, list) or key in PYTHON_VERSION_SETTINGS:

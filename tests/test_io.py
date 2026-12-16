@@ -43,8 +43,8 @@ def test_get_config_path_value(
         # cookiecutter.json of a project.
         # C1: text settings, expect one key=value argument for each.
         pytest.param(
-            {"project_name": "my-package", "authors": "Zoë <z@example.org>"},
-            ["project_name=my-package", "authors=Zoë <z@example.org>"],
+            {"project_name": "my-package", "authors": "Zoë, z@example.org"},
+            ["project_name=my-package", "authors=Zoë, z@example.org"],
             id="text-settings",
         ),
         # C2: saved supported Python versions, expect them to be left out,

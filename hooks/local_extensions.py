@@ -6,19 +6,22 @@ from jinja2.ext import Extension
 
 
 def _split_contacts(contacts):
+    error = "Use 'Name, email' or 'Name'. Separate people with semicolons."
     pairs = []
     for entry in contacts.split(";"):
-        pair = re.fullmatch(
-            r"\s*([^<>@]+?)(?:\s*<([^<>\s@]+@[^<>\s@]+)>"
-            r"|\s+([^<>\s@]+@[^<>\s@]+))?\s*",
-            entry,
-        )
-        if pair is None or not pair[1].strip():
-            raise KeyError(
-                "Use Name, Name email, or Name <email>, "
-                "separated by semicolons."
-            )
-        pairs.append((pair[1].strip(), pair[2] or pair[3]))
+        if "@" in entry and "," in entry:
+            name, email = map(str.strip, entry.rsplit(",", 1))
+        else:
+            name, email = entry.strip(), None
+        if not name or "@" in name or name.endswith(","):
+            raise KeyError(error)
+        if email and (
+            email.count("@") != 1
+            or not all(email.split("@"))
+            or len(email.split()) != 1
+        ):
+            raise KeyError(error)
+        pairs.append((name, email))
     return tuple(zip(*pairs))
 
 
@@ -107,7 +110,7 @@ class people_contact_info_Extension(Extension):
         for contacts in (maintainers, authors):
             for name, email in zip(*_split_contacts(contacts)):
                 if email:
-                    return f"{name} <{email}>"
+                    return f"{name}, {email}"
         return ""
 
     def format_security_contact(self, contact):
@@ -122,5 +125,5 @@ class people_contact_info_Extension(Extension):
             pass
         raise ClickException(
             "security_contact: Enter one name and email address, "
-            "e.g., Jane Smith <security@example.org>."
+            "e.g., Jane Smith, security@example.org."
         )
