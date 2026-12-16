@@ -7,6 +7,7 @@ import pytest
 from scikit_package.cli.update.conda_forge import (
     _get_repo_slug,
     _list_feedstock,
+    _run_commands,
     _update_meta_yaml,
 )
 
@@ -144,6 +145,35 @@ def test_update_meta_yaml_bad_recipe(
 )
 def test_get_repo_slug(url, expected_slug):
     assert _get_repo_slug(url) == expected_slug
+
+
+def test_run_commands_quotes_pull_request_title(tmp_path, mocker):
+    # C1: release version 1.2.3 of a feedstock, expect the pull request
+    #   title to be in double quotes. The Windows shell does not treat
+    #   single quotes as quotes, so it would split a single-quoted title
+    #   into two arguments.
+    module = "scikit_package.cli.update.conda_forge"
+    for check in [
+        "_check_working_tree_clean",
+        "_check_remote_exists",
+        "_check_branch_exists",
+        "_update_meta_yaml",
+    ]:
+        mocker.patch(f"{module}.{check}")
+    mocker.patch(f"{module}._get_upstream_default_branch", return_value="main")
+    mocker.patch(f"{module}.auth.get_current_branch", return_value="main")
+    run = mocker.patch(f"{module}.run")
+
+    _run_commands(
+        tmp_path, tmp_path / "meta.yaml", "1.2.3", "sha", "user", "my-package"
+    )
+
+    actual_commands = [call.args[0] for call in run.call_args_list]
+    expected_pr_command = (
+        'gh pr create --base main --head user:1.2.3 --title "Release 1.2.3" '
+    )
+    assert actual_commands[-1] == expected_pr_command
+    assert not any("'" in command for command in actual_commands)
 
 
 def test_list_feedstock(tmp_path):

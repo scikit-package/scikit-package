@@ -38,7 +38,7 @@ def _run_local(template_path, config_cmd):
         )
     print(f"> The local template at {template_path} is used.")
     try:
-        cmd = ["cookiecutter", str(template_path)]
+        cmd = [sys.executable, "-m", "cookiecutter", str(template_path)]
         cmd.extend(config_cmd)
         subprocess.run(cmd, check=True)
     except subprocess.CalledProcessError as e:
