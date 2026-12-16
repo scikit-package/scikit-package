@@ -7,6 +7,7 @@ import requests
 from cookiecutter.config import get_user_config
 from cookiecutter.exceptions import CookiecutterException
 from cookiecutter.repository import expand_abbreviations
+from cookiecutter.utils import rmtree
 
 from scikit_package.utils import io, pypi
 
@@ -78,7 +79,8 @@ def _check_repo_template(repo_url, tag):
         )
         reference = expand_abbreviations(repo_url, config["abbreviations"])
 
-        if reference == repo_url:
+        is_cached = reference == repo_url
+        if is_cached:
             template_dir = Path(config["cookiecutters_dir"]) / repo
         else:
             candidates = [
@@ -100,7 +102,9 @@ def _check_repo_template(repo_url, tag):
                     "Git checkout."
                 )
 
-        if template_dir.exists():
+        if template_dir.exists() and is_cached:
+            _remove_outdated_cached_template(template_dir, owner, repo, tag)
+        elif template_dir.exists():
             _check_template_release(template_dir, owner, repo, tag)
 
         response = requests.get(
@@ -124,8 +128,9 @@ def _check_repo_template(repo_url, tag):
 SCHEMA_KEY = "_skpkg_schema_version"
 
 
-def _check_template_release(template_dir, owner, repo, tag):
-    """Check the selected template against the requested release."""
+def _is_release_checkout(template_dir, owner, repo, tag):
+    """Return whether the template is a clean checkout of the release,
+    and whether it has uncommitted changes."""
     response = requests.get(
         f"https://api.github.com/repos/{owner}/{repo}/commits/"
         f"{quote(tag, safe='')}",
@@ -144,14 +149,56 @@ def _check_template_release(template_dir, owner, repo, tag):
         cwd=template_dir,
         text=True,
     ).strip()
+    has_changes = bool(changes)
+    is_release = actual_commit == expected_commit and not has_changes
+    return is_release, has_changes
 
-    if actual_commit != expected_commit or changes:
+
+def _check_template_release(template_dir, owner, repo, tag):
+    """Check the local template override against the requested
+    release."""
+    is_release, _ = _is_release_checkout(template_dir, owner, repo, tag)
+    if not is_release:
         raise ValueError(
-            f"The template at {template_dir} is not a clean checkout "
-            f"of release {tag}. For a cached template, rerun and accept "
-            "the re-download. For a local template override, select "
-            "a clean checkout of that release."
+            f"The local template override at {template_dir} is not a clean "
+            f"checkout of release {tag}. Please select a clean checkout of "
+            "that release."
         )
+
+
+def _remove_outdated_cached_template(template_dir, owner, repo, tag):
+    """Remove the cached template if it is from another release.
+
+    Cookiecutter then downloads the requested release. It would
+    otherwise offer to reuse the cached template as it is. A cached
+    template with uncommitted changes, or with commits that are not on
+    GitHub, is not removed.
+    """
+    try:
+        is_release, has_changes = _is_release_checkout(
+            template_dir, owner, repo, tag
+        )
+        if is_release:
+            return
+        remote_refs = subprocess.check_output(
+            ["git", "branch", "--remotes", "--contains", "HEAD"],
+            cwd=template_dir,
+            text=True,
+        ).strip()
+    except subprocess.CalledProcessError:
+        has_changes, remote_refs = True, ""
+    if has_changes or not remote_refs:
+        raise ValueError(
+            f"The cached template at {template_dir} is not release {tag} "
+            "and holds changes that are not on GitHub, so it was not "
+            "replaced. Please delete this folder, or move it elsewhere to "
+            "keep the changes, and run the command again."
+        )
+    rmtree(template_dir)
+    print(
+        f"> The cached template at {template_dir} was from another release "
+        f"and has been removed. Release {tag} is downloaded instead."
+    )
 
 
 def _check_project_config(template):
