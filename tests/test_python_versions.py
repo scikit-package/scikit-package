@@ -103,10 +103,12 @@ def test_update_moves_package_to_default_python_versions(tmp_path, mocker):
     mocker.patch.dict(
         "os.environ", {"SKPKG_CONFIG_FILE": str(tmp_path / "no-skpkgrc")}
     )
+    # Run `package update -e <path>`.
     update = (
         "import sys;"
-        "from scikit_package.utils import cookie;"
-        "cookie.run(update=True, template_path=sys.argv[1])"
+        "from scikit_package.scikit_package_app import main;"
+        "sys.argv = ['package', 'update', '-e', sys.argv[1]];"
+        "main()"
     )
     subprocess.run(
         [sys.executable, "-c", update, str(REPO_ROOT)],

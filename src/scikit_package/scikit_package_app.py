@@ -191,6 +191,15 @@ def setup_subparsers(parser):
     parser_update = parser.add_parser(
         "update", help="Update an existing scikit-package standard package."
     )
+    parser_update.add_argument(
+        "-e",
+        "--editable",
+        metavar="PATH",
+        help=(
+            "Use a local template at PATH instead of the latest release, "
+            "for example to test a pre-release (not for conda-forge)."
+        ),
+    )
     parser_update.set_defaults(func=conda_forge.update)
     subparsers_update = parser_update.add_subparsers(
         dest="subcommand", required=False
@@ -265,7 +274,8 @@ def main():
     >>> package add news -a -m "Add awesome news item."
     >>> package add news -n -m "Fix minor typo."
     >>> package update conda-forge
-    >>> package update (Not implemented yet)
+    >>> package update
+    >>> package update -e path/to/local/template
     """
     parser = ArgumentParser(
         description="Reduce effort for maintaining and developing packages."

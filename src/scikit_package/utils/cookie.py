@@ -1,3 +1,4 @@
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -30,12 +31,17 @@ def run(repo_url=None, update=False, template_path=None):
 
 
 def _run_local(template_path, config_cmd):
-    """Run cookiecutter with a local template, skipping the checks."""
+    """Run cookiecutter with a local template.
+
+    The release and the cached copy of the template are not checked. The
+    settings saved in the project are.
+    """
     if not Path(template_path).expanduser().is_dir():
         raise SystemExit(
             f"Couldn't find {template_path}. Please verify the template "
             "path and try again."
         )
+    _check_local_template(template_path)
     print(f"> The local template at {template_path} is used.")
     try:
         cmd = [sys.executable, "-m", "cookiecutter", str(template_path)]
@@ -64,6 +70,27 @@ def _run_repo(repo_url, config_cmd):
         subprocess.run(cmd, check=True)
     except subprocess.CalledProcessError as e:
         print(f"Failed to run scikit-package for the following reason: {e}")
+
+
+def _check_local_template(template_path):
+    """Check the saved project configuration against a local
+    template."""
+    if not io.proj_config_file.exists():
+        return
+    template_file = (
+        Path(template_path).expanduser() / io.SKPKG_PROJ_CONFIG_FILE
+    )
+    if not template_file.is_file():
+        raise SystemExit(
+            f"Couldn't find {io.SKPKG_PROJ_CONFIG_FILE} in {template_path}. "
+            "Please give the path to the top folder of the template, where "
+            f"{io.SKPKG_PROJ_CONFIG_FILE} is."
+        )
+    try:
+        template = json.loads(template_file.read_text(encoding="utf-8"))
+        _check_project_config(template)
+    except (OSError, ValueError) as error:
+        raise SystemExit(f"Error: {error}") from None
 
 
 def _check_repo_template(repo_url, tag):

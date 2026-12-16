@@ -1036,7 +1036,62 @@ point it at your local repository instead.
 
    ``-e`` uses your local template exactly as it is on disk, including any
    uncommitted edits, and still applies your ``~/.skpkgrc`` settings. It works
-   with ``package create public`` and ``package create manuscript``.
+   with ``package create public``, ``package create manuscript`` and
+   ``package update``.
+
+To test the template on an existing package instead of a new one, run
+``package update -e path/to/local/scikit-package`` in a copy of that package.
+See :ref:`faq-test-pre-release`.
+
+.. _faq-test-pre-release:
+
+How do I test a pre-release of ``scikit-package`` on an existing package?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``package update`` and ``package create public`` use the template of the
+latest full release. A pre-release such as ``0.4.0-rc.0`` is never chosen,
+even when that pre-release of ``scikit-package`` is installed. To see what a
+pre-release does to a package, give its template with ``-e``. This is only
+needed for testing before a release. After the full release, ``package
+update`` uses the new template by itself.
+
+#. Install the pre-release,
+
+   .. code-block:: bash
+
+       pip install scikit-package==0.4.0rc0
+
+#. Get the template of the same pre-release,
+
+   .. code-block:: bash
+
+       git clone https://github.com/scikit-package/scikit-package.git
+       cd scikit-package
+       git checkout 0.4.0-rc.0
+
+#. Move into the package you want to test on and make a new branch, so that
+   the result is easy to inspect and to discard,
+
+   .. code-block:: bash
+
+       cd path/to/your-package
+       git checkout -b test-skpkg-pre-release
+
+#. Run the update with the local template,
+
+   .. code-block:: bash
+
+       package update -e path/to/scikit-package
+
+   Press Enter to accept each answer, or type a new one.
+
+#. The updated package is in a new folder with the name of the package, inside
+   the package folder. Move into it and run ``git status`` and ``git diff`` to
+   see what the update changed.
+
+The settings saved in the ``cookiecutter.json`` of the package are checked
+against the local template, as they are for a released template. If they are
+in an older format, the update stops and names the fields to change.
 
 When should we expect different Python versions to be supported in the GitHub workflows?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
