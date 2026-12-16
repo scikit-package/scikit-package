@@ -1,4 +1,5 @@
 import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import quote
 
@@ -37,7 +38,7 @@ def _run_local(template_path, config_cmd):
         )
     print(f"> The local template at {template_path} is used.")
     try:
-        cmd = ["cookiecutter", str(template_path)]
+        cmd = [sys.executable, "-m", "cookiecutter", str(template_path)]
         cmd.extend(config_cmd)
         subprocess.run(cmd, check=True)
     except subprocess.CalledProcessError as e:
@@ -57,7 +58,7 @@ def _run_repo(repo_url, config_cmd):
         pypi.check_pypi_package_exists(package_name)
     print(f"> The latest release version of {tag} of {repo_name} is used.")
     try:
-        cmd = ["cookiecutter", repo_url]
+        cmd = [sys.executable, "-m", "cookiecutter", repo_url]
         cmd.extend(["--checkout", tag])
         cmd.extend(config_cmd)
         subprocess.run(cmd, check=True)
