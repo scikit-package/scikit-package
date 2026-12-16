@@ -18,3 +18,5 @@ Update your level-5 packages without manual file migration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Tired of manually migrating files when updating your level-5 packages to the newest ``scikit-package`` standard? Try the ``package update`` command! It works like ``package create public``, but it automatically migrates your existing package files and removes placeholder files in the template.
+
+``package update`` uses the template of the latest full release. To try the template of a pre-release or of a local copy of ``scikit-package``, see :ref:`faq-test-pre-release`.
