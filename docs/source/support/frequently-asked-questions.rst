@@ -603,7 +603,7 @@ In Level 5, I see that another workflow is running once a PR is merged to ``main
 
 The workflow ``.github/workflows/matrix-and-codecov.yml`` is triggered. The goal is to ensure the latest code is tested not only on Linux but also across multiple operating systems and Python versions. This workflow runs tests on macOS (both Apple Silicon and Intel chips), Linux, and Windows and against three different Python versions, including the latest configured version. To modify the Python versions used in the workflows, refer to :ref:`faq-github-actions-python-versions`.
 
-.. note:: These workflow files call scripts located at https://github.com/scikit-package/release-scripts, which are centrally managed by the ``scikit-package`` development team. This centralized approach ensures that individual packages do not need to be updated separately when adding support for new Python versions or operating systems.
+.. note:: These workflow files call scripts located at https://github.com/scikit-package/release-scripts, which are centrally managed by the ``scikit-package`` development team. Each workflow file calls one fixed release of these scripts, shown after the ``@`` in its ``uses:`` line. To move your package to a newer release of the scripts, for example to add support for a new Python version or operating system, run ``package update``, which replaces these workflow files with the ones in the latest ``scikit-package`` release.
 
 I am encountering a 'build' is requesting 'pull-requests: write' error. How do I fix it?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1060,3 +1060,34 @@ In https://github.com/scikit-package/scikit-package:
 
 In https://github.com/scikit-package/release-scripts, please modify the following file
 ``.github/workflows/_get-python-versions.yml`` for new fallback Python versions.
+
+.. _faq-update-release-scripts-version:
+
+Which files should be modified when there is a new release of ``release-scripts``?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The workflow files of a new package are part of the template in this
+repository. They are copies of the files in ``.github/workflows/templates`` of
+https://github.com/scikit-package/release-scripts at one release, and they call
+the reusable workflows of that same release. No file is downloaded when a
+package is created or updated.
+
+To move the template to a new release of ``release-scripts``, in
+https://github.com/scikit-package/scikit-package:
+
+.. list-table::
+   :header-rows: 1
+
+   * - File
+     - What to update
+   * - ``{{ cookiecutter.github_repo_name }}/.github/workflows/*.yml``
+     - Replace with the files in ``.github/workflows/templates`` at the new
+       release tag, without editing them.
+   * - ``hooks/post_gen_project.py``
+     - ``RELEASE_SCRIPTS_VERSION``, and ``WORKFLOW_INPUT`` if the new files
+       use a new placeholder.
+
+Then run ``pytest``. The tests generate a package from the template and fail
+if a workflow file is missing or a placeholder is not filled in. Packages
+receive the new workflow files when they run ``package update`` after the next
+``scikit-package`` release.

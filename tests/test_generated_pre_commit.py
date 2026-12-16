@@ -1,8 +1,6 @@
 import re
-import runpy
 import subprocess
 import sys
-from contextlib import chdir
 from pathlib import Path
 
 import pytest
@@ -10,52 +8,6 @@ import yaml
 from cookiecutter.main import cookiecutter
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-
-
-def _mock_workflow_download(mocker):
-    """Serve local templates while the real generation hook renders
-    them."""
-    templates = {
-        "check-news-item.yml": (
-            "name: Check for News\n"
-            "on: pull_request\n"
-            "jobs:\n"
-            "  check-news-item:\n"
-            "    uses: scikit-package/release-scripts/.github/workflows/"
-            "_check-news-item.yml@{{ VERSION/v0 }}\n"
-        ),
-        "build-wheel-release-upload.yml": (
-            "name: Build Wheel and Release\n"
-            "on: workflow_dispatch\n"
-            "jobs:\n"
-            "  build-release:\n"
-            "    uses: scikit-package/release-scripts/.github/workflows/"
-            "_build-wheel-release-upload.yml@{{ VERSION/v0 }}\n"
-            "    with:\n"
-            "      maintainer_github_username: "
-            "{{ MAINTAINER_GITHUB_USERNAME/username }}\n"
-        ),
-    }
-
-    def get(url, timeout):
-        if url == (
-            "https://api.github.com/repos/scikit-package/release-scripts/"
-            "contents/.github/workflows/templates"
-        ):
-            listing = [
-                {"type": "file", "name": name, "download_url": name}
-                for name in templates
-            ]
-            return mocker.Mock(status_code=200, json=lambda: listing)
-        return mocker.Mock(status_code=200, text=templates[url])
-
-    # Cookiecutter normally starts a subprocess, outside pytest's mocks.
-    def run_hook(script_path, cwd):
-        with chdir(cwd):
-            runpy.run_path(script_path, run_name="__main__")
-
-    mocker.patch("cookiecutter.hooks.run_script", side_effect=run_hook)
-    mocker.patch("requests.get", side_effect=get)
 
 
 def _run_generated_pre_commit(name, tmp_path, mocker):
@@ -67,7 +19,6 @@ def _run_generated_pre_commit(name, tmp_path, mocker):
     environment = mocker.patch.dict("os.environ")
     environment.pop("SKIP", None)
     expected_username = "release-user"
-    _mock_workflow_download(mocker)
 
     project = Path(
         cookiecutter(
@@ -81,7 +32,7 @@ def _run_generated_pre_commit(name, tmp_path, mocker):
             default_config={"replay_dir": str(tmp_path / "replay")},
         )
     )
-    # The generation hook can continue after a failed workflow download.
+    # The workflow files come with the template.
     assert (project / ".github/workflows/check-news-item.yml").is_file()
 
     # Expected: The supplied authorized username is written to the existing

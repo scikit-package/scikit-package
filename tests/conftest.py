@@ -1,3 +1,4 @@
+import importlib.util
 import json
 from pathlib import Path
 
@@ -32,6 +33,18 @@ files_in_new_project = {
         "The tutorial for skpkg-package.\n"
     ),
 }
+
+
+@pytest.fixture
+def post_gen_project():
+    """Load the post-generation hook as a module."""
+    spec = importlib.util.spec_from_file_location(
+        "post_gen_project",
+        Path(__file__).parents[1] / "hooks" / "post_gen_project.py",
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 @pytest.fixture
