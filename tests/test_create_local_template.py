@@ -180,8 +180,8 @@ def test_update_with_github_template(mocker):
         # C1: saved settings in the format of the template, expect
         #   cookiecutter to be run.
         pytest.param(
-            {"_skpkg_schema_version": "0.0.1", "authors": "A <a@b.org>"},
-            {"_skpkg_schema_version": "0.0.1", "authors": "Zoe <z@b.org>"},
+            {"_skpkg_schema_version": "0.0.1", "authors": "A, a@b.org"},
+            {"_skpkg_schema_version": "0.0.1", "authors": "Zoe, z@b.org"},
             None,
             id="settings-match-template",
         ),
@@ -189,7 +189,7 @@ def test_update_with_github_template(mocker):
         #   has, expect a message that names the field, before
         #   cookiecutter is called.
         pytest.param(
-            {"_skpkg_schema_version": "0.0.1", "authors": "A <a@b.org>"},
+            {"_skpkg_schema_version": "0.0.1", "authors": "A, a@b.org"},
             {"maintainer_name": "Zoe"},
             "Error: cookiecutter.json contains unsupported fields: "
             "maintainer_name. Update these settings to the current format "
@@ -200,7 +200,7 @@ def test_update_with_github_template(mocker):
         #   message that says so, before cookiecutter is called.
         pytest.param(
             None,
-            {"_skpkg_schema_version": "0.0.1", "authors": "Zoe <z@b.org>"},
+            {"_skpkg_schema_version": "0.0.1", "authors": "Zoe, z@b.org"},
             "Couldn't find cookiecutter.json in {template}. Please give the "
             "path to the top folder of the template, where cookiecutter.json "
             "is.",

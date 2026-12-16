@@ -16,22 +16,22 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 @pytest.mark.parametrize(
     "answers, expected_last_prompt, expected_error",
     [
-        # C1: Enter an author with an unmatched email bracket.
+        # C1: Omit the comma between an author's name and email.
         # Expected: Stop at authors, before asking about maintainers.
         pytest.param(
-            {"authors": "Alice <alice@example.org"},
+            {"authors": "Alice alice@example.org"},
             "authors",
-            "authors: Use Name, Name email, or Name <email>, "
-            "separated by semicolons.",
-            id="unclosed-author-email",
+            "authors: Use 'Name, email' or 'Name'. "
+            "Separate people with semicolons.",
+            id="missing-author-comma",
         ),
         # C2: Enter a maintainer with an incomplete email address.
         # Expected: Stop at maintainers, before asking for usernames.
         pytest.param(
-            {"maintainers": "Alice alice@"},
+            {"maintainers": "Alice, alice@"},
             "maintainers",
-            "maintainers: Use Name, Name email, or Name <email>, "
-            "separated by semicolons.",
+            "maintainers: Use 'Name, email' or 'Name'. "
+            "Separate people with semicolons.",
             id="incomplete-maintainer-email",
         ),
         # C3: Enter multiple GitHub usernames.
@@ -51,16 +51,16 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
             {"security_contact": "Alice"},
             "security_contact",
             "security_contact: Enter one name and email address, "
-            "e.g., Jane Smith <security@example.org>.",
+            "e.g., Jane Smith, security@example.org.",
             id="missing-security-email",
         ),
         # C5: Enter a malformed security email.
         # Expected: Stop at the contact without creating a project.
         pytest.param(
-            {"security_contact": "Alice <alice@>"},
+            {"security_contact": "Alice, alice@"},
             "security_contact",
             "security_contact: Enter one name and email address, "
-            "e.g., Jane Smith <security@example.org>.",
+            "e.g., Jane Smith, security@example.org.",
             id="invalid-security-email",
         ),
     ],
@@ -97,11 +97,11 @@ def test_invalid_answers_stop_cookiecutter_prompts(
 @pytest.mark.parametrize(
     "contacts, expected_people, expected_enforcement",
     [
-        # C1: Type emails without brackets, then press Enter for maintainers.
+        # C1: Enter two authors, then press Enter for maintainers.
         # Expected: Reuse both contacts with emails and save the supplied
         # authorized GitHub username.
         pytest.param(
-            "Alice alice@example.org; Bob bob@example.org",
+            "Alice, alice@example.org; Bob, bob@example.org",
             [
                 {"name": "Alice", "email": "alice@example.org"},
                 {"name": "Bob", "email": "bob@example.org"},
@@ -109,11 +109,11 @@ def test_invalid_answers_stop_cookiecutter_prompts(
             "enforcement at alice@example.org, bob@example.org.",
             id="plain-emails",
         ),
-        # C2: Paste a bracketed email and omit the other person's email.
+        # C2: Give an email for only the first person.
         # Expected: Reuse both contacts, include only the available email,
         # and save the supplied authorized GitHub username.
         pytest.param(
-            "Alice <alice@example.org>; Bob",
+            "Alice, alice@example.org; Bob",
             [{"name": "Alice", "email": "alice@example.org"}, {"name": "Bob"}],
             "enforcement at alice@example.org.",
             id="mixed-optional-emails",
@@ -193,12 +193,13 @@ def test_valid_answers_generate_project_settings(
 
 
 @pytest.mark.parametrize(
-    "settings, expected_contact",
+    "settings, expected_contact, expected_recipient",
     [
         # C1: The first maintainer has no email address.
         # Expected: Use the next maintainer with an email before any author.
         pytest.param(
-            {"maintainers": "Alice; Bob bob@example.org"},
+            {"maintainers": "Alice; Bob, bob@example.org"},
+            "Bob, bob@example.org",
             "Bob <bob@example.org>",
             id="first-reachable-maintainer",
         ),
@@ -206,14 +207,16 @@ def test_valid_answers_generate_project_settings(
         # Expected: Use the first author with an email address.
         pytest.param(
             {"maintainers": "Bob"},
+            "Alice, alice@example.org",
             "Alice <alice@example.org>",
             id="author-fallback",
         ),
         # C3: Specify a separate contact for vulnerability reports.
-        # Expected: Publish and save the override, including the quotes.
+        # Expected: Save the name as entered and publish the supplied email.
         pytest.param(
-            {"security_contact": 'Team "Blue" <security@example.org>'},
-            'Team "Blue" <security@example.org>',
+            {"security_contact": "Zoë Müller, security@example.org"},
+            "Zoë Müller, security@example.org",
+            "Zoë Müller <security@example.org>",
             id="custom-security-contact",
         ),
         # C4: No one supplies an email address.
@@ -221,17 +224,20 @@ def test_valid_answers_generate_project_settings(
         pytest.param(
             {"authors": "Alice", "maintainers": "Bob"},
             "",
+            "the maintainers",
             id="no-security-email",
         ),
     ],
 )
-def test_generated_security_policy(settings, expected_contact, tmp_path):
+def test_generated_security_policy(
+    settings, expected_contact, expected_recipient, tmp_path
+):
     project = Path(
         cookiecutter(
             str(REPO_ROOT),
             no_input=True,
             extra_context={
-                "authors": "Alice <alice@example.org>",
+                "authors": "Alice, alice@example.org",
                 "project_name": "example-package",
                 "github_username_or_orgname": "example-org",
                 "github_repo_name": "example-repo",
@@ -243,14 +249,13 @@ def test_generated_security_policy(settings, expected_contact, tmp_path):
         )
     )
     actual_policy = (project / "SECURITY.md").read_text(encoding="utf-8")
-    saved_settings = json.loads(
-        (project / "cookiecutter.json").read_text(encoding="utf-8")
-    )
+    saved_text = (project / "cookiecutter.json").read_text(encoding="utf-8")
+    saved_settings = json.loads(saved_text)
     expected_url = (
         "https://github.com/example-org/example-repo/security/advisories/new"
     )
-    expected_recipient = expected_contact or "the maintainers"
     assert expected_url in actual_policy
     assert "`example-package`" in actual_policy
     assert f"contact {expected_recipient}" in actual_policy
     assert saved_settings["security_contact"] == expected_contact
+    assert expected_contact in saved_text

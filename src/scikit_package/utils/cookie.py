@@ -20,11 +20,7 @@ def run(repo_url=None, update=False, template_path=None):
     if ``template_path`` is given, the local template at that path as it
     is on disk.
     """
-    config_cmd = io.get_config_cmd()
-    if update:
-        config_cmd.extend(["_is_skpkg_update=Yes"])
-    else:
-        config_cmd.extend(["_is_skpkg_update=No"])
+    config_cmd = [f"_is_skpkg_update={'Yes' if update else 'No'}"]
     if template_path is not None:
         _run_local(template_path, config_cmd)
     else:
@@ -42,10 +38,11 @@ def _run_local(template_path, config_cmd):
             f"Couldn't find {template_path}. Please verify the template "
             "path and try again."
         )
-    _check_local_template(template_path)
+    settings = _check_local_template(template_path)
     print(f"> The local template at {template_path} is used.")
     try:
         cmd = [sys.executable, "-m", "cookiecutter", str(template_path)]
+        cmd.extend(io.get_config_cmd(extra_context=settings))
         cmd.extend(config_cmd)
         subprocess.run(cmd, check=True)
     except subprocess.CalledProcessError as e:
@@ -57,7 +54,7 @@ def _run_repo(repo_url, config_cmd):
     username_or_orgname = repo_url.split("/")[3]
     repo_name = repo_url.split("/")[4]
     tag = io.get_latest_release_tag(username_or_orgname, repo_name)
-    _check_repo_template(repo_url, tag)
+    settings = _check_repo_template(repo_url, tag)
     if repo_name == "scikit-package-conda-forge":
         package_name = input(
             "Enter the package name to check whether it's available on PyPI: "
@@ -67,6 +64,7 @@ def _run_repo(repo_url, config_cmd):
     try:
         cmd = [sys.executable, "-m", "cookiecutter", repo_url]
         cmd.extend(["--checkout", tag])
+        cmd.extend(io.get_config_cmd(extra_context=settings))
         cmd.extend(config_cmd)
         subprocess.run(cmd, check=True)
     except subprocess.CalledProcessError as e:
@@ -77,7 +75,7 @@ def _check_local_template(template_path):
     """Check the saved project configuration against a local
     template."""
     if not io.proj_config_file.exists():
-        return
+        return {}
     template_file = (
         Path(template_path).expanduser() / io.SKPKG_PROJ_CONFIG_FILE
     )
@@ -89,7 +87,7 @@ def _check_local_template(template_path):
         )
     try:
         template = json.loads(template_file.read_text(encoding="utf-8"))
-        _check_project_config(template)
+        return _check_project_config(template)
     except (OSError, ValueError) as error:
         raise SystemExit(f"Error: {error}") from None
 
@@ -140,7 +138,7 @@ def _check_repo_template(repo_url, tag):
             timeout=10,
         )
         response.raise_for_status()
-        _check_project_config(response.json())
+        return _check_project_config(response.json())
 
     except (
         CookiecutterException,
@@ -228,20 +226,85 @@ def _remove_outdated_cached_template(template_dir, owner, repo, tag):
     )
 
 
+def _pair_contacts(settings, name_key, email_key):
+    """Pair the names and emails saved in two legacy fields."""
+    names = settings.pop(name_key)
+    emails = settings.pop(email_key, "")
+    if not isinstance(names, str) or not isinstance(emails, str):
+        raise ValueError(
+            f"Please use text for {name_key} and {email_key} "
+            "in cookiecutter.json."
+        )
+    # Only the plural fields use commas to separate people.
+    names = names.split(",") if name_key.endswith("_names") else [names]
+    names = [name.strip() for name in names]
+    emails = emails.split(",") if emails.strip() else [""] * len(names)
+    emails = [email.strip() for email in emails]
+    if len(names) != len(emails) or not all(names):
+        raise ValueError(
+            f"Please match {name_key} and {email_key} in cookiecutter.json. "
+            "Leave an empty entry for each missing email."
+        )
+    if any(email and "@" not in email for email in emails):
+        raise ValueError(
+            f"Please check the addresses in {email_key} in cookiecutter.json."
+        )
+    return "; ".join(
+        f"{name}, {email}" if email else name
+        for name, email in zip(names, emails)
+    )
+
+
+def _adapt_project_config(settings, template):
+    """Convert saved contacts without changing the original file."""
+    username = "authorized_maintainer_github_username"
+    if not {SCHEMA_KEY, "authors", "maintainers", username} <= template.keys():
+        return
+    old_logins = ("maintainer_github_username", "maintainer_github_usernames")
+    if settings.keys().isdisjoint(
+        ("maintainer_name", "maintainer_names", "author_names", *old_logins)
+    ):
+        return
+    for field, names, emails in (
+        ("authors", "author_names", "author_emails"),
+        ("maintainers", "maintainer_names", "maintainer_emails"),
+        ("maintainers", "maintainer_name", "maintainer_email"),
+    ):
+        if names in settings and field not in settings:
+            settings[field] = _pair_contacts(settings, names, emails)
+    if "maintainers" in settings:
+        settings.setdefault("authors", settings["maintainers"])
+    for key in old_logins:
+        if key in settings and username not in settings:
+            settings[username] = settings.pop(key)
+    login = settings.get(username, "")
+    if not isinstance(login, str) or "," in login or ";" in login:
+        print(
+            f"> Please choose one GitHub username from {login!r} "
+            f"at the {username} prompt.",
+            flush=True,
+        )
+        login = ""
+    settings[username] = login.strip()
+    settings.setdefault(SCHEMA_KEY, template[SCHEMA_KEY])
+
+
 def _check_project_config(template):
     """Check saved settings against the released template."""
     expected_version = template.get(SCHEMA_KEY)
 
     if not io.proj_config_file.exists():
-        return expected_version
+        return {}
 
     settings = io.read_skpkg_config(io.proj_config_file)
     if not isinstance(settings, dict):
         raise ValueError("cookiecutter.json must contain a JSON object.")
 
     if expected_version is None and SCHEMA_KEY not in settings:
-        return
+        return settings
 
+    if settings.get(SCHEMA_KEY, expected_version) == expected_version:
+        _adapt_project_config(settings, template)
     unsupported = sorted(set(settings) - set(template))
     if unsupported:
         raise ValueError(
@@ -258,4 +321,4 @@ def _check_project_config(template):
             "the latest supported configuration format and try again."
         )
 
-    return expected_version
+    return settings
