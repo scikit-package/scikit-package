@@ -13,6 +13,7 @@
 # All configuration values have a default; values that are commented out
 # serve to show the default.
 
+import json
 import sys
 import time
 from importlib.metadata import version
@@ -31,9 +32,14 @@ except Exception:
 sys.path.insert(0, str(Path("../..").resolve()))
 sys.path.insert(0, str(Path("../../src").resolve()))
 
-# Here provide the default values for the Python version range
-PYTHON_MAX_VERSION = 3.14
-PYTHON_MIN_VERSION = 3.12
+# The default values for the Python version range are those of the template
+template_defaults = json.loads(
+    (Path(__file__).resolve().parents[2] / "cookiecutter.json").read_text(
+        encoding="utf-8"
+    )
+)
+PYTHON_MAX_VERSION = template_defaults["maximum_supported_python_version"]
+PYTHON_MIN_VERSION = template_defaults["minimum_supported_python_version"]
 
 # Replace e.g., |PYTHON_MAX_VERSION| with actual value in .rst files
 rst_epilog = f"""

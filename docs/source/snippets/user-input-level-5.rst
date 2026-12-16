@@ -50,7 +50,7 @@
       * - min_python_version
         - The minimum supported Python version.
           e.g. |PYTHON_MIN_VERSION|.  Current practice (`SPEC 0 specification <https://scientific-python.org/specs/spec-0000/>`_) is to drop support
-          for Python versions that were released more than 72 months ago.
+          for Python versions that were released more than 36 months ago.
       * - max_python_version
         - The maximum supported Python version
           e.g. |PYTHON_MAX_VERSION|.  Ideally, the current latest version.

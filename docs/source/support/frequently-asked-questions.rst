@@ -528,9 +528,9 @@ Keep this field up to date when changing the package's Python support:
 .. code-block:: toml
 
   [project]
-  requires-python = ">=3.11, <3.14"
+  requires-python = ">=3.13, <3.16"
 
-This example selects Python 3.11, 3.12, and 3.13. Automatic selection supports
+This example selects Python 3.13, 3.14, and 3.15. Automatic selection supports
 one-line ranges of the form ``>=3.x, <3.y``, with minor versions only.
 Other forms, including open-ended ranges and patch-specific constraints,
 stop the workflow with an error. Use explicit workflow versions when a
@@ -553,7 +553,7 @@ for GitHub CI workflows by specifying them directly in the workflow files:
           project: scikit-package
           c_extension: false
           headless: false
-          python_version: 3.12
+          python_version: 3.14
         secrets:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
@@ -568,7 +568,7 @@ for GitHub CI workflows by specifying them directly in the workflow files:
           project: scikit-package
           c_extension: false
           headless: false
-          python_version: 3.12
+          python_version: 3.14
 
 3. Add ``python_versions`` in ``.github/workflows/matrix-and-codecov.yml``:
 
@@ -581,7 +581,7 @@ for GitHub CI workflows by specifying them directly in the workflow files:
           project: scikit-package
           c_extension: false
           headless: false
-          python_versions: "3.11,3.12"
+          python_versions: "3.13,3.14"
 
 If neither source provides versions and there is no workflow override,
 CI uses the scikit-package default versions. Single-version jobs use the
@@ -1054,12 +1054,29 @@ In https://github.com/scikit-package/scikit-package:
    :header-rows: 1
 
    * - File
-     - Variables to update
-   * - ``docs/source/conf.py``
-     - ``PYTHON_DEFAULT_MAX_VERSION`` and ``PYTHON_DEFAULT_MIN_VERSION``
+     - What to update
+   * - ``cookiecutter.json``
+     - ``minimum_supported_python_version`` and
+       ``maximum_supported_python_version``, the defaults for new and updated
+       packages. The documentation reads its version numbers from here.
+   * - ``hooks/post_gen_project.py``
+     - ``DEFAULT_MIN_PYTHON_VERSION`` and ``DEFAULT_MAX_PYTHON_VERSION``
+   * - ``pyproject.toml``
+     - ``requires-python`` and the ``Programming Language :: Python ::``
+       classifiers of ``scikit-package`` itself
+   * - ``README.rst`` and ``docs/source``
+     - The ``conda create ... python=3.x`` examples and the example prompts
+       and workflow snippets that show a version number
+
+Then run ``pytest``. The tests fail if the first three files disagree.
 
 In https://github.com/scikit-package/release-scripts, please modify the following file
 ``.github/workflows/_get-python-versions.yml`` for new fallback Python versions.
+
+A package moves to the new versions when it runs ``package update``. The
+supported Python versions saved in the ``cookiecutter.json`` of the package
+are not used, so the prompts show the new defaults. A package that needs
+other versions types them at the prompts.
 
 .. _faq-update-release-scripts-version:
 

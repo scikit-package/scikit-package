@@ -226,7 +226,7 @@ After the code is moved over, it should be possible to build the code in the new
 
 .. code-block:: bash
 
-    $ conda create -n flying-circus-env python=3.14 pip setuptools setuptools-git-versioning
+    $ conda create -n flying-circus-env python=3.15 pip setuptools setuptools-git-versioning
     $ conda install --file requirements/conda.txt
     $ conda install --file requirements/tests.txt
     $ pip install -e . --no-deps --no-build-isolation

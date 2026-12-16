@@ -131,7 +131,7 @@ in a development mode, with its sources being directly used by Python
 rather than copied to a package directory, run the following in the root
 directory ::
 
-        conda create -n scikit-package-env python=3.14 \
+        conda create -n scikit-package-env python=3.15 \
             pip setuptools setuptools-git-versioning \
             --file requirements/conda.txt \
             --file requirements/tests.txt

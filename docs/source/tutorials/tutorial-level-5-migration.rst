@@ -362,7 +362,7 @@ Move essential files to run local tests
 
     .. code-block:: bash
 
-        conda create -n <package-name>-env python=3.14 \
+        conda create -n <package-name>-env python=3.15 \
             pip setuptools setuptools-git-versioning \
             --file requirements/conda.txt \
             --file requirements/tests.txt
