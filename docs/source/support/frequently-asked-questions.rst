@@ -186,6 +186,8 @@ Here are the steps you can follow to override the default values for Level 5 usa
 
 4. Replace words in angle brackets with values you prefer. These values will be your new default values when you run scikit-package on your local machine. In your ``.skpkgrc`` you may delete any rows that you do not want to modify from the package defaults.
 
+   Omit ``contributors`` and ``license_holders`` from ``default_context`` to use the names you enter for each project. When you run ``package update``, values saved in the project's ``cookiecutter.json`` take precedence.
+
 .. seealso::
 
     Creating packages in Level 3, 4 and 5 requires different entries. When you create a package at a certain level, only the entries with matched names will be processed. So irrelevant entries have no effect and you can set all the level 3, 4 and 5 default values in ``.skpkgrc``.

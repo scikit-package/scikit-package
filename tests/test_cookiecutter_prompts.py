@@ -133,7 +133,7 @@ def test_valid_answers_generate_project_settings(
     contacts, expected_people, expected_enforcement, tmp_path
 ):
     output_dir = tmp_path / "output"
-    expected_project = output_dir / "diffpy.my-project"
+    expected_project = output_dir / "example-package"
     expected_username = "release-user"
     config = tmp_path / "cookiecutter.json"
     config.write_text(
@@ -155,7 +155,8 @@ def test_valid_answers_generate_project_settings(
         ],
         cwd=tmp_path,
         check=True,
-        input=f"{contacts}\n\n{expected_username}\n" + "\n" * 14,
+        input=f"{expected_project.name}\n{contacts}\n\n{expected_username}"
+        + "\n" * 14,
         text=True,
     )
     actual_projects = list(output_dir.iterdir())
@@ -190,6 +191,66 @@ def test_valid_answers_generate_project_settings(
         (expected_project / "CODE-OF-CONDUCT.rst").read_text().split()
     )
     assert expected_enforcement in actual_enforcement
+
+
+@pytest.mark.parametrize(
+    "settings, expected_contributors, expected_holders",
+    [
+        # C1: Accept the defaults, expect the author and project in both.
+        pytest.param(
+            {},
+            "Alice and contributors to the example-package project",
+            "Alice and contributors to the example-package project",
+            id="author-and-project",
+        ),
+        # C2: Credit a group, expect the license to still use the authors.
+        pytest.param(
+            {"authors": "Alice, a@example.org; Bob", "contributors": "Team"},
+            "Team and contributors to the example-package project",
+            "Alice, Bob, and contributors to the example-package project",
+            id="separate-contributors",
+        ),
+        # C3: Supply a copyright holder, expect the exact name to be kept.
+        pytest.param(
+            {"license_holders": "Example University"},
+            "Alice and contributors to the example-package project",
+            "Example University",
+            id="custom-license-holders",
+        ),
+        # C4: A comma in one author's name, expect one person in both credits.
+        pytest.param(
+            {"authors": "Doe, Jane, jane@example.org"},
+            "Doe, Jane and contributors to the example-package project",
+            "Doe, Jane and contributors to the example-package project",
+            id="comma-in-author-name",
+        ),
+    ],
+)
+def test_generated_project_credits(
+    settings, expected_contributors, expected_holders, tmp_path
+):
+    project = Path(
+        cookiecutter(
+            str(REPO_ROOT),
+            no_input=True,
+            extra_context={
+                "project_name": "example-package",
+                "authors": "Alice, a@example.org",
+                **settings,
+            },
+            output_dir=str(tmp_path),
+            default_config={"replay_dir": str(tmp_path / "replay")},
+            accept_hooks=False,
+        )
+    )
+    saved = json.loads((project / "cookiecutter.json").read_text("utf-8"))
+    # Only save the names so that an update adds the project credit once.
+    assert "contributors to the" not in saved["contributors"]
+    assert saved["license_holders"] == expected_holders
+    authors = (project / "AUTHORS.rst").read_text(encoding="utf-8")
+    license_text = (project / "LICENSE.rst").read_text(encoding="utf-8")
+    assert expected_contributors in authors.splitlines()
+    assert expected_holders in license_text
 
 
 @pytest.mark.parametrize(

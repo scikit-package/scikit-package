@@ -32,7 +32,10 @@ sys.path.insert(0, str(Path("../..").resolve()))
 sys.path.insert(0, str(Path("../../src").resolve()))
 
 # abbreviations
-ab_authors = "{{ cookiecutter.__contributors_str }}"
+ab_authors = (
+    "{{ cookiecutter.__credit_prefix }} "
+    "{{ cookiecutter.__project_credit }}"
+)
 
 # -- General configuration ------------------------------------------------
 
@@ -69,7 +72,10 @@ master_doc = "index"
 
 # General information about the project.
 project = "{{ cookiecutter.project_name }}"
-copyright = "%Y, {{ cookiecutter.license_holders }}"
+copyright = (
+    "%Y, "
+    "{{ cookiecutter.license_holders }}"
+)
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the

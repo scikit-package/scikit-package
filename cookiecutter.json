@@ -1,5 +1,6 @@
 {
   "_skpkg_schema_version": "0.0.1",
+  "project_name": "diffpy.my-project",
   "authors": "Simon Billinge, sbillinge@ucsb.edu; Sangjoon Lee, bobleesj@stanford.edu",
   "__validate_authors": "{% if cookiecutter.authors is defined %}{{ cookiecutter.authors | validate_contact_pair('authors') }}{% endif %}",
   "maintainers": "{{ cookiecutter.authors }}",
@@ -8,13 +9,16 @@
   "__validate_authorized_maintainer_github_username": "{% if cookiecutter.authorized_maintainer_github_username is defined %}{{ cookiecutter.authorized_maintainer_github_username | validate_single_github_username }}{% endif %}",
   "security_contact": "{{ cookiecutter.maintainers | default_security_contact(cookiecutter.authors) }}",
   "__security_contact": "{{ cookiecutter.security_contact | format_security_contact }}",
-  "project_name": "diffpy.my-project",
   "__prompts__": {
-    "contributors": "contributors, comma-separated (\"and contributors to the project\" is added automatically)"
+    "contributors": "contributors for AUTHORS.rst, comma-separated (\"and contributors to the <project_name> project\" is added automatically)"
   },
   "contributors": "{{ (cookiecutter.authors | split_contacts)[0] | join(', ') }}",
-  "__contributors_str": "{{ (cookiecutter.contributors ~ ', contributors to the project') | list_in_str }}",
-  "license_holders": "Contributors to the {{ cookiecutter.project_name }} project",
+  "__credit_prefix": "{{ cookiecutter.authors | credit_prefix(cookiecutter.contributors) }}",
+  "__project_credit": "contributors to the {{ cookiecutter.project_name }} project",
+  "__contributors_str": "{{ cookiecutter.__credit_prefix }} {{ cookiecutter.__project_credit }}",
+  "license_holders": "{{ cookiecutter.authors | credit_prefix }} {{ cookiecutter.__project_credit }}",
+  "__copyright": "(c) {% now 'utc', '%Y' %} {{ cookiecutter.license_holders }}.",
+  "__file_credit": "File coded by: {{ cookiecutter.__contributors_str }}.",
   "github_username_or_orgname": "diffpy",
   "github_repo_name": "{{ cookiecutter.project_name|replace(' ', '-')|lower }}",
   "conda_pypi_package_dist_name": "{{ cookiecutter.project_name|replace(' ', '-')|lower }}",

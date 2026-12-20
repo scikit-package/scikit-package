@@ -4,8 +4,12 @@
 
       * - Prompt
         - Description and example
+      * - project_name
+        - The name displayed in the ``README.rst`` and documentation.
+          Use ``name-with-hyphens`` e.g., ``my-package``.
+          To support namespace imports, see :ref:`FAQ <faq-project-setup-namespace>`
       * - authors
-        - The name(s) of the project author(s), with optional email addresses. Use ``Name, email`` or ``Name``. Please separate people with semicolons.
+        - The authors listed in the package metadata in ``pyproject.toml``, with optional email addresses. Use ``Name, email`` or ``Name``. Please separate people with semicolons.
           e.g., Simon Billinge, sbillinge@ucsb.edu; Sangjoon Lee, bobleesj@stanford.edu
       * - maintainers
         - The name(s) and optional email address(es) of the project maintainer(s), using the same format as authors. Defaults to the authors; press Enter to accept. Both roles are listed in ``AUTHORS.rst``.
@@ -18,16 +22,12 @@
         - The name and email address published in ``SECURITY.md``. Defaults to the first maintainer with an email address, then the first author with one.
           e.g., Jane Smith, security@example.org
       * - contributors
-        - Individuals or groups contributing to the project, separated by commas. Defaults to the author names. ``and contributors to the project`` is added to the end automatically, so do not type it yourself.
+        - Individuals or groups credited in ``AUTHORS.rst``, separated by commas. Defaults to the author names. ``and contributors to the <project_name> project`` is added automatically.
           e.g., Sangjoon Lee, Simon Billinge
       * - license_holders
         - The license holders listed in ``LICENSE.rst``.
-          Defaults to ``Contributors to the <project_name> project``.
-          e.g., Contributors to the diffpy.utils project
-      * - project_name
-        - The name displayed in the ``README.rst`` and documentation.
-          Use ``name-with-hyphens`` e.g., ``my-package``.
-          To support namespace imports, see :ref:`FAQ <faq-project-setup-namespace>`
+          Defaults to the authors and contributors to the named project.
+          e.g., Simon Billinge, Sangjoon Lee, and contributors to the diffpy.utils project
       * - github_username_or_orgname
         - The GitHub username or organization name.
           e.g., sbillinge or billingegroup

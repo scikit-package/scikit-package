@@ -25,6 +25,15 @@ def _split_contacts(contacts):
     return tuple(zip(*pairs))
 
 
+def _credit_prefix(authors, contributors=None):
+    """Join the names before the collective project credit."""
+    names, _ = _split_contacts(authors)
+    # Keep commas within author names when the user accepts the default.
+    if contributors and contributors != ", ".join(names):
+        names = [name.strip() for name in contributors.split(",")]
+    return ", ".join(names) + (", and" if len(names) > 1 else " and")
+
+
 class people_contact_info_Extension(Extension):
     def __init__(self, environment):
         super(people_contact_info_Extension, self).__init__(environment)
@@ -36,6 +45,7 @@ class people_contact_info_Extension(Extension):
         )
         environment.filters["list_in_str"] = self.list_in_str
         environment.filters["split_contacts"] = _split_contacts
+        environment.filters["credit_prefix"] = _credit_prefix
         environment.filters["validate_contact_pair"] = (
             self.validate_contact_pair
         )
