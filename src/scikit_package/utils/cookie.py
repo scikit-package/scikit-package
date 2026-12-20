@@ -321,4 +321,24 @@ def _check_project_config(template):
             "the latest supported configuration format and try again."
         )
 
+    # Saved names override the template default. Keep the project name
+    # dynamic until the user answers the first prompt.
+    names = settings.get("contributors")
+    if isinstance(names, str) and "cookiecutter.project_name" in template.get(
+        "contributors", ""
+    ):
+        project = settings.get("project_name")
+        if not names.strip() or names == f"Contributors to {project} project":
+            del settings["contributors"]
+        else:
+            suffix = f"contributors to the {project} project"
+            if names.endswith(suffix):
+                names = names.removesuffix(suffix)
+            else:
+                names += ", and " if "," in names else " and "
+            settings["contributors"] = (
+                names
+                + "contributors to the {{ cookiecutter.project_name }} project"
+            )
+
     return settings

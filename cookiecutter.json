@@ -1,5 +1,6 @@
 {
   "_skpkg_schema_version": "0.0.1",
+  "project_name": "diffpy.my-project",
   "authors": "Simon Billinge, sbillinge@ucsb.edu; Sangjoon Lee, bobleesj@stanford.edu",
   "__validate_authors": "{% if cookiecutter.authors is defined %}{{ cookiecutter.authors | validate_contact_pair('authors') }}{% endif %}",
   "maintainers": "{{ cookiecutter.authors }}",
@@ -8,13 +9,12 @@
   "__validate_authorized_maintainer_github_username": "{% if cookiecutter.authorized_maintainer_github_username is defined %}{{ cookiecutter.authorized_maintainer_github_username | validate_single_github_username }}{% endif %}",
   "security_contact": "{{ cookiecutter.maintainers | default_security_contact(cookiecutter.authors) }}",
   "__security_contact": "{{ cookiecutter.security_contact | format_security_contact }}",
-  "project_name": "diffpy.my-project",
   "__prompts__": {
-    "contributors": "contributors, comma-separated (\"and contributors to the project\" is added automatically)"
+    "contributors": "Contributors"
   },
-  "contributors": "{{ (cookiecutter.authors | split_contacts)[0] | join(', ') }}",
-  "__contributors_str": "{{ (cookiecutter.contributors ~ ', contributors to the project') | list_in_str }}",
-  "license_holders": "Contributors to the {{ cookiecutter.project_name }} project",
+  "contributors": "{{ ((cookiecutter.authors | split_contacts)[0] | list + ['contributors to the ' ~ cookiecutter.project_name ~ ' project']) | list_in_str }}",
+  "__contributors_str": "{% set credit = 'contributors to the ' ~ cookiecutter.project_name ~ ' project' %}{{ cookiecutter.contributors if cookiecutter.contributors.endswith(credit) else (cookiecutter.contributors ~ ', ' ~ credit) | list_in_str }}",
+  "license_holders": "{{ cookiecutter.__contributors_str }}",
   "github_username_or_orgname": "diffpy",
   "github_repo_name": "{{ cookiecutter.project_name|replace(' ', '-')|lower }}",
   "conda_pypi_package_dist_name": "{{ cookiecutter.project_name|replace(' ', '-')|lower }}",
