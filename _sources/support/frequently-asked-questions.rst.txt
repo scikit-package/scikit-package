@@ -174,8 +174,8 @@ Here are the steps you can follow to override the default values for Level 5 usa
     {
       "default_context":
         {
-            "authors": "Your Name <you@example.org>",
-            "maintainers": "Your Name <you@example.org>",
+            "authors": "Your Name, you@example.org",
+            "maintainers": "Your Name, you@example.org",
             "authorized_maintainer_github_username": "<local-default-maintainer-github-username>",
             "github_username_or_orgname": "<local-default-github-username-or-orgname>",
             "contributors": "<local-default-contributors-name>",
@@ -1090,8 +1090,10 @@ update`` uses the new template by itself.
    see what the update changed.
 
 The settings saved in the ``cookiecutter.json`` of the package are checked
-against the local template, as they are for a released template. If they are
-in an older format, the update stops and names the fields to change.
+against the local template, as they are for a released template. The update
+combines names and emails saved in separate fields in the new folder's
+``cookiecutter.json``. If several GitHub usernames were saved, enter one
+at the ``authorized_maintainer_github_username`` prompt.
 
 When should we expect different Python versions to be supported in the GitHub workflows?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -5,18 +5,18 @@
       * - Prompt
         - Description and example
       * - authors
-        - The name(s) of the project author(s), with optional email addresses. Use ``Name``, ``Name email``, or ``Name <email>``. Please separate people with semicolons.
-          e.g., Simon Billinge sbillinge@ucsb.edu; Sangjoon Lee <bobleesj@stanford.edu>
+        - The name(s) of the project author(s), with optional email addresses. Use ``Name, email`` or ``Name``. Please separate people with semicolons.
+          e.g., Simon Billinge, sbillinge@ucsb.edu; Sangjoon Lee, bobleesj@stanford.edu
       * - maintainers
         - The name(s) and optional email address(es) of the project maintainer(s), using the same format as authors. Defaults to the authors; press Enter to accept. Both roles are listed in ``AUTHORS.rst``.
-          e.g., Simon Billinge <sbillinge@ucsb.edu>; Yuchen Xiao <yxiao@columbia.edu>
+          e.g., Simon Billinge, sbillinge@ucsb.edu; Yuchen Xiao, yxiao@columbia.edu
       * - authorized_maintainer_github_username
         - The single GitHub username authorized to publish releases, even if the project has multiple maintainers.
           Enter one username without ``@``, spaces, commas, or semicolons.
           e.g., sbillinge
       * - security_contact
         - The name and email address published in ``SECURITY.md``. Defaults to the first maintainer with an email address, then the first author with one.
-          e.g., Jane Smith <security@example.org>
+          e.g., Jane Smith, security@example.org
       * - contributors
         - Individuals or groups contributing to the project, separated by commas. Defaults to the author names. ``and contributors to the project`` is added to the end automatically, so do not type it yourself.
           e.g., Sangjoon Lee, Simon Billinge

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frequently asked questions (FAQ) &mdash; scikit-package 0.4.0rc1 documentation</title>
+  <title>Frequently asked questions (FAQ) &mdash; scikit-package 0.0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=85177f6c"></script>
+      <script src="../_static/documentation_options.js?v=f539c95a"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -355,8 +355,8 @@ For the purposes of branding and also differentiating packages with similar name
 <div><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"default_context"</span><span class="p">:</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"authors"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Your Name &lt;you@example.org&gt;"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"maintainers"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Your Name &lt;you@example.org&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"authors"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Your Name, you@example.org"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"maintainers"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Your Name, you@example.org"</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"authorized_maintainer_github_username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;local-default-maintainer-github-username&gt;"</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"github_username_or_orgname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;local-default-github-username-or-orgname&gt;"</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"contributors"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;local-default-contributors-name&gt;"</span><span class="p">,</span>
@@ -1233,8 +1233,10 @@ the package folder. Move into it and run <code class="docutils literal notransla
 see what the update changed.</p></li>
 </ol>
 <p>The settings saved in the <code class="docutils literal notranslate"><span class="pre">cookiecutter.json</span></code> of the package are checked
-against the local template, as they are for a released template. If they are
-in an older format, the update stops and names the fields to change.</p>
+against the local template, as they are for a released template. The update
+combines names and emails saved in separate fields in the new folder’s
+<code class="docutils literal notranslate"><span class="pre">cookiecutter.json</span></code>. If several GitHub usernames were saved, enter one
+at the <code class="docutils literal notranslate"><span class="pre">authorized_maintainer_github_username</span></code> prompt.</p>
 </section>
 <section id="when-should-we-expect-different-python-versions-to-be-supported-in-the-github-workflows">
 <h3>When should we expect different Python versions to be supported in the GitHub workflows?<a class="headerlink" href="#when-should-we-expect-different-python-versions-to-be-supported-in-the-github-workflows" title="Link to this heading"></a></h3>
