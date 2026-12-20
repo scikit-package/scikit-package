@@ -1,9 +1,9 @@
 {
   "_skpkg_schema_version": "{{ cookiecutter._skpkg_schema_version }}",
-  "authors": "{{ (cookiecutter.authors | tojson)[1:-1] }}",
-  "maintainers": "{{ (cookiecutter.maintainers | tojson)[1:-1] }}",
+  "authors": "{{ cookiecutter.authors }}",
+  "maintainers": "{{ cookiecutter.maintainers }}",
   "authorized_maintainer_github_username": "{{ cookiecutter.authorized_maintainer_github_username }}",
-  "security_contact": "{{ (cookiecutter.security_contact | tojson)[1:-1] }}",
+  "security_contact": "{{ cookiecutter.security_contact }}",
   "contributors": "{{ cookiecutter.contributors }}",
   "project_name": "{{ cookiecutter.project_name }}",
   "license_holders": "{{ cookiecutter.license_holders }}",

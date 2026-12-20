@@ -23,14 +23,14 @@ extended_env = Environment(
         # single author, expect return str with the form of
         #   a list with one dict
         (
-            "Alice <alice@email.com>",
+            "Alice, alice@email.com",
             ("[\n" "  {name='Alice', email='alice@email.com'},\n" "]"),
         ),
         # multiple authors, expect return str with the form of
         #   a list with multiple dicts
         (
-            "Alice <alice@email.com>; Bob <bob@email.com>; "
-            "Charlie <charlie@email.com>",
+            "Alice, alice@email.com; Bob, bob@email.com; "
+            "Charlie, charlie@email.com",
             (
                 "[\n"
                 "  {name='Alice', email='alice@email.com'},\n"
@@ -39,17 +39,23 @@ extended_env = Environment(
                 "]"
             ),
         ),
-        # C3: Type an email without angle brackets.
-        # Expected: Generate the same name/email metadata.
+        # C3: Omit the space after the comma, expect the same metadata.
         (
-            "Alice alice@email.com",
+            "Alice,alice@email.com",
             "[{name='Alice', email='alice@email.com'}]",
         ),
         # C4: Omit one email and include punctuation in the name.
         # Expected: Omit that email field and preserve both contacts.
         (
-            "Doe, Jane; Bob bob@email.com",
+            "Doe, Jane; Bob, bob@email.com",
             "[{name='Doe, Jane'}, {name='Bob', email='bob@email.com'}]",
+        ),
+        # C5: Commas in a name, expect only the last one to precede email.
+        pytest.param(
+            "Doe, Jane, jane@email.com; Bob,bob@email.com",
+            "[{name='Doe, Jane', email='jane@email.com'}, "
+            "{name='Bob', email='bob@email.com'}]",
+            id="comma-before-email",
         ),
     ],
 )
@@ -67,14 +73,14 @@ def test_expand_to_dict_with_name(contacts, expected_output):
 @pytest.mark.parametrize(
     "contacts",
     [
-        # C1: Unclosed bracket. Expected: Reject the malformed email.
-        "Alice <alice@email.com",
-        # C2: Unmatched closing bracket. Expected: Reject the malformed email.
-        "Alice alice@email.com>",
+        # C1: Missing comma, expect the contact to be rejected.
+        "Alice alice@email.com",
+        # C2: Incomplete address, expect a domain after the @.
+        "Alice, alice@",
         # C3: No name. Expected: Still require a name.
         "alice@email.com",
         # C4: Missing separator. Expected: Reject multiple emails in one entry.
-        "Alice alice@email.com Bob bob@email.com",
+        "Alice, alice@email.com Bob, bob@email.com",
         # C5: Empty entry. Expected: Still require a name.
         "",
     ],
@@ -86,7 +92,7 @@ def test_expand_to_dict_with_name_bad(contacts):
     with pytest.raises(KeyError) as excinfo:
         template.render(contacts=contacts)
     assert str(excinfo.value.args[0]) == (
-        "Use Name, Name email, or Name <email>, separated by semicolons."
+        "Use 'Name, email' or 'Name'. Separate people with semicolons."
     )
 
 
@@ -94,17 +100,17 @@ def test_expand_to_dict_with_name_bad(contacts):
     "contacts, expected_output",
     [
         # single author, expect return "Name(email)"
-        ("Alice <alice@email.com>", "Alice(alice@email.com)"),
+        ("Alice, alice@email.com", "Alice(alice@email.com)"),
         # two authors, expect return "Name1(email1) and Name2(email2)"
         (
-            "Alice <alice@email.com>; Bob <bob@email.com>",
+            "Alice, alice@email.com; Bob, bob@email.com",
             "Alice(alice@email.com) and Bob(bob@email.com)",
         ),
         # multiple authors, expect return
         #   "Name1(email1), ..., and Name3(email3)"
         (
-            "Alice <alice@email.com>; Bob <bob@email.com>; "
-            "Charlie <charlie@email.com>",
+            "Alice, alice@email.com; Bob, bob@email.com; "
+            "Charlie, charlie@email.com",
             (
                 "Alice(alice@email.com), Bob(bob@email.com), "
                 "and Charlie(charlie@email.com)"
@@ -112,7 +118,7 @@ def test_expand_to_dict_with_name_bad(contacts):
         ),
         # C4: Mix names with and without emails.
         # Expected: Do not add empty parentheses for missing emails.
-        ("Alice; Bob bob@email.com", "Alice and Bob(bob@email.com)"),
+        ("Alice; Bob, bob@email.com", "Alice and Bob(bob@email.com)"),
         # C5: A name contains a comma.
         # Expected: Preserve it as one person's name.
         ("Doe, Jane", "Doe, Jane"),
