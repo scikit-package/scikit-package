@@ -35,6 +35,7 @@ class people_contact_info_Extension(Extension):
             self.expand_to_str_with_email
         )
         environment.filters["list_in_str"] = self.list_in_str
+        environment.filters["wrap_credits"] = self.wrap_credits
         environment.filters["split_contacts"] = _split_contacts
         environment.filters["validate_contact_pair"] = (
             self.validate_contact_pair
@@ -84,6 +85,17 @@ class people_contact_info_Extension(Extension):
         if len(items) == 2:
             return " and ".join(items)
         return ", ".join(items[:-1]) + ", and " + items[-1]
+
+    def wrap_credits(self, names, prefix):
+        """Wrap file credits between complete names."""
+        lines = [prefix]
+        for name in re.split(r"(?<=,) +| +(?=and )", names + "."):
+            line = f"{lines[-1]} {name}"
+            if len(f"# {line}") <= 79:
+                lines[-1] = line
+            else:
+                lines.append(name)
+        return "\n# ".join(lines)
 
     def validate_contact_pair(self, contacts, role):
         """Validate a contact pair during Cookiecutter prompting."""
