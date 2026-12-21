@@ -273,6 +273,42 @@ def test_update_package(user_filesystem, mocker):
         assert not file_path.exists()
 
 
+def test_update_keeps_project_files(
+    post_gen_project, tmp_path, mocker, capsys
+):
+    # C1: Keep project files and the app, refresh the documentation
+    #   settings and report new dependencies without adding them.
+    project = tmp_path / "demo"
+    keep = {
+        "README.rst": "Project README",
+        "tests/conftest.py": "# Project fixtures",
+        "requirements/pip.txt": "scipy\n",
+        "src/demo/demo_app.py": "# Project app",
+    }
+    update = {
+        "docs/source/conf.py": "extensions = ['new_extension']",
+        "requirements/docs.txt": "new_extension\n",
+    }
+    template = {**update, "requirements/pip.txt": "numpy\n"}
+    expected_files = {**keep, **update}
+    for name in expected_files:
+        original = tmp_path / name
+        original.parent.mkdir(parents=True, exist_ok=True)
+        original.write_text(keep.get(name, "old"), encoding="utf-8")
+        generated = project / name
+        generated.parent.mkdir(parents=True, exist_ok=True)
+        generated.write_text(template.get(name, "example"), encoding="utf-8")
+    mocker.patch("pathlib.Path.cwd", return_value=project)
+
+    post_gen_project.update_package("demo", "demo")
+
+    for name, expected in expected_files.items():
+        assert (project / name).read_text(encoding="utf-8") == expected
+    output = capsys.readouterr().out
+    assert "Kept README.rst" in output
+    assert "Review requirements/pip.txt for numpy" in output
+
+
 @pytest.mark.parametrize(
     "old_agent_files, expected_claude_md",
     [

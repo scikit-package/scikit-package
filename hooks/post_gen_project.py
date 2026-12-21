@@ -151,8 +151,11 @@ def __gen_init__(module_name):
     """Generate __init__.py file for namespace module."""
     __init__ = r"""#!/usr/bin/env python
 ##############################################################################
-# {%- set copyright %}(c) {% now 'utc', '%Y' %}{% endset %}
-# {{ cookiecutter.license_holders | wrap_credits(copyright) }}
+#
+# {% filter replace(',\xa0', ', ') | replace('\xa0and\xa0', ' and\xa0')
+        | wordwrap(77, false, '\n# ', false) | replace('\xa0', ' ') -%}
+(c) {% now 'utc', '%Y' %} {{ cookiecutter.license_holders | replace(' ', '\xa0') }}.
+{%- endfilter %}
 # All rights reserved.
 #
 # File coded by: Billinge Group members and community contributors.

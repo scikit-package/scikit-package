@@ -1,11 +1,12 @@
 #!/usr/bin/env python
 ##############################################################################
-# {%- set copyright %}(c) {% now 'utc', '%Y' %}{% endset %}
-# {{ cookiecutter.license_holders | wrap_credits(copyright) }}
+# {%- set nb='\xa0' %}{% set text|replace('# ', '')|replace(','~nb, ', ') -%}
+# (c) {% now 'utc', '%Y' %} {{ cookiecutter.license_holders|replace(' ',nb) }}.
 # All rights reserved.
 #
-# {{ cookiecutter.__contributors_str | wrap_credits("File coded by:") }}
-#
+# File coded by: {{ cookiecutter.__contributors_str | replace(' ', nb) }}.
+# {%- endset %}{% set text = text | replace(nb ~ 'and' ~ nb, ' and' ~ nb) %}
+# {{ text|wordwrap(77,false,'\n# ',false)|replace(nb,' ')|replace('# #','#') }}
 # See GitHub contributions for a more detailed list of contributors.
 # https://github.com/{{ cookiecutter.github_username_or_orgname }}/{{ cookiecutter.github_repo_name }}/graphs/contributors
 #
