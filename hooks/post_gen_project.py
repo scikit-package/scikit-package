@@ -52,6 +52,42 @@ def update_package(
     # copy files from old project dir
     old_project_dir = Path().cwd().parents[0]
     current_project_dir = old_project_dir / github_repo_name
+    docs = current_project_dir / "docs"
+    if current_project_dir == Path.cwd() and docs.is_dir():
+        conf = docs / "source/conf.py"
+        content = conf.read_bytes() if conf.is_file() else None
+        shutil.rmtree(docs)
+        if content is not None and (old_project_dir / "docs").is_dir():
+            conf.parent.mkdir(parents=True)
+            conf.write_bytes(content)
+
+    for path in (
+        current_project_dir / "README.rst",
+        current_project_dir / "LICENSE.rst",
+        current_project_dir / "CHANGELOG.rst",
+        *current_project_dir.glob(".codespell/*.txt"),
+        current_project_dir / "tests/conftest.py",
+    ):
+        name = path.relative_to(current_project_dir)
+        original = old_project_dir / name
+        if not original.is_file() or not path.is_file():
+            continue
+        if original.read_bytes() != path.read_bytes():
+            print(f"> Kept {name}. Review the template for changes.")
+        path.unlink()
+
+    for path in current_project_dir.glob("requirements/*.txt"):
+        original = old_project_dir / "requirements" / path.name
+        if path.name == "docs.txt" or not original.parent.is_dir():
+            continue
+        missing = set(path.read_bytes().splitlines())
+        if original.is_file():
+            missing.difference_update(original.read_bytes().splitlines())
+        if missing:
+            entries = b", ".join(sorted(missing)).decode("utf-8")
+            print(f"> Review requirements/{path.name} for {entries}.")
+        path.unlink()
+
     copy_all_files(old_project_dir, current_project_dir, exists_ok=True)
     keep_project_claude_md(old_project_dir, current_project_dir)
     # remove example files
@@ -61,9 +97,11 @@ def update_package(
         "tests/test_functions.py",
         "docs/source/img/scikit-package-logo-text.png",
         "docs/source/snippets/example-table.rst",
+        ".readthedocs.yaml",
     ]
     example_files_in_src = [
         "functions.py",
+        f"{package_dir_name.split('.')[-1]}_app.py",
     ]
     submodule_names = resolve_namespace_package_name(package_dir_name)
     example_files_in_src = [
@@ -72,6 +110,12 @@ def update_package(
     example_files = [*example_files_not_in_src, *example_files_in_src]
     for file in example_files:
         example_file = current_project_dir / file
+        original = old_project_dir / file
+        if original.is_file():
+            shutil.copy2(original, example_file)
+            continue
+        if not example_file.is_file():
+            continue
         example_file.unlink()
 
 
