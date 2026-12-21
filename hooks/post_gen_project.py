@@ -108,7 +108,8 @@ def __gen_init__(module_name):
     __init__ = r"""#!/usr/bin/env python
 ##############################################################################
 #
-# (c) {% now 'utc', '%Y' %} {{ cookiecutter.license_holders }}.
+# (c) {% now 'utc', '%Y' %}
+# {{ cookiecutter.license_holders | wordwrap(76, false, '\n# ', false) }}.
 # All rights reserved.
 #
 # File coded by: Billinge Group members and community contributors.

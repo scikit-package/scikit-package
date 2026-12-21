@@ -155,7 +155,7 @@ def test_valid_answers_generate_project_settings(
         ],
         cwd=tmp_path,
         check=True,
-        input=f"{contacts}\n\n{expected_username}\n" + "\n" * 14,
+        input=f"\n{contacts}\n\n{expected_username}" + "\n" * 14,
         text=True,
     )
     actual_projects = list(output_dir.iterdir())

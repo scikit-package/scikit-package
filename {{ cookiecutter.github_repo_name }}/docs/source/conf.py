@@ -31,9 +31,6 @@ except Exception:
 sys.path.insert(0, str(Path("../..").resolve()))
 sys.path.insert(0, str(Path("../../src").resolve()))
 
-# abbreviations
-ab_authors = "{{ cookiecutter.__contributors_str }}"
-
 # -- General configuration ------------------------------------------------
 
 # If your documentation needs a minimal Sphinx version, state it here.
@@ -69,7 +66,10 @@ master_doc = "index"
 
 # General information about the project.
 project = "{{ cookiecutter.project_name }}"
-copyright = "%Y, {{ cookiecutter.license_holders }}"
+ab_authors, copyright = (
+    "{{ cookiecutter.__contributors_str }}",
+    "%Y, {{ cookiecutter.license_holders }}",
+)
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
