@@ -610,25 +610,6 @@ I am encountering a 'build' is requesting 'pull-requests: write' error. How do I
 
 .. include:: ../snippets/github-ci-permission.rst
 
-What is the difference between ``pull_request`` and ``pull_request_target``?
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-For the current GitHub CI for checking a news item, ``pull_request_target`` is used instead of ``pull_request`` as shown below:
-
-.. code-block:: yaml
-
-   name: Check News Item
-
-   on:
-    pull_request_target:
-      branches:
-       - main
-
-- ``pull_request``: This event configures the ``GITHUB_TOKEN`` with read-only permissions by default, especially when triggered by forks.
-- ``pull_request_target``: This event grants the ``GITHUB_TOKEN`` write permissions, enabling it to perform actions that modify the repository, such as posting comments, updating pull request statuses, or merging code. The news CI creates a comment when an additional news ``.rst`` is not found under the ``news`` folder. Hence, ``pull_request_target`` is used.
-
-Another key difference is that with ``pull_request_target``, the ``.yml`` file **must already be merged** in the base branch at the time the pull request is opened or updated. For more, please refer to `GitHub docs <https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#pull_request_target>`_.
-
 .. _faq-github-actions-extra-cli-commands:
 
 How can I add extra CLI commands in the GitHub workflow for running tests?
