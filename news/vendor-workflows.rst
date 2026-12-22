@@ -5,7 +5,7 @@
 **Changed:**
 
 * Ship the GitHub workflow files in the template instead of downloading them from ``scikit-package/release-scripts`` when a package is created or updated.
-* Call release ``0.2.0`` of ``scikit-package/release-scripts`` from the generated workflow files instead of the ``v0`` branch.
+* Call release ``0.2.1`` of ``scikit-package/release-scripts`` from the generated workflow files instead of the ``v0`` branch.
 
 **Deprecated:**
 
