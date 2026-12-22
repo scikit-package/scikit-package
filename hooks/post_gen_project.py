@@ -43,6 +43,34 @@ def resolve_namespace_package_name(
     return submodule_names
 
 
+def _suggest_badges(original, template):
+    """Show updated badge definitions for badges the project uses."""
+    readme = original.read_text(encoding="utf-8")
+    blocks = readme.strip().split("\n\n")
+    for block in template.read_text(encoding="utf-8").strip().split("\n\n"):
+        if not block.startswith(".. |") or "| image:: " not in block:
+            continue
+        if block.partition(" image::")[0] in readme and block not in blocks:
+            print(f"> Suggested README.rst badge update:\n{block}")
+
+
+def _migrate_codespell(project_dir):
+    """Append legacy ignore lists to the dashed files."""
+    for name in ("ignore_words.txt", "ignore_lines.txt"):
+        legacy = project_dir / ".codespell" / name
+        if not legacy.is_file():
+            continue
+        target = legacy.with_name(name.replace("_", "-"))
+        data = legacy.read_bytes()
+        with target.open("a+b") as stream:
+            if stream.tell():
+                stream.seek(-1, 2)
+            if data and stream.read(1) not in (b"", b"\n"):
+                stream.write(b"\n")
+            stream.write(data)
+        legacy.unlink()
+
+
 def update_package(
     github_repo_name="{{ cookiecutter.github_repo_name }}",
     package_dir_name="{{ cookiecutter.package_dir_name }}",
@@ -52,15 +80,6 @@ def update_package(
     # copy files from old project dir
     old_project_dir = Path().cwd().parents[0]
     current_project_dir = old_project_dir / github_repo_name
-    docs = current_project_dir / "docs"
-    if current_project_dir == Path.cwd() and docs.is_dir():
-        conf = docs / "source/conf.py"
-        content = conf.read_bytes() if conf.is_file() else None
-        shutil.rmtree(docs)
-        if content is not None and (old_project_dir / "docs").is_dir():
-            conf.parent.mkdir(parents=True)
-            conf.write_bytes(content)
-
     for path in (
         current_project_dir / "README.rst",
         current_project_dir / "LICENSE.rst",
@@ -70,25 +89,52 @@ def update_package(
     ):
         name = path.relative_to(current_project_dir)
         original = old_project_dir / name
-        if not original.is_file() or not path.is_file():
+        if not original.is_file():
             continue
-        if original.read_bytes() != path.read_bytes():
-            print(f"> Kept {name}. Review the template for changes.")
+        if path.name == "README.rst":
+            _suggest_badges(original, path)
         path.unlink()
 
-    for path in current_project_dir.glob("requirements/*.txt"):
-        original = old_project_dir / "requirements" / path.name
-        if path.name == "docs.txt" or not original.parent.is_dir():
+    submodule_names = resolve_namespace_package_name(package_dir_name)
+    app_name = f"{submodule_names[-1]}_app.py"
+    app = old_project_dir.joinpath("src", *submodule_names, app_name)
+    pyproject = current_project_dir / "pyproject.toml"
+    if not app.is_file() and pyproject.is_file():
+        # The template registers only its example app in this section.
+        text = pyproject.read_text(encoding="utf-8")
+        before, block = text.split("[project.scripts]\n", 1)
+        _, after = block.split("\n\n", 1)
+        pyproject.write_text(before + after, encoding="utf-8")
+
+    # FIXME (#783): Remove both template overrides in the next release.
+    docs = current_project_dir / "docs"
+    conf = docs / "source/conf.py"
+    docs_txt = current_project_dir / "requirements/docs.txt"
+    config = conf.read_bytes() if (old_project_dir / "docs").is_dir() else None
+    shutil.rmtree(docs)
+    if config is not None:
+        conf.parent.mkdir(parents=True)
+        conf.write_bytes(config)
+
+    for path in (conf, *current_project_dir.glob("requirements/*.txt")):
+        name = path.relative_to(current_project_dir)
+        original = old_project_dir / name
+        if not original.is_file():
             continue
-        missing = set(path.read_bytes().splitlines())
-        if original.is_file():
-            missing.difference_update(original.read_bytes().splitlines())
+        template = path.read_text(encoding="utf-8").splitlines()
+        saved = original.read_text(encoding="utf-8").splitlines()
+        if path in (conf, docs_txt):
+            if template != saved:
+                print(f"> Updated {name.as_posix()} from the template.")
+            continue
+        missing = set(template).difference(saved)
         if missing:
-            entries = b", ".join(sorted(missing)).decode("utf-8")
+            entries = ", ".join(sorted(missing))
             print(f"> Review requirements/{path.name} for {entries}.")
         path.unlink()
 
     copy_all_files(old_project_dir, current_project_dir, exists_ok=True)
+    _migrate_codespell(current_project_dir)
     keep_project_claude_md(old_project_dir, current_project_dir)
     # remove example files
     example_files_not_in_src = [
@@ -101,9 +147,8 @@ def update_package(
     ]
     example_files_in_src = [
         "functions.py",
-        f"{package_dir_name.split('.')[-1]}_app.py",
+        app_name,
     ]
-    submodule_names = resolve_namespace_package_name(package_dir_name)
     example_files_in_src = [
         f"src/{'/'.join(submodule_names)}/{f}" for f in example_files_in_src
     ]
@@ -113,10 +158,8 @@ def update_package(
         original = old_project_dir / file
         if original.is_file():
             shutil.copy2(original, example_file)
-            continue
-        if not example_file.is_file():
-            continue
-        example_file.unlink()
+        else:
+            example_file.unlink(missing_ok=True)
 
 
 def keep_project_claude_md(old_project_dir, current_project_dir):

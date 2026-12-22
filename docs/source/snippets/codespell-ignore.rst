@@ -1,6 +1,6 @@
-To ignore a word, add it to ``.codespell/ignore_words.txt``. You can find an example file here: https://github.com/diffpy/diffpy.fourigui/blob/main/.codespell/ignore_words.txt.
+To ignore a word, add it to ``.codespell/ignore-words.txt``. You can find an example file here: https://github.com/diffpy/diffpy.fourigui/blob/main/.codespell/ignore_words.txt.
 
-To ignore a specific line, add it to ``.codespell/ignore_lines.txt``. See an example below:
+To ignore a specific line, add it to ``.codespell/ignore-lines.txt``. See an example below:
 
 .. code-block:: text
 

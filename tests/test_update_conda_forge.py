@@ -1,8 +1,10 @@
 import importlib
 import re
+import tomllib
 from pathlib import Path
 
 import pytest
+from cookiecutter.main import cookiecutter
 
 from scikit_package.cli.update.conda_forge import (
     _get_repo_slug,
@@ -273,40 +275,181 @@ def test_update_package(user_filesystem, mocker):
         assert not file_path.exists()
 
 
+@pytest.mark.parametrize(
+    "requirements, expected, notices",
+    [
+        # C1: Keep custom dependencies and suggest the missing one.
+        pytest.param(
+            {"requirements/pip.txt": b"scipy\n"},
+            b"scipy\n",
+            ["> Review requirements/pip.txt for numpy."],
+            id="custom-requirements",
+        ),
+        # C2: Equivalent Windows lines should not trigger a suggestion.
+        pytest.param(
+            {"requirements/pip.txt": b"numpy\r\n"},
+            b"numpy\r\n",
+            [],
+            id="windows-newlines",
+        ),
+        # C3: Add the template file if only other requirements exist.
+        pytest.param({}, b"numpy\n", [], id="missing-requirements-file"),
+    ],
+)
 def test_update_keeps_project_files(
-    post_gen_project, tmp_path, mocker, capsys
+    requirements, expected, notices, post_gen_project, tmp_path, mocker, capsys
 ):
-    # C1: Keep project files and the app, refresh the documentation
-    #   settings and report new dependencies without adding them.
     project = tmp_path / "demo"
     keep = {
-        "README.rst": "Project README",
-        "tests/conftest.py": "# Project fixtures",
-        "requirements/pip.txt": "scipy\n",
-        "src/demo/demo_app.py": "# Project app",
+        "README.rst": b".. |CI| image:: old-badge\n\nProject description",
+        "LICENSE.rst": b"My license",
+        "CHANGELOG.rst": b"Release history",
+        "tests/conftest.py": b"# Project fixtures",
+        "src/demo/demo_app.py": b"# Project app",
     }
     update = {
-        "docs/source/conf.py": "extensions = ['new_extension']",
-        "requirements/docs.txt": "new_extension\n",
+        "docs/source/conf.py": b"extensions = ['new_extension']",
+        "requirements/docs.txt": b"new_extension\n",
     }
-    template = {**update, "requirements/pip.txt": "numpy\n"}
-    expected_files = {**keep, **update}
-    for name in expected_files:
-        original = tmp_path / name
-        original.parent.mkdir(parents=True, exist_ok=True)
-        original.write_text(keep.get(name, "old"), encoding="utf-8")
-        generated = project / name
-        generated.parent.mkdir(parents=True, exist_ok=True)
-        generated.write_text(template.get(name, "example"), encoding="utf-8")
+    original = {**keep, **dict.fromkeys(update, b"old"), **requirements}
+    template = {
+        **dict.fromkeys(keep, b"template"),
+        **update,
+        "README.rst": b".. |CI| image:: new-badge\n\nExample description",
+        "requirements/pip.txt": b"numpy\n",
+    }
+    for root, files in ((tmp_path, original), (project, template)):
+        for name, content in files.items():
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
     mocker.patch("pathlib.Path.cwd", return_value=project)
 
     post_gen_project.update_package("demo", "demo")
 
-    for name, expected in expected_files.items():
-        assert (project / name).read_text(encoding="utf-8") == expected
+    for name, content in {**keep, **update}.items():
+        assert (project / name).read_bytes() == content
+    assert (project / "requirements/pip.txt").read_bytes() == expected
     output = capsys.readouterr().out
-    assert "Kept README.rst" in output
-    assert "Review requirements/pip.txt for numpy" in output
+    assert "new-badge" in output
+    assert "Example description" not in output
+    assert "Review the template" not in output
+    assert "requirements/docs.txt" in output
+    assert "docs/source/conf.py" in output
+    pip_notices = [line for line in output.splitlines() if "pip.txt" in line]
+    assert pip_notices == notices
+
+
+@pytest.mark.parametrize(
+    "old_files, expected",
+    [
+        # C1: Keep an existing dashed list byte for byte.
+        pytest.param(
+            {"ignore-words.txt": b"kept\r\n"}, b"kept\r\n", id="dashed"
+        ),
+        # C2: Append the legacy entries to the template defaults.
+        pytest.param(
+            {"ignore_words.txt": b"old\n"}, b"template\nold\n", id="underscore"
+        ),
+        # C3: Separate the lists and keep duplicates and blank lines.
+        pytest.param(
+            {
+                "ignore-words.txt": b"first\nshared",
+                "ignore_words.txt": b"shared\r\n\r\n\r\nlast",
+            },
+            b"first\nshared\nshared\r\n\r\n\r\nlast",
+            id="both-names",
+        ),
+    ],
+)
+def test_update_codespell(
+    old_files, expected, post_gen_project, tmp_path, mocker
+):
+    project = tmp_path / "demo"
+    original = tmp_path / ".codespell"
+    generated = project / ".codespell"
+    original.mkdir()
+    generated.mkdir(parents=True)
+    (project / "docs").mkdir()
+    for name, content in old_files.items():
+        (original / name).write_bytes(content)
+    (original / "ignore_lines.txt").write_bytes(b"project line\n")
+    (generated / "ignore-words.txt").write_bytes(b"template\n")
+    (generated / "ignore-lines.txt").write_bytes(b"template\n")
+    mocker.patch("pathlib.Path.cwd", return_value=project)
+
+    post_gen_project.update_package("demo", "demo")
+
+    assert (generated / "ignore-words.txt").read_bytes() == expected
+    assert (
+        generated / "ignore-lines.txt"
+    ).read_bytes() == b"template\nproject line\n"
+    assert not list(generated.glob("ignore_*.txt"))
+    for name, content in old_files.items():
+        assert (original / name).read_bytes() == content
+
+
+@pytest.mark.parametrize(
+    "app_files, settings, expected",
+    [
+        # C1: No app or docs, expect neither to be generated on update.
+        pytest.param([], "", {}, id="no-app-no-docs"),
+        # C2: Drop an entry for a template app that was deleted.
+        pytest.param(
+            [],
+            '[project.scripts]\ndemo-pkg = "demo_pkg.demo_pkg_app:main"',
+            {},
+            id="removed-app",
+        ),
+        # C3: Correct the legacy target for the template's app.
+        pytest.param(
+            ["demo_pkg_app.py"],
+            '[project.scripts]\ndemo-pkg = "demo_pkg.app:main"',
+            {"demo-pkg": "demo_pkg.demo_pkg_app:main"},
+            id="legacy-entry",
+        ),
+        # C4: Keep the template command when its app already exists.
+        pytest.param(
+            ["demo_pkg_app.py"],
+            "",
+            {"demo-pkg": "demo_pkg.demo_pkg_app:main"},
+            id="existing-template-app",
+        ),
+    ],
+)
+def test_update_app_entries(
+    app_files, settings, expected, tmp_path, mocker, post_gen_project
+):
+    package = Path("src/demo_pkg")
+    (tmp_path / package).mkdir(parents=True)
+    for name in app_files:
+        (tmp_path / package / name).write_bytes(b"# Project app")
+    (tmp_path / "pyproject.toml").write_text(settings, encoding="utf-8")
+
+    project = Path(
+        cookiecutter(
+            str(Path(__file__).resolve().parents[1]),
+            no_input=True,
+            extra_context={"project_name": "demo-pkg"},
+            output_dir=str(tmp_path),
+            default_config={"replay_dir": str(tmp_path / "replay")},
+        )
+    )
+    mocker.patch("pathlib.Path.cwd", return_value=project)
+    post_gen_project.update_package("demo-pkg", "demo_pkg")
+
+    with (project / "pyproject.toml").open("rb") as stream:
+        config = tomllib.load(stream)
+    codespell = config["tool"]["codespell"]
+    assert config["project"].get("scripts", {}) == expected
+    assert codespell["ignore-words"] == ".codespell/ignore-words.txt"
+    assert codespell["exclude-file"] == ".codespell/ignore-lines.txt"
+    assert not (project / "docs").exists()
+    assert (project / package / "demo_pkg_app.py").exists() == (
+        "demo_pkg_app.py" in app_files
+    )
+    for name in app_files:
+        assert (project / package / name).read_bytes() == b"# Project app"
 
 
 @pytest.mark.parametrize(
