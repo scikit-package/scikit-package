@@ -270,7 +270,7 @@ Use underscores ``_`` in the following two cases:
 
 .. warning::
 
-    There are still cases where we do not strictly follow the above conventions, typically for configuration files. In such cases, we adhere to the naming conventions of the respective tool. For example, ``.codespell/ignore_lines.txt`` is a configuration file for the ``codespell`` tool. ``.github/ISSUE_TEMPLATE`` is the designated folder for storing GitHub issue templates. If you are unsure, please feel free to open an issue in the ``scikit-package`` GitHub repository.
+    There are still cases where we do not strictly follow the above conventions, typically for configuration files. In such cases, we adhere to the naming conventions of the respective tool. For example, ``.github/ISSUE_TEMPLATE`` is the designated folder for storing GitHub issue templates. If you are unsure, please feel free to open an issue in the ``scikit-package`` GitHub repository.
 
 Error message
 -------------

@@ -2,6 +2,8 @@ import re
 import shutil
 from pathlib import Path
 
+from packaging.utils import canonicalize_name
+
 from scikit_package.utils.io import copy_all_files
 
 # All cookie-cutter hooks run on project root, but good to enforce
@@ -43,6 +45,51 @@ def resolve_namespace_package_name(
     return submodule_names
 
 
+def _suggest_badges(original, template):
+    """Show updated badge definitions for badges the project uses."""
+    readme = original.read_text(encoding="utf-8")
+    blocks = readme.strip().split("\n\n")
+    for block in template.read_text(encoding="utf-8").strip().split("\n\n"):
+        if not block.startswith(".. |") or "| image:: " not in block:
+            continue
+        if block.partition(" image::")[0] in readme and block not in blocks:
+            print(f"> Suggested README.rst badge update:\n{block}")
+
+
+def _requirement_names(path):
+    """Read package names without version constraints or comments."""
+    text = path.read_text(encoding="utf-8")
+    names = re.findall(r"^[ \t]*([A-Za-z0-9][\w.-]*)", text, re.MULTILINE)
+    return {canonicalize_name(name) for name in names}
+
+
+def _migrate_codespell(project_dir):
+    """Append missing legacy entries to the dashed ignore lists."""
+    for name in ("ignore_words.txt", "ignore_lines.txt"):
+        legacy = project_dir / ".codespell" / name
+        if not legacy.is_file():
+            continue
+        target = legacy.with_name(name.replace("_", "-"))
+        with target.open("a+b") as stream:
+            stream.seek(0)
+            current = stream.read()
+            source = legacy.read_bytes()
+            if current.endswith(b"\n"):
+                source = source.removeprefix(current)
+            existing = set(current.splitlines())
+            data = b"".join(
+                line
+                for line in source.splitlines(keepends=True)
+                if not line.strip()
+                or line.startswith(b";;")
+                or line.rstrip(b"\r\n") not in existing
+            )
+            if data and current and not current.endswith(b"\n"):
+                stream.write(b"\n")
+            stream.write(data)
+        legacy.unlink()
+
+
 def update_package(
     github_repo_name="{{ cookiecutter.github_repo_name }}",
     package_dir_name="{{ cookiecutter.package_dir_name }}",
@@ -52,7 +99,74 @@ def update_package(
     # copy files from old project dir
     old_project_dir = Path().cwd().parents[0]
     current_project_dir = old_project_dir / github_repo_name
+    for path in (
+        current_project_dir / "README.rst",
+        current_project_dir / "LICENSE.rst",
+        current_project_dir / "CHANGELOG.rst",
+        *current_project_dir.glob(".codespell/*.txt"),
+        current_project_dir / "tests/conftest.py",
+    ):
+        name = path.relative_to(current_project_dir)
+        original = old_project_dir / name
+        if not original.is_file():
+            continue
+        if path.name == "README.rst":
+            _suggest_badges(original, path)
+        path.unlink()
+
+    submodule_names = resolve_namespace_package_name(package_dir_name)
+    app_name = f"{submodule_names[-1]}_app.py"
+    app = old_project_dir.joinpath("src", *submodule_names, app_name)
+    pyproject = current_project_dir / "pyproject.toml"
+    if not app.is_file() and pyproject.is_file():
+        # The template registers only its example app in this section.
+        text = pyproject.read_text(encoding="utf-8")
+        text, removed = re.subn(
+            r"(?ms)^[ \t]*\[project\.scripts\].*?(?=^[ \t]*\[|\Z)", "", text
+        )
+        if removed:
+            pyproject.write_text(text, encoding="utf-8")
+
+    # FIXME (#783): Remove both template overrides in the next release.
+    docs = current_project_dir / "docs"
+    conf = docs / "source/conf.py"
+    docs_txt = current_project_dir / "requirements/docs.txt"
+    config = conf.read_bytes() if (old_project_dir / "docs").is_dir() else None
+    shutil.rmtree(docs)
+    if config is not None:
+        conf.parent.mkdir(parents=True)
+        conf.write_bytes(config)
+
+    for path in (conf, *current_project_dir.glob("requirements/*.txt")):
+        name = path.relative_to(current_project_dir).as_posix()
+        original = old_project_dir / name
+        if not original.is_file():
+            continue
+        if path in (conf, docs_txt):
+            saved = original.read_text(encoding="utf-8")
+            if path.read_text(encoding="utf-8") != saved:
+                print(
+                    f"> {name} was replaced with the template version. "
+                    f"Run 'git diff --no-index {name} "
+                    f"{github_repo_name}/{name}' from the original "
+                    "project and restore any settings you need."
+                )
+            continue
+        if path.name in ("tests.txt", "build.txt"):
+            missing = sorted(
+                _requirement_names(path) - _requirement_names(original)
+            )
+            if missing:
+                entries = ", ".join(missing)
+                print(
+                    f"> The template lists {entries} in {name}, "
+                    "which your file does not have. "
+                    "Please add any packages you need."
+                )
+        path.unlink()
+
     copy_all_files(old_project_dir, current_project_dir, exists_ok=True)
+    _migrate_codespell(current_project_dir)
     keep_project_claude_md(old_project_dir, current_project_dir)
     # remove example files
     example_files_not_in_src = [
@@ -61,18 +175,23 @@ def update_package(
         "tests/test_functions.py",
         "docs/source/img/scikit-package-logo-text.png",
         "docs/source/snippets/example-table.rst",
+        ".readthedocs.yaml",
     ]
     example_files_in_src = [
         "functions.py",
+        app_name,
     ]
-    submodule_names = resolve_namespace_package_name(package_dir_name)
     example_files_in_src = [
         f"src/{'/'.join(submodule_names)}/{f}" for f in example_files_in_src
     ]
     example_files = [*example_files_not_in_src, *example_files_in_src]
     for file in example_files:
         example_file = current_project_dir / file
-        example_file.unlink()
+        original = old_project_dir / file
+        if original.is_file():
+            shutil.copy2(original, example_file)
+        else:
+            example_file.unlink(missing_ok=True)
 
 
 def keep_project_claude_md(old_project_dir, current_project_dir):
@@ -107,9 +226,8 @@ def __gen_init__(module_name):
     """Generate __init__.py file for namespace module."""
     __init__ = r"""#!/usr/bin/env python
 ##############################################################################
-#
-# (c) {% now 'utc', '%Y' %}
-# {{ cookiecutter.license_holders | wordwrap(76, false, '\n# ', false) }}.
+# {%- set copyright %}(c) {% now 'utc', '%Y' %}{% endset %}
+# {{ cookiecutter.license_holders | wrap_credits(copyright) }}
 # All rights reserved.
 #
 # File coded by: Billinge Group members and community contributors.

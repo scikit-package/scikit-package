@@ -50,8 +50,8 @@ Given the answers to the questions in the example, **Sir Lancelot** sees the fol
         |-- montypy
             |-- .codecov.yml
             |-- .codespell
-                |-- ignore_lines.txt
-                |-- ignore_words.txt
+                |-- ignore-lines.txt
+                |-- ignore-words.txt
             |-- .flake8
             |-- .github
                 |-- ISSUE_TEMPLATE

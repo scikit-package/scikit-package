@@ -1,8 +1,10 @@
 import importlib
 import re
+import tomllib
 from pathlib import Path
 
 import pytest
+from cookiecutter.main import cookiecutter
 
 from scikit_package.cli.update.conda_forge import (
     _get_repo_slug,
@@ -271,6 +273,336 @@ def test_update_package(user_filesystem, mocker):
     # check that example files are removed
     for file_path in example_file_paths:
         assert not file_path.exists()
+
+
+@pytest.mark.parametrize(
+    "requirements, expected_pip_txt",
+    [
+        # Test which project files survive an update and which are replaced.
+        pytest.param(  # C1: Custom dependencies, expect both files unchanged
+            {"requirements/pip.txt": b"scipy\n"},
+            b"scipy\n",
+            id="custom-requirements",
+        ),
+        pytest.param(  # C2: numpy>=2 with CRLF, expect both preserved
+            {"requirements/pip.txt": b"numpy>=2\r\n"},
+            b"numpy>=2\r\n",
+            id="windows-newlines",
+        ),
+        pytest.param(  # C3: Missing pip.txt, expect the template file
+            {},
+            b"numpy\n",
+            id="missing-requirements-file",
+        ),
+    ],
+)
+def test_update_keeps_project_files(
+    requirements, expected_pip_txt, post_gen_project, tmp_path, mocker, capsys
+):
+    project = tmp_path / "demo"
+    keep = {
+        "README.rst": b".. |CI| image:: old-badge\n\nProject description",
+        "LICENSE.rst": b"My license",
+        "CHANGELOG.rst": b"Release history",
+        "tests/conftest.py": b"# Project fixtures",
+        "src/demo/demo_app.py": b"# Project app",
+        "requirements/conda.txt": b"scipy\n",
+    }
+    update = {
+        "docs/source/conf.py": b"extensions = ['new_extension']",
+        "requirements/docs.txt": b"new_extension\n",
+    }
+    original = {**keep, **dict.fromkeys(update, b"old"), **requirements}
+    template = {
+        **dict.fromkeys(keep, b"template"),
+        **update,
+        "README.rst": b".. |CI| image:: new-badge\n\nExample description",
+        "requirements/pip.txt": b"numpy\n",
+        "requirements/conda.txt": b"numpy\n",
+    }
+    for root, files in ((tmp_path, original), (project, template)):
+        for name, content in files.items():
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+    mocker.patch("pathlib.Path.cwd", return_value=project)
+
+    post_gen_project.update_package("demo", "demo")
+
+    for name, content in {**keep, **update}.items():
+        assert (project / name).read_bytes() == content
+    assert (project / "requirements/pip.txt").read_bytes() == expected_pip_txt
+    output = capsys.readouterr().out
+    assert "new-badge" in output
+    assert "Example description" not in output
+    assert "Review the template" not in output
+    assert "pip.txt" not in output
+    assert "conda.txt" not in output
+    for name in update:
+        assert f"{name} was replaced" in output
+        assert f"git diff --no-index {name} demo/{name}" in output
+
+
+@pytest.mark.parametrize(
+    "filename, template, saved, expected_notices",
+    [
+        # Test that suggestions include only missing test or build packages.
+        pytest.param(  # C1: Two missing test packages, expect both listed
+            "tests.txt",
+            "flake8>=7\npytest\nscikit-package  # tooling\n",
+            "pytest\n",
+            [
+                "> The template lists flake8, scikit-package in "
+                "requirements/tests.txt, which your file does not have. "
+                "Please add any packages you need."
+            ],
+            id="missing-test-packages",
+        ),
+        pytest.param(  # C2: Same package names, expect no suggestion
+            "tests.txt",
+            "numpy\nflake8\nscikit-package\n",
+            "numpy>=2\r\nflake8 \r\n  scikit_package  # CLI\r\n",
+            [],
+            id="versions-spaces-and-comments",
+        ),
+        pytest.param(  # C3: Missing build dependency, expect a suggestion
+            "build.txt",
+            "setuptools>=70\n",
+            "",
+            [
+                "> The template lists setuptools in requirements/build.txt, "
+                "which your file does not have. "
+                "Please add any packages you need."
+            ],
+            id="missing-build-package",
+        ),
+        pytest.param(  # C4: Comment-only build.txt, expect no suggestion
+            "build.txt",
+            "# No build dependencies\n\n",
+            "setuptools\n",
+            [],
+            id="empty-build-list",
+        ),
+    ],
+)
+def test_update_requirement_suggestions(
+    filename,
+    template,
+    saved,
+    expected_notices,
+    post_gen_project,
+    tmp_path,
+    mocker,
+    capsys,
+):
+    project = tmp_path / "demo"
+    (project / "docs").mkdir(parents=True)
+    for root, content in ((tmp_path, saved), (project, template)):
+        (root / "requirements").mkdir()
+        (root / "requirements" / filename).write_bytes(content.encode())
+    mocker.patch("pathlib.Path.cwd", return_value=project)
+
+    post_gen_project.update_package("demo", "demo")
+
+    assert (project / "requirements" / filename).read_bytes() == saved.encode()
+    assert capsys.readouterr().out.splitlines() == expected_notices
+
+
+@pytest.mark.parametrize(
+    "project_badge",
+    [
+        # Test that the update suggests changes only to outdated badges.
+        pytest.param(  # C1: Matching README badge, expect no suggestion
+            "CI",
+            id="matching-badge",
+        ),
+        pytest.param(  # C2: Unused template badge, expect no suggestion
+            "Coverage",
+            id="unused-badge",
+        ),
+    ],
+)
+def test_unchanged_readme_badges(
+    project_badge, post_gen_project, tmp_path, capsys
+):
+    original = tmp_path / "README.rst"
+    template = tmp_path / "template.rst"
+    badge = ".. |{}| image:: ci.svg\n   :target: ci.html\n\n"
+    original.write_text(badge.format(project_badge) + "Project description")
+    template.write_text(badge.format("CI") + "Example description")
+
+    post_gen_project._suggest_badges(original, template)
+
+    assert capsys.readouterr().out == ""
+
+
+@pytest.mark.parametrize(
+    "old_files, expected_ignore_words",
+    [
+        # Test migration of both codespell ignore lists to dashed names.
+        pytest.param(  # C1: Dashed file only, expect no change
+            {"ignore-words.txt": b"kept\r\n"},
+            b"kept\r\n",
+            id="dashed",
+        ),
+        pytest.param(  # C2: Legacy file only, expect both lists merged
+            {"ignore_words.txt": b"old\n"},
+            b"template\nold\n",
+            id="underscore",
+        ),
+        pytest.param(  # C3: Shared word, expect one copy and all comments
+            {
+                "ignore-words.txt": b";; units\nfirst\nshared",
+                "ignore_words.txt": b"shared\r\n\r\n\r\n;; units\r\nlast",
+            },
+            b";; units\nfirst\nshared\n\r\n\r\n;; units\r\nlast",
+            id="both-names",
+        ),
+        pytest.param(  # C4: Identical lists, expect one copy
+            {
+                "ignore-words.txt": b"mater\n\nfro\n",
+                "ignore_words.txt": b"mater\n\nfro\n",
+            },
+            b"mater\n\nfro\n",
+            id="same-defaults",
+        ),
+        pytest.param(  # C5: Shared defaults, expect only new entries added
+            {
+                "ignore-words.txt": b"mater\n\nfro\n",
+                "ignore_words.txt": b"mater\n\nfro\n\n;; units\nangstrom\n",
+            },
+            b"mater\n\nfro\n\n;; units\nangstrom\n",
+            id="defaults-and-custom-words",
+        ),
+    ],
+)
+def test_update_codespell(
+    old_files, expected_ignore_words, post_gen_project, tmp_path, mocker
+):
+    project = tmp_path / "demo"
+    original = tmp_path / ".codespell"
+    generated = project / ".codespell"
+    original.mkdir()
+    generated.mkdir(parents=True)
+    (project / "docs").mkdir()
+    for name, content in old_files.items():
+        (original / name).write_bytes(content)
+    (original / "ignore_lines.txt").write_bytes(b"project line\n")
+    (generated / "ignore-words.txt").write_bytes(b"template\n")
+    (generated / "ignore-lines.txt").write_bytes(b"template\n")
+    mocker.patch("pathlib.Path.cwd", return_value=project)
+
+    post_gen_project.update_package("demo", "demo")
+
+    assert (
+        generated / "ignore-words.txt"
+    ).read_bytes() == expected_ignore_words
+    assert (
+        generated / "ignore-lines.txt"
+    ).read_bytes() == b"template\nproject line\n"
+    assert not list(generated.glob("ignore_*.txt"))
+    for name, content in old_files.items():
+        assert (original / name).read_bytes() == content
+
+
+@pytest.mark.parametrize(
+    "app_files, settings, expected_scripts",
+    [
+        # Test that the console script points to an existing project app.
+        pytest.param(  # C1: No app or docs, expect neither to be added
+            [],
+            "",
+            {},
+            id="no-app-no-docs",
+        ),
+        pytest.param(  # C2: Deleted app, expect its script removed
+            [],
+            '[project.scripts]\ndemo-pkg = "demo_pkg.demo_pkg_app:main"',
+            {},
+            id="removed-app",
+        ),
+        pytest.param(  # C3: Legacy target, expect the correct app name
+            ["demo_pkg_app.py"],
+            '[project.scripts]\ndemo-pkg = "demo_pkg.app:main"',
+            {"demo-pkg": "demo_pkg.demo_pkg_app:main"},
+            id="legacy-entry",
+        ),
+        pytest.param(  # C4: App without a script, expect the template entry
+            ["demo_pkg_app.py"],
+            "",
+            {"demo-pkg": "demo_pkg.demo_pkg_app:main"},
+            id="existing-template-app",
+        ),
+    ],
+)
+def test_update_app_entries(
+    app_files, settings, expected_scripts, tmp_path, mocker, post_gen_project
+):
+    package = Path("src/demo_pkg")
+    (tmp_path / package).mkdir(parents=True)
+    for name in app_files:
+        (tmp_path / package / name).write_bytes(b"# Project app")
+    (tmp_path / "pyproject.toml").write_text(settings, encoding="utf-8")
+
+    project = Path(
+        cookiecutter(
+            str(Path(__file__).resolve().parents[1]),
+            no_input=True,
+            extra_context={"project_name": "demo-pkg"},
+            output_dir=str(tmp_path),
+            default_config={"replay_dir": str(tmp_path / "replay")},
+        )
+    )
+    mocker.patch("pathlib.Path.cwd", return_value=project)
+    post_gen_project.update_package("demo-pkg", "demo_pkg")
+
+    with (project / "pyproject.toml").open("rb") as stream:
+        config = tomllib.load(stream)
+    codespell = config["tool"]["codespell"]
+    assert config["project"].get("scripts", {}) == expected_scripts
+    assert codespell["ignore-words"] == ".codespell/ignore-words.txt"
+    assert codespell["exclude-file"] == ".codespell/ignore-lines.txt"
+    assert not (project / "docs").exists()
+    assert (project / package / "demo_pkg_app.py").exists() == (
+        "demo_pkg_app.py" in app_files
+    )
+    for name in app_files:
+        assert (project / package / name).read_bytes() == b"# Project app"
+
+
+@pytest.mark.parametrize(
+    "template, expected_toml",
+    [
+        # Test removal of the template script when the project has no app.
+        pytest.param(  # C1: No scripts section, expect no change
+            '[project]\nname = "demo"\n',
+            '[project]\nname = "demo"\n',
+            id="missing-scripts-section",
+        ),
+        pytest.param(  # C2: No blank line, expect the next table kept
+            '[project.scripts]\ndemo = "demo:main"\n[tool.codespell]\n',
+            "[tool.codespell]\n",
+            id="adjacent-table",
+        ),
+        pytest.param(  # C3: Scripts last, expect only that table removed
+            '[project]\n[project.scripts]\ndemo = "demo:main"',
+            "[project]\n",
+            id="scripts-at-end",
+        ),
+    ],
+)
+def test_update_scripts_section(
+    template, expected_toml, post_gen_project, tmp_path, mocker
+):
+    project = tmp_path / "demo"
+    (project / "docs").mkdir(parents=True)
+    pyproject = project / "pyproject.toml"
+    pyproject.write_text(template, encoding="utf-8")
+    mocker.patch("pathlib.Path.cwd", return_value=project)
+
+    post_gen_project.update_package("demo", "demo")
+
+    assert pyproject.read_text(encoding="utf-8") == expected_toml
 
 
 @pytest.mark.parametrize(
