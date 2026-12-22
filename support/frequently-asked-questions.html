@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frequently asked questions (FAQ) &mdash; scikit-package 0.0.1 documentation</title>
+  <title>Frequently asked questions (FAQ) &mdash; scikit-package 0.4.0rc2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../_static/documentation_options.js?v=a5a6e587"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -134,7 +134,6 @@
 <li class="toctree-l3"><a class="reference internal" href="#in-level-5-what-are-the-workflows-running-in-each-pull-request">In Level 5, what are the workflows running in each pull request?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#in-level-5-i-see-that-another-workflow-is-running-once-a-pr-is-merged-to-main-what-is-it">In Level 5, I see that another workflow is running once a PR is merged to <code class="docutils literal notranslate"><span class="pre">main</span></code>. What is it?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#i-am-encountering-a-build-is-requesting-pull-requests-write-error-how-do-i-fix-it">I am encountering a ‘build’ is requesting ‘pull-requests: write’ error. How do I fix it?</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#what-is-the-difference-between-pull-request-and-pull-request-target">What is the difference between <code class="docutils literal notranslate"><span class="pre">pull_request</span></code> and <code class="docutils literal notranslate"><span class="pre">pull_request_target</span></code>?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#how-can-i-add-extra-cli-commands-in-the-github-workflow-for-running-tests">How can I add extra CLI commands in the GitHub workflow for running tests?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#i-have-a-private-repo-and-don-t-have-a-codecov-paid-plan-can-i-modify-the-ci-workflows-for-this-situation">I have a private repo and don’t have a Codecov paid plan.  Can I modify the CI workflows for this situation?</a></li>
 </ul>
@@ -270,8 +269,8 @@
 </section>
 <section id="how-do-i-ignore-words-lines-files-in-automatic-spelling-checks-in-pre-commit">
 <span id="faq-codespell-ignore"></span><h3>How do I ignore words/lines/files in automatic spelling checks in pre-commit?<a class="headerlink" href="#how-do-i-ignore-words-lines-files-in-automatic-spelling-checks-in-pre-commit" title="Link to this heading"></a></h3>
-<p>To ignore a word, add it to <code class="docutils literal notranslate"><span class="pre">.codespell/ignore_words.txt</span></code>. You can find an example file here: <a class="reference external" href="https://github.com/diffpy/diffpy.fourigui/blob/main/.codespell/ignore_words.txt">https://github.com/diffpy/diffpy.fourigui/blob/main/.codespell/ignore_words.txt</a>.</p>
-<p>To ignore a specific line, add it to <code class="docutils literal notranslate"><span class="pre">.codespell/ignore_lines.txt</span></code>. See an example below:</p>
+<p>To ignore a word, add it to <code class="docutils literal notranslate"><span class="pre">.codespell/ignore-words.txt</span></code>. See <a class="reference external" href="https://github.com/scikit-package/scikit-package/blob/main/.codespell/ignore-words.txt">an example in scikit-package</a>.</p>
+<p>To ignore a specific line, add it to <code class="docutils literal notranslate"><span class="pre">.codespell/ignore-lines.txt</span></code>. See an example below:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>;; src/translation.py
 ;; The following single-line comment is written in German.
 # Hallo Welt
@@ -849,23 +848,6 @@ latest selected version.</p>
 <li><p>Select <span class="guilabel">Read and write permissions</span>.</p></li>
 <li><p>Done!</p></li>
 </ol>
-</section>
-<section id="what-is-the-difference-between-pull-request-and-pull-request-target">
-<h3>What is the difference between <code class="docutils literal notranslate"><span class="pre">pull_request</span></code> and <code class="docutils literal notranslate"><span class="pre">pull_request_target</span></code>?<a class="headerlink" href="#what-is-the-difference-between-pull-request-and-pull-request-target" title="Link to this heading"></a></h3>
-<p>For the current GitHub CI for checking a news item, <code class="docutils literal notranslate"><span class="pre">pull_request_target</span></code> is used instead of <code class="docutils literal notranslate"><span class="pre">pull_request</span></code> as shown below:</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Check News Item</span>
-
-<span class="nt">on</span><span class="p">:</span>
-<span class="w"> </span><span class="nt">pull_request_target</span><span class="p">:</span>
-<span class="w">   </span><span class="nt">branches</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">main</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">pull_request</span></code>: This event configures the <code class="docutils literal notranslate"><span class="pre">GITHUB_TOKEN</span></code> with read-only permissions by default, especially when triggered by forks.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">pull_request_target</span></code>: This event grants the <code class="docutils literal notranslate"><span class="pre">GITHUB_TOKEN</span></code> write permissions, enabling it to perform actions that modify the repository, such as posting comments, updating pull request statuses, or merging code. The news CI creates a comment when an additional news <code class="docutils literal notranslate"><span class="pre">.rst</span></code> is not found under the <code class="docutils literal notranslate"><span class="pre">news</span></code> folder. Hence, <code class="docutils literal notranslate"><span class="pre">pull_request_target</span></code> is used.</p></li>
-</ul>
-<p>Another key difference is that with <code class="docutils literal notranslate"><span class="pre">pull_request_target</span></code>, the <code class="docutils literal notranslate"><span class="pre">.yml</span></code> file <strong>must already be merged</strong> in the base branch at the time the pull request is opened or updated. For more, please refer to <a class="reference external" href="https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#pull_request_target">GitHub docs</a>.</p>
 </section>
 <section id="how-can-i-add-extra-cli-commands-in-the-github-workflow-for-running-tests">
 <span id="faq-github-actions-extra-cli-commands"></span><h3>How can I add extra CLI commands in the GitHub workflow for running tests?<a class="headerlink" href="#how-can-i-add-extra-cli-commands-in-the-github-workflow-for-running-tests" title="Link to this heading"></a></h3>

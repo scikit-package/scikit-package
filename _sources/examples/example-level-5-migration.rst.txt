@@ -112,8 +112,8 @@ He answers the questions as in Example 2, giving ``flying-circus`` as the packag
                         |-- flying-circus  # Level 5 empty folder
                             |-- .codecov.yml
                             |-- .codespell
-                                |-- ignore_lines.txt
-                                |-- ignore_words.txt
+                                |-- ignore-lines.txt
+                                |-- ignore-words.txt
                             |-- .flake8
                             |-- .github/
                             |-- .gitignore
@@ -136,8 +136,8 @@ To begin with we need to take the ``pre-commit`` configuration files from the ne
                 |-- computer/
                     |-- flying-circus
                         |-- .codespell
-                            |-- ignore_lines.txt
-                            |-- ignore_words.txt
+                            |-- ignore-lines.txt
+                            |-- ignore-words.txt
                         |-- .flake8
                         |-- .isort.cfg
                         |-- .pre-commit-config.yaml
@@ -155,8 +155,8 @@ To begin with we need to take the ``pre-commit`` configuration files from the ne
                         |-- flying-circus  # Level 5 empty folder
                             |-- .codecov.yml
                             |-- .codespell
-                                |-- ignore_lines.txt
-                                |-- ignore_words.txt
+                                |-- ignore-lines.txt
+                                |-- ignore-words.txt
                             |-- .flake8
                             |-- .github/
                             |-- .gitignore

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Preview documentation in each pull request &mdash; scikit-package 0.0.1 documentation</title>
+  <title>Preview documentation in each pull request &mdash; scikit-package 0.4.0rc2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../_static/documentation_options.js?v=a5a6e587"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -134,6 +134,9 @@
 <section id="update-your-level-5-packages-without-manual-file-migration">
 <h1>Update your level-5 packages without manual file migration<a class="headerlink" href="#update-your-level-5-packages-without-manual-file-migration" title="Link to this heading"></a></h1>
 <p>Tired of manually migrating files when updating your level-5 packages to the newest <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> standard? Try the <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span></code> command! It works like <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">create</span> <span class="pre">public</span></code>, but it automatically migrates your existing package files and removes placeholder files in the template.</p>
+<p>The updated package keeps your <code class="docutils literal notranslate"><span class="pre">README.rst</span></code>, <code class="docutils literal notranslate"><span class="pre">LICENSE.rst</span></code>, <code class="docutils literal notranslate"><span class="pre">CHANGELOG.rst</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/conftest.py</span></code>, documentation and existing requirements files. It adds missing requirements files from the template and leaves out new documentation files.</p>
+<p>The template supplies <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> and the GitHub workflows. In this release, it also replaces <code class="docutils literal notranslate"><span class="pre">docs/source/conf.py</span></code> and <code class="docutils literal notranslate"><span class="pre">requirements/docs.txt</span></code>. If either file changes, run the <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> command printed in the terminal to review the changes and restore any settings you need.</p>
+<p>The terminal also shows suggested updates to your README badges and lists packages you may want to add to <code class="docutils literal notranslate"><span class="pre">requirements/tests.txt</span></code> or <code class="docutils literal notranslate"><span class="pre">requirements/build.txt</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span></code> uses the template of the latest full release. To try the template of a pre-release or of a local copy of <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code>, see <a class="reference internal" href="../support/frequently-asked-questions.html#faq-test-pre-release"><span class="std std-ref">How do I test a pre-release of scikit-package on an existing package?</span></a>.</p>
 </section>
 
