@@ -19,4 +19,10 @@ Update your level-5 packages without manual file migration
 
 Tired of manually migrating files when updating your level-5 packages to the newest ``scikit-package`` standard? Try the ``package update`` command! It works like ``package create public``, but it automatically migrates your existing package files and removes placeholder files in the template.
 
+The updated package keeps your ``README.rst``, ``LICENSE.rst``, ``CHANGELOG.rst``, ``tests/conftest.py``, documentation and existing requirements files. It adds missing requirements files from the template and leaves out new documentation files.
+
+The template supplies ``pyproject.toml`` and the GitHub workflows. In this release, it also replaces ``docs/source/conf.py`` and ``requirements/docs.txt``. If either file changes, run the ``git diff`` command printed in the terminal to review the changes and restore any settings you need.
+
+The terminal also shows suggested updates to your README badges and lists packages you may want to add to ``requirements/tests.txt`` or ``requirements/build.txt``.
+
 ``package update`` uses the template of the latest full release. To try the template of a pre-release or of a local copy of ``scikit-package``, see :ref:`faq-test-pre-release`.

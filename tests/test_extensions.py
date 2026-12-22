@@ -150,6 +150,47 @@ def test_list_in_str(author_names, expected_output):
 
 
 @pytest.mark.parametrize(
+    "prefix, names, expected_credits",
+    [
+        # Test that file credits wrap only between names at column 79.
+        pytest.param(  # C1: Short name, expect it beside the year
+            "(c) 2026",
+            "Simon Billinge",
+            "# (c) 2026 Simon Billinge.",
+            id="short-name",
+        ),
+        pytest.param(  # C2: Exactly 79 characters, expect one line
+            "(c) 2026",
+            "Timur Davis, Chris Farrow, Pavol Juhas, "
+            "Simon Billinge, Anna García",
+            "# (c) 2026 Timur Davis, Chris Farrow, Pavol Juhas, "
+            "Simon Billinge, Anna García.",
+            id="exactly-79",
+        ),
+        pytest.param(  # C3: 80 characters, expect the last name to wrap
+            "(c) 2026",
+            "Timur Davis, Chris Farrow, Pavol Juhas, "
+            "Simon Billinge, Annie García",
+            "# (c) 2026 Timur Davis, Chris Farrow, Pavol Juhas, "
+            "Simon Billinge,\n# Annie García.",
+            id="wrap-whole-name",
+        ),
+        pytest.param(  # C4: Long credit, expect the whole phrase to wrap
+            "File coded by:",
+            "Timur Davis, Chris Farrow, Pavol Juhas, "
+            "and contributors to the diffpy.utils project",
+            "# File coded by: Timur Davis, Chris Farrow, Pavol Juhas,"
+            "\n# and contributors to the diffpy.utils project.",
+            id="wrap-contributors",
+        ),
+    ],
+)
+def test_wrap_credits(prefix, names, expected_credits):
+    template = extended_env.from_string("# {{ names | wrap_credits(prefix) }}")
+    assert template.render(names=names, prefix=prefix) == expected_credits
+
+
+@pytest.mark.parametrize(
     "username",
     [
         # C1: A single personal username.

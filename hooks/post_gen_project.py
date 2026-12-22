@@ -2,6 +2,8 @@ import re
 import shutil
 from pathlib import Path
 
+from packaging.utils import canonicalize_name
+
 from scikit_package.utils.io import copy_all_files
 
 # All cookie-cutter hooks run on project root, but good to enforce
@@ -54,18 +56,35 @@ def _suggest_badges(original, template):
             print(f"> Suggested README.rst badge update:\n{block}")
 
 
+def _requirement_names(path):
+    """Read package names without version constraints or comments."""
+    text = path.read_text(encoding="utf-8")
+    names = re.findall(r"^[ \t]*([A-Za-z0-9][\w.-]*)", text, re.MULTILINE)
+    return {canonicalize_name(name) for name in names}
+
+
 def _migrate_codespell(project_dir):
-    """Append legacy ignore lists to the dashed files."""
+    """Append missing legacy entries to the dashed ignore lists."""
     for name in ("ignore_words.txt", "ignore_lines.txt"):
         legacy = project_dir / ".codespell" / name
         if not legacy.is_file():
             continue
         target = legacy.with_name(name.replace("_", "-"))
-        data = legacy.read_bytes()
         with target.open("a+b") as stream:
-            if stream.tell():
-                stream.seek(-1, 2)
-            if data and stream.read(1) not in (b"", b"\n"):
+            stream.seek(0)
+            current = stream.read()
+            source = legacy.read_bytes()
+            if current.endswith(b"\n"):
+                source = source.removeprefix(current)
+            existing = set(current.splitlines())
+            data = b"".join(
+                line
+                for line in source.splitlines(keepends=True)
+                if not line.strip()
+                or line.startswith(b";;")
+                or line.rstrip(b"\r\n") not in existing
+            )
+            if data and current and not current.endswith(b"\n"):
                 stream.write(b"\n")
             stream.write(data)
         legacy.unlink()
@@ -102,9 +121,11 @@ def update_package(
     if not app.is_file() and pyproject.is_file():
         # The template registers only its example app in this section.
         text = pyproject.read_text(encoding="utf-8")
-        before, block = text.split("[project.scripts]\n", 1)
-        _, after = block.split("\n\n", 1)
-        pyproject.write_text(before + after, encoding="utf-8")
+        text, removed = re.subn(
+            r"(?ms)^[ \t]*\[project\.scripts\].*?(?=^[ \t]*\[|\Z)", "", text
+        )
+        if removed:
+            pyproject.write_text(text, encoding="utf-8")
 
     # FIXME (#783): Remove both template overrides in the next release.
     docs = current_project_dir / "docs"
@@ -117,20 +138,31 @@ def update_package(
         conf.write_bytes(config)
 
     for path in (conf, *current_project_dir.glob("requirements/*.txt")):
-        name = path.relative_to(current_project_dir)
+        name = path.relative_to(current_project_dir).as_posix()
         original = old_project_dir / name
         if not original.is_file():
             continue
-        template = path.read_text(encoding="utf-8").splitlines()
-        saved = original.read_text(encoding="utf-8").splitlines()
         if path in (conf, docs_txt):
-            if template != saved:
-                print(f"> Updated {name.as_posix()} from the template.")
+            saved = original.read_text(encoding="utf-8")
+            if path.read_text(encoding="utf-8") != saved:
+                print(
+                    f"> {name} was replaced with the template version. "
+                    f"Run 'git diff --no-index {name} "
+                    f"{github_repo_name}/{name}' from the original "
+                    "project and restore any settings you need."
+                )
             continue
-        missing = set(template).difference(saved)
-        if missing:
-            entries = ", ".join(sorted(missing))
-            print(f"> Review requirements/{path.name} for {entries}.")
+        if path.name in ("tests.txt", "build.txt"):
+            missing = sorted(
+                _requirement_names(path) - _requirement_names(original)
+            )
+            if missing:
+                entries = ", ".join(missing)
+                print(
+                    f"> The template lists {entries} in {name}, "
+                    "which your file does not have. "
+                    "Please add any packages you need."
+                )
         path.unlink()
 
     copy_all_files(old_project_dir, current_project_dir, exists_ok=True)
@@ -194,11 +226,8 @@ def __gen_init__(module_name):
     """Generate __init__.py file for namespace module."""
     __init__ = r"""#!/usr/bin/env python
 ##############################################################################
-#
-# {% filter replace(',\xa0', ', ') | replace('\xa0and\xa0', ' and\xa0')
-        | wordwrap(77, false, '\n# ', false) | replace('\xa0', ' ') -%}
-(c) {% now 'utc', '%Y' %} {{ cookiecutter.license_holders | replace(' ', '\xa0') }}.
-{%- endfilter %}
+# {%- set copyright %}(c) {% now 'utc', '%Y' %}{% endset %}
+# {{ cookiecutter.license_holders | wrap_credits(copyright) }}
 # All rights reserved.
 #
 # File coded by: Billinge Group members and community contributors.
