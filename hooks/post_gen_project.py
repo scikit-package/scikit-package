@@ -12,7 +12,7 @@ ROOT = Path.cwd()
 # The release of scikit-package/release-scripts that the workflow files in
 # the .github/workflows directory of the template were copied from, and that
 # they call. Update the files and this version together.
-RELEASE_SCRIPTS_VERSION = "0.2.0"
+RELEASE_SCRIPTS_VERSION = "0.2.1"
 WORKFLOW_INPUT = {
     "PROJECT": "{{ cookiecutter.project_name }}",
     "MAINTAINER_GITHUB_USERNAME": "{{ cookiecutter.authorized_maintainer_github_username }}",
