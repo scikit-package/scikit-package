@@ -70,7 +70,7 @@ class people_contact_info_Extension(Extension):
         names, emails = _split_contacts(contacts)
         return self.list_in_str(
             [
-                f"{name}({email})" if email else name
+                f"{name} ({email})" if email else name
                 for name, email in zip(names, emails)
             ]
         )

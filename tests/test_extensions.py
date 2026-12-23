@@ -99,26 +99,26 @@ def test_expand_to_dict_with_name_bad(contacts):
 @pytest.mark.parametrize(
     "contacts, expected_output",
     [
-        # single author, expect return "Name(email)"
-        ("Alice, alice@email.com", "Alice(alice@email.com)"),
-        # two authors, expect return "Name1(email1) and Name2(email2)"
+        # single author, expect return "Name (email)"
+        ("Alice, alice@email.com", "Alice (alice@email.com)"),
+        # two authors, expect return "Name1 (email1) and Name2 (email2)"
         (
             "Alice, alice@email.com; Bob, bob@email.com",
-            "Alice(alice@email.com) and Bob(bob@email.com)",
+            "Alice (alice@email.com) and Bob (bob@email.com)",
         ),
         # multiple authors, expect return
-        #   "Name1(email1), ..., and Name3(email3)"
+        #   "Name1 (email1), ..., and Name3 (email3)"
         (
             "Alice, alice@email.com; Bob, bob@email.com; "
             "Charlie, charlie@email.com",
             (
-                "Alice(alice@email.com), Bob(bob@email.com), "
-                "and Charlie(charlie@email.com)"
+                "Alice (alice@email.com), Bob (bob@email.com), "
+                "and Charlie (charlie@email.com)"
             ),
         ),
         # C4: Mix names with and without emails.
         # Expected: Do not add empty parentheses for missing emails.
-        ("Alice; Bob, bob@email.com", "Alice and Bob(bob@email.com)"),
+        ("Alice; Bob, bob@email.com", "Alice and Bob (bob@email.com)"),
         # C5: A name contains a comma.
         # Expected: Preserve it as one person's name.
         ("Doe, Jane", "Doe, Jane"),
