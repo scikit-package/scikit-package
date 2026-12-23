@@ -1,6 +1,6 @@
 **Added:**
 
-* <news item>
+* No news added: show maintainers as plain text with spaced emails in the generated README.rst.
 
 **Changed:**
 
@@ -16,7 +16,7 @@
 
 **Fixed:**
 
-* The Contact section of a generated ``README.rst`` now lists the maintainers as plain text, e.g., Simon Billinge (sbillinge@ucsb.edu), instead of as inline code with no space before the email. ``AUTHORS.rst`` also now has a space between each name and email.
+* <news item>
 
 **Security:**
 
