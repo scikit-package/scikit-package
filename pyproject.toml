@@ -16,7 +16,7 @@ maintainers = [
   { name="Simon J.L. Billinge", email="sbillinge@ucsb.edu" },
   { name="Sangjoon Lee", email="bobleesj@gmail.com" },
 ]
-description = "A Python package standard and generator for scientific code. Use scikit-package to launch a new project or migrate existing ones to support the latest Python versions and streamline the process of distributing and maintaining your software package."
+description = "A Python package standard and generator for scientific code."
 keywords = ['Package template', 'open-source software']
 readme = "README.rst"
 requires-python = ">=3.13, <3.16"
