@@ -1,10 +1,10 @@
 **Added:**
 
-* <news item>
+* No news added: shorten the short description in pyproject.toml.
 
 **Changed:**
 
-* Shorten the package's short description in ``pyproject.toml`` to "A Python package standard and generator for scientific code."
+* <news item>
 
 **Deprecated:**
 
