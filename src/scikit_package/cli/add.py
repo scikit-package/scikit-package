@@ -2,8 +2,6 @@ import shutil
 import tomllib
 from pathlib import Path
 
-from diffpy.utils._deprecator import generate_deprecation_docstring
-
 from scikit_package.utils import auth, io
 
 NEWS_HEADER_MAP = {
@@ -108,10 +106,14 @@ def news_item(args):
 
 def print_deprecation_docstring(args):
     """Generate a standardized docstring for deprecated functions."""
-    generate_deprecation_docstring(
-        args.new_name,
-        args.removal_version,
-        new_base=args.new_base,
+    if args.new_base is None:
+        function_location = args.new_name
+    else:
+        function_location = f"{args.new_base}.{args.new_name}"
+    print(
+        "This function has been deprecated and will be removed in version "
+        f"{args.removal_version}.\n"
+        f"Please use {function_location} instead."
     )
 
 
