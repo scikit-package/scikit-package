@@ -1,11 +1,10 @@
-ci**Added:**
+**Added:**
 
 * <news item>
 
 **Changed:**
 
-* Document CI Python version selection from requires-python, with explicit
-  workflow overrides and classifier fallback.
+* Document CI Python version selection from requires-python, with explicit workflow overrides and classifier fallback.
 
 **Deprecated:**
 

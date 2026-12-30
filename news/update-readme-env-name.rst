@@ -16,8 +16,7 @@
 
 **Fixed:**
 
-* Updated text for creating an env in the README to use a hyphen rather than an underscore
-  which is no longer group standard.
+* Updated text for creating an env in the README to use a hyphen rather than an underscore which is no longer group standard.
 
 **Security:**
 
