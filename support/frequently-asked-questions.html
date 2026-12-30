@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frequently asked questions (FAQ) &mdash; scikit-package 0.4.0 documentation</title>
+  <title>Frequently asked questions (FAQ) &mdash; scikit-package 0.4.1rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=1437fa6d"></script>
+      <script src="../_static/documentation_options.js?v=5d824153"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -780,7 +780,7 @@ for GitHub CI workflows by specifying them directly in the workflow files:</p>
 </ol>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">jobs</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">tests-on-pr</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.3.0</span>
+<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.3.1</span>
 <span class="w">    </span><span class="nt">with</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package</span>
 <span class="w">      </span><span class="nt">c_extension</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -795,7 +795,7 @@ for GitHub CI workflows by specifying them directly in the workflow files:</p>
 </ol>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">jobs</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">docs</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_release-docs.yml@0.3.0</span>
+<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_release-docs.yml@0.3.1</span>
 <span class="w">    </span><span class="nt">with</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package</span>
 <span class="w">      </span><span class="nt">c_extension</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -808,7 +808,7 @@ for GitHub CI workflows by specifying them directly in the workflow files:</p>
 </ol>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">jobs</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">matrix-coverage</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@0.3.0</span>
+<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@0.3.1</span>
 <span class="w">    </span><span class="nt">with</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package</span>
 <span class="w">      </span><span class="nt">c_extension</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -888,17 +888,17 @@ latest selected version.</p>
 <p>By default, the workflows in <code class="docutils literal notranslate"><span class="pre">tests-on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-and-codecov.yml</span></code> will have a section that uploads the code coverage to Codecov, and CI will fail if unsuccessful. Codecov is available for free on public repositories but requires a paid plan to run on private repositories. In the latter case, if you would like to turn off Codecov, we offer an alternative CI workflow that runs the tests without it.</p>
 <p>In addition to being able to customize additional commands to be run in the <code class="docutils literal notranslate"><span class="pre">run:</span></code> section (see <a class="reference internal" href="#faq-github-actions-extra-cli-commands"><span class="std std-ref">How can I add extra CLI commands in the GitHub workflow for running tests?</span></a> above), you can also change the workflows that you want your repository to run. By default, <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> will run the <code class="docutils literal notranslate"><span class="pre">tests-on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-and-codecov.yml</span></code> workflows in the <code class="docutils literal notranslate"><span class="pre">scikit-package/release-scripts</span></code> repository. It is possible to override this default and run a different workflow for your CI if it is available in <code class="docutils literal notranslate"><span class="pre">scikit-package/release-scripts</span></code>. For example, for the situation above we offer <code class="docutils literal notranslate"><span class="pre">_tests-on-pr-no-codecov.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">_matrix-no-codecov.yml</span></code> which run the tests without Codecov.</p>
 <p>To do so, you can modify the script that your workflow files are calling in the <code class="docutils literal notranslate"><span class="pre">uses:</span></code> section. Normally, you’d be calling the following in <code class="docutils literal notranslate"><span class="pre">tests-on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-and-codecov.yml</span></code>, respectively.</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.3.0</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.3.1</span>
 </pre></div>
 </div>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@0.3.0</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@0.3.1</span>
 </pre></div>
 </div>
 <p>Instead, call the following in <code class="docutils literal notranslate"><span class="pre">tests-on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-and-codecov.yml</span></code>, respectively.</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_tests-on-pr-no-codecov.yml@0.3.0</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_tests-on-pr-no-codecov.yml@0.3.1</span>
 </pre></div>
 </div>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_matrix-no-codecov.yml@0.3.0</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_matrix-no-codecov.yml@0.3.1</span>
 </pre></div>
 </div>
 <p>Don’t forget to also delete the following section from your workflow files now that we are not uploading to Codecov in the workflows anymore.</p>

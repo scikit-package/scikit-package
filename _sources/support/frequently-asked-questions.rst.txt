@@ -548,7 +548,7 @@ for GitHub CI workflows by specifying them directly in the workflow files:
 
     jobs:
       tests-on-pr:
-        uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.3.0
+        uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.3.1
         with:
           project: scikit-package
           c_extension: false
@@ -563,7 +563,7 @@ for GitHub CI workflows by specifying them directly in the workflow files:
 
     jobs:
       docs:
-        uses: scikit-package/release-scripts/.github/workflows/_release-docs.yml@0.3.0
+        uses: scikit-package/release-scripts/.github/workflows/_release-docs.yml@0.3.1
         with:
           project: scikit-package
           c_extension: false
@@ -576,7 +576,7 @@ for GitHub CI workflows by specifying them directly in the workflow files:
 
     jobs:
       matrix-coverage:
-        uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@0.3.0
+        uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@0.3.1
         with:
           project: scikit-package
           c_extension: false
@@ -664,21 +664,21 @@ To do so, you can modify the script that your workflow files are calling in the 
 
 .. code-block:: yaml
 
-  uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.3.0
+  uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.3.1
 
 .. code-block:: yaml
 
-  uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@0.3.0
+  uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@0.3.1
 
 Instead, call the following in ``tests-on-pr.yml`` and ``matrix-and-codecov.yml``, respectively.
 
 .. code-block:: yaml
 
-  uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr-no-codecov.yml@0.3.0
+  uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr-no-codecov.yml@0.3.1
 
 .. code-block:: yaml
 
-  uses: scikit-package/release-scripts/.github/workflows/_matrix-no-codecov.yml@0.3.0
+  uses: scikit-package/release-scripts/.github/workflows/_matrix-no-codecov.yml@0.3.1
 
 Don't forget to also delete the following section from your workflow files now that we are not uploading to Codecov in the workflows anymore.
 
