@@ -13,7 +13,7 @@
     "contributors": "Contributors"
   },
   "contributors": "{{ ((cookiecutter.authors | split_contacts)[0] | list + ['contributors to the ' ~ cookiecutter.project_name ~ ' project']) | list_in_str }}",
-  "__contributors_str": "{% set credit = 'contributors to the ' ~ cookiecutter.project_name ~ ' project' %}{{ cookiecutter.contributors if cookiecutter.contributors.endswith(credit) else (cookiecutter.contributors ~ ', ' ~ credit) | list_in_str }}",
+  "__contributors_str": "{{ cookiecutter.contributors | with_project_credit(cookiecutter.project_name) }}",
   "license_holders": "{{ cookiecutter.__contributors_str }}",
   "github_username_or_orgname": "diffpy",
   "github_repo_name": "{{ cookiecutter.project_name|replace(' ', '-')|lower }}",
