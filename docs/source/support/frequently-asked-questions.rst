@@ -548,7 +548,7 @@ for GitHub CI workflows by specifying them directly in the workflow files:
 
     jobs:
       tests-on-pr:
-        uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@v0
+        uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.3.0
         with:
           project: scikit-package
           c_extension: false
@@ -557,13 +557,13 @@ for GitHub CI workflows by specifying them directly in the workflow files:
         secrets:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
-2. Add ``python_version`` in ``.github/workflows/_publish-docs-on-release.yml``:
+2. Add ``python_version`` in ``.github/workflows/build-and-publish-docs-on-dispatch.yml``:
 
 .. code-block:: yaml
 
     jobs:
       docs:
-        uses: scikit-package/release-scripts/.github/workflows/_publish-docs-on-release.yml@v0
+        uses: scikit-package/release-scripts/.github/workflows/_release-docs.yml@0.3.0
         with:
           project: scikit-package
           c_extension: false
@@ -576,7 +576,7 @@ for GitHub CI workflows by specifying them directly in the workflow files:
 
     jobs:
       matrix-coverage:
-        uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@v0
+        uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@0.3.0
         with:
           project: scikit-package
           c_extension: false
@@ -664,21 +664,21 @@ To do so, you can modify the script that your workflow files are calling in the 
 
 .. code-block:: yaml
 
-  uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@v0
+  uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.3.0
 
 .. code-block:: yaml
 
-  uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@v0
+  uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@0.3.0
 
 Instead, call the following in ``tests-on-pr.yml`` and ``matrix-and-codecov.yml``, respectively.
 
 .. code-block:: yaml
 
-  uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr-no-codecov.yml@v0
+  uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr-no-codecov.yml@0.3.0
 
 .. code-block:: yaml
 
-  uses: scikit-package/release-scripts/.github/workflows/_matrix-no-codecov.yml@v0
+  uses: scikit-package/release-scripts/.github/workflows/_matrix-no-codecov.yml@0.3.0
 
 Don't forget to also delete the following section from your workflow files now that we are not uploading to Codecov in the workflows anymore.
 
@@ -1143,8 +1143,15 @@ https://github.com/scikit-package/scikit-package:
    * - ``hooks/post_gen_project.py``
      - ``RELEASE_SCRIPTS_VERSION``, and ``WORKFLOW_INPUT`` if the new files
        use a new placeholder.
+   * - ``.github/workflows/*.yml``
+     - The release after the ``@`` in each ``uses:`` line. These are the
+       workflows that ``scikit-package`` runs on itself.
+   * - ``docs/source``
+     - The release after the ``@`` in each ``uses:`` line of the workflow
+       snippets.
 
 Then run ``pytest``. The tests generate a package from the template and fail
-if a workflow file is missing or a placeholder is not filled in. Packages
+if a workflow file is missing, a placeholder is not filled in, or one of the
+files above calls a different release from ``RELEASE_SCRIPTS_VERSION``. Packages
 receive the new workflow files when they run ``package update`` after the next
 ``scikit-package`` release.
