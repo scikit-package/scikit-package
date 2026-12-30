@@ -4,6 +4,7 @@ import sys
 import tomllib
 from pathlib import Path
 
+import pytest
 from cookiecutter.main import cookiecutter
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +32,12 @@ def _read_python_versions(pyproject_file):
         if classifier.startswith(prefix)
     ]
     return project["requires-python"], classifier_versions
+
+
+def _read_black_target_versions(pyproject_file):
+    """Return the Python versions that black formats the code for."""
+    tools = tomllib.loads(pyproject_file.read_text(encoding="utf-8"))["tool"]
+    return tools["black"]["target-version"]
 
 
 def _expected_python_versions():
@@ -63,6 +70,14 @@ def test_default_python_versions_agree(post_gen_project):
         REPO_ROOT / "pyproject.toml"
     )
     assert actual_python_versions == _expected_python_versions()
+    # Expect black to format scikit-package for the oldest of them.
+    actual_black_versions = _read_black_target_versions(
+        REPO_ROOT / "pyproject.toml"
+    )
+    expected_black_versions = [
+        "py" + default_min_python_version.replace(".", "")
+    ]
+    assert actual_black_versions == expected_black_versions
 
 
 def test_generated_package_supports_default_python_versions(tmp_path):
@@ -79,6 +94,50 @@ def test_generated_package_supports_default_python_versions(tmp_path):
     )
     actual_python_versions = _read_python_versions(project / "pyproject.toml")
     assert actual_python_versions == _expected_python_versions()
+
+
+@pytest.mark.parametrize(
+    "extra_context, expected_black_versions",
+    [
+        # Generate a package and read the Python versions that black
+        # formats its code for. Black can only check code for a version
+        # up to the one it runs on, so the oldest supported version is
+        # the one that every contributor can use.
+        # C1: the default Python versions, expect the default minimum
+        #   version only.
+        pytest.param(
+            {},
+            ["py" + default_min_python_version.replace(".", "")],
+            id="default-versions",
+        ),
+        # C2: other Python versions entered by the user, expect the
+        #   minimum version that was entered only.
+        pytest.param(
+            {
+                "minimum_supported_python_version": "3.11",
+                "maximum_supported_python_version": "3.12",
+            },
+            ["py311"],
+            id="other-versions",
+        ),
+    ],
+)
+def test_generated_package_black_target_versions(
+    extra_context, expected_black_versions, tmp_path
+):
+    project = Path(
+        cookiecutter(
+            str(REPO_ROOT),
+            no_input=True,
+            extra_context=extra_context,
+            output_dir=str(tmp_path),
+            default_config={"replay_dir": str(tmp_path / "replay")},
+        )
+    )
+    actual_black_versions = _read_black_target_versions(
+        project / "pyproject.toml"
+    )
+    assert actual_black_versions == expected_black_versions
 
 
 def test_update_moves_package_to_default_python_versions(tmp_path, mocker):

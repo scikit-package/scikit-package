@@ -1103,7 +1103,8 @@ In https://github.com/scikit-package/scikit-package:
      - ``DEFAULT_MIN_PYTHON_VERSION`` and ``DEFAULT_MAX_PYTHON_VERSION``
    * - ``pyproject.toml``
      - ``requires-python`` and the ``Programming Language :: Python ::``
-       classifiers of ``scikit-package`` itself
+       classifiers of ``scikit-package`` itself, and the ``target-version``
+       of ``[tool.black]``, which is the minimum version
    * - ``README.rst`` and ``docs/source``
      - The ``conda create ... python=3.x`` examples and the example prompts
        and workflow snippets that show a version number
