@@ -73,6 +73,9 @@ wrap-descriptions = 72
 
 [tool.black]
 line-length = 79
+# Format for the oldest supported Python version, so that black does not
+# need to run on the newest one. The code is valid on the newer versions.
+target-version = ["py313"]
 include = '\.pyi?$'
 exclude = '''
 /(
