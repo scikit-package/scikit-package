@@ -239,3 +239,101 @@ def test_update_with_local_template_checks_saved_settings(
         actual_error = str(excinfo.value)
         assert actual_error == expected_error.format(template=template)
         subprocess_run.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "saved_contributors, expected_contributors",
+    [
+        # Run `package update -e <path>` in the regolith package, which has
+        # contributors saved in its cookiecutter.json. The contributors
+        # that are passed to cookiecutter are shown as the default answer
+        # at the contributors prompt.
+        # C1: names without a credit, expect the standard credit to be
+        #   added, with the project name left for cookiecutter to fill in.
+        pytest.param(
+            "Simon Billinge, Anthony Scopatz",
+            "Simon Billinge, Anthony Scopatz, and contributors to the "
+            "{{ cookiecutter.project_name }} project",
+            id="names-only",
+        ),
+        # C2: names that end with the standard credit, expect the same
+        #   text, with the project name left for cookiecutter to fill in.
+        pytest.param(
+            "Simon Billinge and contributors to the regolith project",
+            "Simon Billinge and contributors to the "
+            "{{ cookiecutter.project_name }} project",
+            id="has-standard-credit",
+        ),
+        # C3: names that end with a credit in which the project name is
+        #   written in another case, expect the saved text, without a
+        #   second credit.
+        pytest.param(
+            "Simon Billinge, Anthony Scopatz and contributors to the "
+            "Regolith project",
+            "Simon Billinge, Anthony Scopatz and contributors to the "
+            "Regolith project",
+            id="has-credit-in-other-case",
+        ),
+        # C4: names that end with a credit in other words, expect the
+        #   saved text, without a second credit.
+        pytest.param(
+            "Simon Billinge and Contributors to Regolith CMS project",
+            "Simon Billinge and Contributors to Regolith CMS project",
+            id="has-credit-in-other-words",
+        ),
+        # C5: a credit without names, in the form of an old default,
+        #   expect no contributors, so that the default of the template
+        #   is shown.
+        pytest.param(
+            "Contributors to regolith project",
+            None,
+            id="old-default",
+        ),
+        # C6: a credit without names in which the project name is written
+        #   in another case, expect no contributors.
+        pytest.param(
+            "contributors to the Regolith project",
+            None,
+            id="credit-without-names",
+        ),
+        # C7: empty contributors, expect no contributors.
+        pytest.param("", None, id="empty"),
+    ],
+)
+def test_update_with_local_template_saved_contributors(
+    saved_contributors, expected_contributors, tmp_path, mocker
+):
+    template = tmp_path / "template"
+    template.mkdir()
+    template_settings = {
+        "_skpkg_schema_version": "0.0.1",
+        "project_name": "diffpy.my-project",
+        "contributors": "contributors to the {{ cookiecutter.project_name }}"
+        " project",
+    }
+    (template / "cookiecutter.json").write_text(
+        json.dumps(template_settings), encoding="utf-8"
+    )
+    saved_settings = {
+        "_skpkg_schema_version": "0.0.1",
+        "project_name": "regolith",
+        "contributors": saved_contributors,
+    }
+    saved_settings_file = tmp_path / "package" / "cookiecutter.json"
+    saved_settings_file.parent.mkdir()
+    saved_settings_file.write_text(
+        json.dumps(saved_settings), encoding="utf-8"
+    )
+    get_config_cmd = mocker.patch(
+        "scikit_package.utils.cookie.io.get_config_cmd", return_value=[]
+    )
+    mocker.patch(
+        "scikit_package.utils.cookie.io.proj_config_file", saved_settings_file
+    )
+    mocker.patch("scikit_package.utils.cookie.subprocess.run")
+
+    _run_cli(["update", "-e", str(template)])
+
+    actual_settings = get_config_cmd.call_args.kwargs["extra_context"]
+    actual_contributors = actual_settings.get("contributors")
+    assert actual_contributors == expected_contributors

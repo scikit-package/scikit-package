@@ -251,3 +251,53 @@ def test_validate_single_github_username_bad(username):
         "one GitHub username, without @, spaces, commas, or semicolons."
     )
     assert actual_error == expected_error
+
+
+@pytest.mark.parametrize(
+    "names, expected_names",
+    [
+        # Add the credit to the contributors of the diffpy.utils project
+        # to the names that the user entered at the contributors prompt.
+        # C1: two names without a credit, expect the credit to be added
+        #   after "and".
+        pytest.param(
+            "Simon Billinge, Anthony Scopatz",
+            "Simon Billinge, Anthony Scopatz, "
+            "and contributors to the diffpy.utils project",
+            id="names-only",
+        ),
+        # C2: one name without a credit, expect the credit to be added
+        #   after "and" without a comma.
+        pytest.param(
+            "Simon Billinge",
+            "Simon Billinge and contributors to the diffpy.utils project",
+            id="one-name-only",
+        ),
+        # C3: names that end with the credit, expect no change.
+        pytest.param(
+            "Simon Billinge and contributors to the diffpy.utils project",
+            "Simon Billinge and contributors to the diffpy.utils project",
+            id="has-credit",
+        ),
+        # C4: names that end with a credit in which the project name is
+        #   written in another case, expect no change.
+        pytest.param(
+            "Simon Billinge and contributors to the DiffPy.Utils project",
+            "Simon Billinge and contributors to the DiffPy.Utils project",
+            id="has-credit-in-other-case",
+        ),
+        # C5: names that end with a credit in other words, here a longer
+        #   project name, no "the" and a capital letter, expect no change.
+        pytest.param(
+            "Simon Billinge and Contributors to DiffPy Utils project",
+            "Simon Billinge and Contributors to DiffPy Utils project",
+            id="has-credit-in-other-words",
+        ),
+    ],
+)
+def test_with_project_credit(names, expected_names):
+    template = extended_env.from_string(
+        "{{ names | with_project_credit('diffpy.utils') }}"
+    )
+    actual_names = template.render(names=names)
+    assert actual_names == expected_names

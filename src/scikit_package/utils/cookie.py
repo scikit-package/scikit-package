@@ -1,4 +1,5 @@
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -11,6 +12,12 @@ from cookiecutter.repository import expand_abbreviations
 from cookiecutter.utils import rmtree
 
 from scikit_package.utils import io, pypi
+
+# A credit such as "contributors to the diffpy.utils project" at the end of
+# the contributors, in any case and with any spelling of the project name.
+PROJECT_CREDIT = re.compile(
+    r"\bcontributors\s+to\s+(the\s+)?\S.*\s+project\.?\s*$", re.IGNORECASE
+)
 
 
 def run(repo_url=None, update=False, template_path=None):
@@ -327,18 +334,29 @@ def _check_project_config(template):
     if isinstance(names, str) and "cookiecutter.project_name" in template.get(
         "contributors", ""
     ):
-        project = settings.get("project_name")
-        if not names.strip() or names == f"Contributors to {project} project":
+        default = _contributors_default(names, settings.get("project_name"))
+        if default is None:
             del settings["contributors"]
         else:
-            suffix = f"contributors to the {project} project"
-            if names.endswith(suffix):
-                names = names.removesuffix(suffix)
-            else:
-                names += ", and " if "," in names else " and "
-            settings["contributors"] = (
-                names
-                + "contributors to the {{ cookiecutter.project_name }} project"
-            )
+            settings["contributors"] = default
 
     return settings
+
+
+def _contributors_default(names, project):
+    """Return the saved contributors to show at the prompt.
+
+    Return None when the saved contributors name nobody, so that the
+    default of the template is shown.
+    """
+    standard = "contributors to the {{ cookiecutter.project_name }} project"
+    credit = PROJECT_CREDIT.search(names)
+    if not names.strip() or (credit and not names[: credit.start()].strip()):
+        return None
+    suffix = f"contributors to the {project} project"
+    if names.endswith(suffix):
+        return names.removesuffix(suffix) + standard
+    if credit:
+        # The names already end with a credit. Keep it as it was written.
+        return names
+    return names + (", and " if "," in names else " and ") + standard

@@ -25,6 +25,13 @@ def _split_contacts(contacts):
     return tuple(zip(*pairs))
 
 
+# A credit such as "contributors to the diffpy.utils project" at the end of
+# the contributors, in any case and with any spelling of the project name.
+PROJECT_CREDIT = re.compile(
+    r"\bcontributors\s+to\s+(the\s+)?\S.*\s+project\.?\s*$", re.IGNORECASE
+)
+
+
 class people_contact_info_Extension(Extension):
     def __init__(self, environment):
         super(people_contact_info_Extension, self).__init__(environment)
@@ -36,6 +43,7 @@ class people_contact_info_Extension(Extension):
         )
         environment.filters["list_in_str"] = self.list_in_str
         environment.filters["wrap_credits"] = self.wrap_credits
+        environment.filters["with_project_credit"] = self.with_project_credit
         environment.filters["split_contacts"] = _split_contacts
         environment.filters["validate_contact_pair"] = (
             self.validate_contact_pair
@@ -85,6 +93,14 @@ class people_contact_info_Extension(Extension):
         if len(items) == 2:
             return " and ".join(items)
         return ", ".join(items[:-1]) + ", and " + items[-1]
+
+    def with_project_credit(self, names, project_name):
+        """Add the credit to the contributors of the project to the
+        names, unless the names already end with such a credit."""
+        if PROJECT_CREDIT.search(names):
+            return names
+        credit = f"contributors to the {project_name} project"
+        return self.list_in_str(f"{names}, {credit}")
 
     def wrap_credits(self, names, prefix):
         """Wrap file credits between complete names."""
