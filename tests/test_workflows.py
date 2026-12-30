@@ -116,6 +116,19 @@ def test_template_workflows_use_known_placeholders(post_gen_project):
     assert actual_keys == expected_keys
 
 
+def test_template_workflows_do_not_call_deprecated_names():
+    # C1: the workflow files shipped in the template, expect none of them
+    #   to call a reusable workflow by its deprecated on-merge-to-main
+    #   name.
+    actual_deprecated_calls = [
+        path.name
+        for path in sorted(TEMPLATE_WORKFLOW_DIR.iterdir())
+        if "on-merge-to-main" in path.read_text(encoding="utf-8")
+    ]
+    expected_deprecated_calls = []
+    assert actual_deprecated_calls == expected_deprecated_calls
+
+
 @pytest.mark.parametrize(
     "extra_context, expected_job_inputs",
     [
