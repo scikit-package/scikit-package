@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frequently asked questions (FAQ) &mdash; scikit-package 0.4.0rc3 documentation</title>
+  <title>Frequently asked questions (FAQ) &mdash; scikit-package 0.4.0rc4 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/scikit-package-logo-blank.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=0ce691e1"></script>
+      <script src="../_static/documentation_options.js?v=e4c5d051"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -132,7 +132,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#github-actions">GitHub Actions</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#in-level-5-how-do-i-set-different-python-versions-for-github-ci">In Level 5, how do I set different Python versions for GitHub CI?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#in-level-5-what-are-the-workflows-running-in-each-pull-request">In Level 5, what are the workflows running in each pull request?</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#in-level-5-i-see-that-another-workflow-is-running-once-a-pr-is-merged-to-main-what-is-it">In Level 5, I see that another workflow is running once a PR is merged to <code class="docutils literal notranslate"><span class="pre">main</span></code>. What is it?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#in-level-5-i-see-that-another-workflow-runs-when-i-make-a-release-what-is-it">In Level 5, I see that another workflow runs when I make a release. What is it?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#i-am-encountering-a-build-is-requesting-pull-requests-write-error-how-do-i-fix-it">I am encountering a ‘build’ is requesting ‘pull-requests: write’ error. How do I fix it?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#how-can-i-add-extra-cli-commands-in-the-github-workflow-for-running-tests">How can I add extra CLI commands in the GitHub workflow for running tests?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#i-have-a-private-repo-and-don-t-have-a-codecov-paid-plan-can-i-modify-the-ci-workflows-for-this-situation">I have a private repo and don’t have a Codecov paid plan.  Can I modify the CI workflows for this situation?</a></li>
@@ -780,7 +780,7 @@ for GitHub CI workflows by specifying them directly in the workflow files:</p>
 </ol>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">jobs</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">tests-on-pr</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@v0</span>
+<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.3.0</span>
 <span class="w">    </span><span class="nt">with</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package</span>
 <span class="w">      </span><span class="nt">c_extension</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -791,11 +791,11 @@ for GitHub CI workflows by specifying them directly in the workflow files:</p>
 </pre></div>
 </div>
 <ol class="arabic simple" start="2">
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">python_version</span></code> in <code class="docutils literal notranslate"><span class="pre">.github/workflows/_publish-docs-on-release.yml</span></code>:</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">python_version</span></code> in <code class="docutils literal notranslate"><span class="pre">.github/workflows/build-and-publish-docs-on-dispatch.yml</span></code>:</p></li>
 </ol>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">jobs</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">docs</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_publish-docs-on-release.yml@v0</span>
+<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_release-docs.yml@0.3.0</span>
 <span class="w">    </span><span class="nt">with</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package</span>
 <span class="w">      </span><span class="nt">c_extension</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -808,7 +808,7 @@ for GitHub CI workflows by specifying them directly in the workflow files:</p>
 </ol>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">jobs</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">matrix-coverage</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_matrix-and-codecov-on-merge-to-main.yml@v0</span>
+<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@0.3.0</span>
 <span class="w">    </span><span class="nt">with</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package</span>
 <span class="w">      </span><span class="nt">c_extension</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -829,9 +829,9 @@ latest selected version.</p>
 <li><p>The fourth workflow checks for a news file in the PR using <code class="docutils literal notranslate"><span class="pre">.github/workflows/check-news-item.yml</span></code>. If no news item is included for the proposed changes, this workflow fails and leaves a comment prompting the contributor to submit a new PR with the appropriate news file. Please refer to the best practices section on <a class="reference internal" href="../programming-guides/billinge-group-standards.html#news-item-practice"><span class="std std-ref">news items</span></a>.</p></li>
 </ol>
 </section>
-<section id="in-level-5-i-see-that-another-workflow-is-running-once-a-pr-is-merged-to-main-what-is-it">
-<h3>In Level 5, I see that another workflow is running once a PR is merged to <code class="docutils literal notranslate"><span class="pre">main</span></code>. What is it?<a class="headerlink" href="#in-level-5-i-see-that-another-workflow-is-running-once-a-pr-is-merged-to-main-what-is-it" title="Link to this heading"></a></h3>
-<p>The workflow <code class="docutils literal notranslate"><span class="pre">.github/workflows/matrix-and-codecov.yml</span></code> is triggered. The goal is to ensure the latest code is tested not only on Linux but also across multiple operating systems and Python versions. This workflow runs tests on macOS (both Apple Silicon and Intel chips), Linux, and Windows and against three different Python versions, including the latest configured version. To modify the Python versions used in the workflows, refer to <a class="reference internal" href="#faq-github-actions-python-versions"><span class="std std-ref">In Level 5, how do I set different Python versions for GitHub CI?</span></a>.</p>
+<section id="in-level-5-i-see-that-another-workflow-runs-when-i-make-a-release-what-is-it">
+<h3>In Level 5, I see that another workflow runs when I make a release. What is it?<a class="headerlink" href="#in-level-5-i-see-that-another-workflow-runs-when-i-make-a-release-what-is-it" title="Link to this heading"></a></h3>
+<p>The workflow <code class="docutils literal notranslate"><span class="pre">.github/workflows/matrix-and-codecov.yml</span></code> is triggered when a release or pre-release is published. It no longer runs each time a PR is merged to <code class="docutils literal notranslate"><span class="pre">main</span></code>, to save build minutes, but you can also start it by hand from the <code class="docutils literal notranslate"><span class="pre">Actions</span></code> tab of the repository. The goal is to ensure the latest code is tested not only on Linux but also across multiple operating systems and Python versions. This workflow runs tests on macOS (both Apple Silicon and Intel chips), Linux, and Windows and against three different Python versions, including the latest configured version. To modify the Python versions used in the workflows, refer to <a class="reference internal" href="#faq-github-actions-python-versions"><span class="std std-ref">In Level 5, how do I set different Python versions for GitHub CI?</span></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>These workflow files call scripts located at <a class="reference external" href="https://github.com/scikit-package/release-scripts">https://github.com/scikit-package/release-scripts</a>, which are centrally managed by the <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> development team. Each workflow file calls one fixed release of these scripts, shown after the <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> in its <code class="docutils literal notranslate"><span class="pre">uses:</span></code> line. To move your package to a newer release of the scripts, for example to add support for a new Python version or operating system, run <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span></code>, which replaces these workflow files with the ones in the latest <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> release.</p>
@@ -886,25 +886,29 @@ latest selected version.</p>
 <section id="i-have-a-private-repo-and-don-t-have-a-codecov-paid-plan-can-i-modify-the-ci-workflows-for-this-situation">
 <span id="faq-private-repo-no-codecov"></span><h3>I have a private repo and don’t have a Codecov paid plan.  Can I modify the CI workflows for this situation?<a class="headerlink" href="#i-have-a-private-repo-and-don-t-have-a-codecov-paid-plan-can-i-modify-the-ci-workflows-for-this-situation" title="Link to this heading"></a></h3>
 <p>By default, the workflows in <code class="docutils literal notranslate"><span class="pre">tests-on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-and-codecov.yml</span></code> will have a section that uploads the code coverage to Codecov, and CI will fail if unsuccessful. Codecov is available for free on public repositories but requires a paid plan to run on private repositories. In the latter case, if you would like to turn off Codecov, we offer an alternative CI workflow that runs the tests without it.</p>
-<p>In addition to being able to customize additional commands to be run in the <code class="docutils literal notranslate"><span class="pre">run:</span></code> section (see <a class="reference internal" href="#faq-github-actions-extra-cli-commands"><span class="std std-ref">How can I add extra CLI commands in the GitHub workflow for running tests?</span></a> above), you can also change the workflows that you want your repository to run. By default, <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> will run the <code class="docutils literal notranslate"><span class="pre">tests-on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-and-codecov.yml</span></code> workflows in the <code class="docutils literal notranslate"><span class="pre">scikit-package/release-scripts</span></code> repository. It is possible to override this default and run a different workflow for your CI if it is available in <code class="docutils literal notranslate"><span class="pre">scikit-package/release-scripts</span></code>. For example, for the situation above we offer we offer <code class="docutils literal notranslate"><span class="pre">tests-on-pr-no-codecov.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-no-codecov-on-merge-to-main.yml</span></code> which run the tests without Codecov.</p>
+<p>In addition to being able to customize additional commands to be run in the <code class="docutils literal notranslate"><span class="pre">run:</span></code> section (see <a class="reference internal" href="#faq-github-actions-extra-cli-commands"><span class="std std-ref">How can I add extra CLI commands in the GitHub workflow for running tests?</span></a> above), you can also change the workflows that you want your repository to run. By default, <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> will run the <code class="docutils literal notranslate"><span class="pre">tests-on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-and-codecov.yml</span></code> workflows in the <code class="docutils literal notranslate"><span class="pre">scikit-package/release-scripts</span></code> repository. It is possible to override this default and run a different workflow for your CI if it is available in <code class="docutils literal notranslate"><span class="pre">scikit-package/release-scripts</span></code>. For example, for the situation above we offer <code class="docutils literal notranslate"><span class="pre">_tests-on-pr-no-codecov.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">_matrix-no-codecov.yml</span></code> which run the tests without Codecov.</p>
 <p>To do so, you can modify the script that your workflow files are calling in the <code class="docutils literal notranslate"><span class="pre">uses:</span></code> section. Normally, you’d be calling the following in <code class="docutils literal notranslate"><span class="pre">tests-on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-and-codecov.yml</span></code>, respectively.</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@v0</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.3.0</span>
 </pre></div>
 </div>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_matrix-and-codecov-on-merge-to-main.yml@v0</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@0.3.0</span>
 </pre></div>
 </div>
 <p>Instead, call the following in <code class="docutils literal notranslate"><span class="pre">tests-on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">matrix-and-codecov.yml</span></code>, respectively.</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_tests-on-pr-no-codecov.yml@v0</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_tests-on-pr-no-codecov.yml@0.3.0</span>
 </pre></div>
 </div>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_matrix-no-codecov-on-merge-to-main.yml@v0</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scikit-package/release-scripts/.github/workflows/_matrix-no-codecov.yml@0.3.0</span>
 </pre></div>
 </div>
 <p>Don’t forget to also delete the following section from your workflow files now that we are not uploading to Codecov in the workflows anymore.</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">secrets</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">CODECOV_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.CODECOV_TOKEN }}</span>
 </pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Before release <code class="docutils literal notranslate"><span class="pre">0.3.0</span></code> of <code class="docutils literal notranslate"><span class="pre">scikit-package/release-scripts</span></code>, the two matrix workflows were called <code class="docutils literal notranslate"><span class="pre">_matrix-and-codecov-on-merge-to-main.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">_matrix-no-codecov-on-merge-to-main.yml</span></code>. These names still work and run the same tests, but they are deprecated. If your workflow file calls one of them, please remove <code class="docutils literal notranslate"><span class="pre">-on-merge-to-main</span></code> from the name, or run <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span></code>.</p>
 </div>
 <p>Done! If you have a different situation that our current workflows have not accounted for, please feel free to contribute a new workflow file by making a PR.</p>
 </section>
@@ -1285,10 +1289,19 @@ release tag, without editing them.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">RELEASE_SCRIPTS_VERSION</span></code>, and <code class="docutils literal notranslate"><span class="pre">WORKFLOW_INPUT</span></code> if the new files
 use a new placeholder.</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.github/workflows/*.yml</span></code></p></td>
+<td><p>The release after the <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> in each <code class="docutils literal notranslate"><span class="pre">uses:</span></code> line. These are the
+workflows that <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> runs on itself.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">docs/source</span></code></p></td>
+<td><p>The release after the <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> in each <code class="docutils literal notranslate"><span class="pre">uses:</span></code> line of the workflow
+snippets.</p></td>
+</tr>
 </tbody>
 </table>
 <p>Then run <code class="docutils literal notranslate"><span class="pre">pytest</span></code>. The tests generate a package from the template and fail
-if a workflow file is missing or a placeholder is not filled in. Packages
+if a workflow file is missing, a placeholder is not filled in, or one of the
+files above calls a different release from <code class="docutils literal notranslate"><span class="pre">RELEASE_SCRIPTS_VERSION</span></code>. Packages
 receive the new workflow files when they run <code class="docutils literal notranslate"><span class="pre">package</span> <span class="pre">update</span></code> after the next
 <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> release.</p>
 </section>
