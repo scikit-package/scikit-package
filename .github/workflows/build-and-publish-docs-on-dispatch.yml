@@ -5,13 +5,13 @@ on:
 
 jobs:
   get-python-version:
-    uses: scikit-package/release-scripts/.github/workflows/_get-python-version-latest.yml@0.3.0
+    uses: scikit-package/release-scripts/.github/workflows/_get-python-version-latest.yml@0.3.1
     with:
       python_version: 0
 
   docs:
     needs: get-python-version
-    uses: scikit-package/release-scripts/.github/workflows/_release-docs.yml@0.3.0
+    uses: scikit-package/release-scripts/.github/workflows/_release-docs.yml@0.3.1
     with:
       project: scikit-package
       c_extension: false
