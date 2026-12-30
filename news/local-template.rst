@@ -1,7 +1,6 @@
 **Added:**
 
-* Added ``-e``/``--editable`` option to ``package create`` to run cookiecutter
-with a local template, e.g. ``package create -e <path> public``.
+* Added ``-e``/``--editable`` option to ``package create`` to run cookiecutter with a local template, e.g. ``package create -e <path> public``.
 
 **Changed:**
 
