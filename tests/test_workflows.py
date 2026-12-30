@@ -6,6 +6,7 @@ import yaml
 from cookiecutter.main import cookiecutter
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+RELEASE_SCRIPTS_CALL = re.compile(r"scikit-package/release-scripts/\S+@(\S+)")
 TEMPLATE_WORKFLOW_DIR = (
     REPO_ROOT / "{{ cookiecutter.github_repo_name }}" / ".github" / "workflows"
 )
@@ -116,6 +117,19 @@ def test_template_workflows_use_known_placeholders(post_gen_project):
     assert actual_keys == expected_keys
 
 
+def test_template_workflows_do_not_call_deprecated_names():
+    # C1: the workflow files shipped in the template, expect none of them
+    #   to call a reusable workflow by its deprecated on-merge-to-main
+    #   name.
+    actual_deprecated_calls = [
+        path.name
+        for path in sorted(TEMPLATE_WORKFLOW_DIR.iterdir())
+        if "on-merge-to-main" in path.read_text(encoding="utf-8")
+    ]
+    expected_deprecated_calls = []
+    assert actual_deprecated_calls == expected_deprecated_calls
+
+
 @pytest.mark.parametrize(
     "extra_context, expected_job_inputs",
     [
@@ -184,3 +198,30 @@ def test_generated_workflows(
             }
             assert "project" in actual_job_inputs, workflow_file.name
             assert actual_job_inputs.items() <= expected_job_inputs.items()
+
+
+@pytest.mark.parametrize(
+    "relative_dir, pattern",
+    [
+        # Read the release of scikit-package/release-scripts that the files
+        # of this repository call, outside the template.
+        # C1: the workflows that scikit-package runs on itself, expect
+        #   every call to use the release that the template uses.
+        pytest.param(".github/workflows", "*.yml", id="project-workflows"),
+        # C2: the workflow snippets in the documentation, expect every
+        #   call to use the release that the template uses.
+        pytest.param("docs/source", "**/*.rst", id="docs-snippets"),
+    ],
+)
+def test_project_files_call_template_release(
+    relative_dir, pattern, post_gen_project
+):
+    actual_versions = {
+        version
+        for path in (REPO_ROOT / relative_dir).glob(pattern)
+        for version in RELEASE_SCRIPTS_CALL.findall(
+            path.read_text(encoding="utf-8")
+        )
+    }
+    expected_versions = {post_gen_project.RELEASE_SCRIPTS_VERSION}
+    assert actual_versions == expected_versions

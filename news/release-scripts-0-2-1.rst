@@ -16,7 +16,7 @@
 
 **Fixed:**
 
-* The matrix workflows of a generated package no longer print the ``set-output`` deprecation warning, because the workflow files now call release ``0.2.1`` of ``scikit-package/release-scripts``.
+* The matrix workflows of a generated package no longer print the ``set-output`` deprecation warning, because the workflow files now call a release of ``scikit-package/release-scripts`` that has the fix.
 
 **Security:**
 

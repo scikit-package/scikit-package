@@ -548,7 +548,7 @@ for GitHub CI workflows by specifying them directly in the workflow files:
 
     jobs:
       tests-on-pr:
-        uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@v0
+        uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.3.0
         with:
           project: scikit-package
           c_extension: false
@@ -557,13 +557,13 @@ for GitHub CI workflows by specifying them directly in the workflow files:
         secrets:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
-2. Add ``python_version`` in ``.github/workflows/_publish-docs-on-release.yml``:
+2. Add ``python_version`` in ``.github/workflows/build-and-publish-docs-on-dispatch.yml``:
 
 .. code-block:: yaml
 
     jobs:
       docs:
-        uses: scikit-package/release-scripts/.github/workflows/_publish-docs-on-release.yml@v0
+        uses: scikit-package/release-scripts/.github/workflows/_release-docs.yml@0.3.0
         with:
           project: scikit-package
           c_extension: false
@@ -576,7 +576,7 @@ for GitHub CI workflows by specifying them directly in the workflow files:
 
     jobs:
       matrix-coverage:
-        uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov-on-merge-to-main.yml@v0
+        uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@0.3.0
         with:
           project: scikit-package
           c_extension: false
@@ -598,10 +598,10 @@ In Level 5, what are the workflows running in each pull request?
 
 #. The fourth workflow checks for a news file in the PR using ``.github/workflows/check-news-item.yml``. If no news item is included for the proposed changes, this workflow fails and leaves a comment prompting the contributor to submit a new PR with the appropriate news file. Please refer to the best practices section on :ref:`news items <news-item-practice>`.
 
-In Level 5, I see that another workflow is running once a PR is merged to ``main``. What is it?
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In Level 5, I see that another workflow runs when I make a release. What is it?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The workflow ``.github/workflows/matrix-and-codecov.yml`` is triggered. The goal is to ensure the latest code is tested not only on Linux but also across multiple operating systems and Python versions. This workflow runs tests on macOS (both Apple Silicon and Intel chips), Linux, and Windows and against three different Python versions, including the latest configured version. To modify the Python versions used in the workflows, refer to :ref:`faq-github-actions-python-versions`.
+The workflow ``.github/workflows/matrix-and-codecov.yml`` is triggered when a release or pre-release is published. It no longer runs each time a PR is merged to ``main``, to save build minutes, but you can also start it by hand from the ``Actions`` tab of the repository. The goal is to ensure the latest code is tested not only on Linux but also across multiple operating systems and Python versions. This workflow runs tests on macOS (both Apple Silicon and Intel chips), Linux, and Windows and against three different Python versions, including the latest configured version. To modify the Python versions used in the workflows, refer to :ref:`faq-github-actions-python-versions`.
 
 .. note:: These workflow files call scripts located at https://github.com/scikit-package/release-scripts, which are centrally managed by the ``scikit-package`` development team. Each workflow file calls one fixed release of these scripts, shown after the ``@`` in its ``uses:`` line. To move your package to a newer release of the scripts, for example to add support for a new Python version or operating system, run ``package update``, which replaces these workflow files with the ones in the latest ``scikit-package`` release.
 
@@ -658,27 +658,27 @@ I have a private repo and don't have a Codecov paid plan.  Can I modify the CI w
 
 By default, the workflows in ``tests-on-pr.yml`` and ``matrix-and-codecov.yml`` will have a section that uploads the code coverage to Codecov, and CI will fail if unsuccessful. Codecov is available for free on public repositories but requires a paid plan to run on private repositories. In the latter case, if you would like to turn off Codecov, we offer an alternative CI workflow that runs the tests without it.
 
-In addition to being able to customize additional commands to be run in the ``run:`` section (see :ref:`faq-github-actions-extra-cli-commands` above), you can also change the workflows that you want your repository to run. By default, ``scikit-package`` will run the ``tests-on-pr.yml`` and ``matrix-and-codecov.yml`` workflows in the ``scikit-package/release-scripts`` repository. It is possible to override this default and run a different workflow for your CI if it is available in ``scikit-package/release-scripts``. For example, for the situation above we offer we offer ``tests-on-pr-no-codecov.yml`` and ``matrix-no-codecov-on-merge-to-main.yml`` which run the tests without Codecov.
+In addition to being able to customize additional commands to be run in the ``run:`` section (see :ref:`faq-github-actions-extra-cli-commands` above), you can also change the workflows that you want your repository to run. By default, ``scikit-package`` will run the ``tests-on-pr.yml`` and ``matrix-and-codecov.yml`` workflows in the ``scikit-package/release-scripts`` repository. It is possible to override this default and run a different workflow for your CI if it is available in ``scikit-package/release-scripts``. For example, for the situation above we offer ``_tests-on-pr-no-codecov.yml`` and ``_matrix-no-codecov.yml`` which run the tests without Codecov.
 
 To do so, you can modify the script that your workflow files are calling in the ``uses:`` section. Normally, you'd be calling the following in ``tests-on-pr.yml`` and ``matrix-and-codecov.yml``, respectively.
 
 .. code-block:: yaml
 
-  uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@v0
+  uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.3.0
 
 .. code-block:: yaml
 
-  uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov-on-merge-to-main.yml@v0
+  uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@0.3.0
 
 Instead, call the following in ``tests-on-pr.yml`` and ``matrix-and-codecov.yml``, respectively.
 
 .. code-block:: yaml
 
-  uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr-no-codecov.yml@v0
+  uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr-no-codecov.yml@0.3.0
 
 .. code-block:: yaml
 
-  uses: scikit-package/release-scripts/.github/workflows/_matrix-no-codecov-on-merge-to-main.yml@v0
+  uses: scikit-package/release-scripts/.github/workflows/_matrix-no-codecov.yml@0.3.0
 
 Don't forget to also delete the following section from your workflow files now that we are not uploading to Codecov in the workflows anymore.
 
@@ -686,6 +686,8 @@ Don't forget to also delete the following section from your workflow files now t
 
   secrets:
     CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+.. note:: Before release ``0.3.0`` of ``scikit-package/release-scripts``, the two matrix workflows were called ``_matrix-and-codecov-on-merge-to-main.yml`` and ``_matrix-no-codecov-on-merge-to-main.yml``. These names still work and run the same tests, but they are deprecated. If your workflow file calls one of them, please remove ``-on-merge-to-main`` from the name, or run ``package update``.
 
 Done! If you have a different situation that our current workflows have not accounted for, please feel free to contribute a new workflow file by making a PR.
 
@@ -1141,8 +1143,15 @@ https://github.com/scikit-package/scikit-package:
    * - ``hooks/post_gen_project.py``
      - ``RELEASE_SCRIPTS_VERSION``, and ``WORKFLOW_INPUT`` if the new files
        use a new placeholder.
+   * - ``.github/workflows/*.yml``
+     - The release after the ``@`` in each ``uses:`` line. These are the
+       workflows that ``scikit-package`` runs on itself.
+   * - ``docs/source``
+     - The release after the ``@`` in each ``uses:`` line of the workflow
+       snippets.
 
 Then run ``pytest``. The tests generate a package from the template and fail
-if a workflow file is missing or a placeholder is not filled in. Packages
+if a workflow file is missing, a placeholder is not filled in, or one of the
+files above calls a different release from ``RELEASE_SCRIPTS_VERSION``. Packages
 receive the new workflow files when they run ``package update`` after the next
 ``scikit-package`` release.
