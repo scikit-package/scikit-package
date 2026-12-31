@@ -8,6 +8,8 @@ import yaml
 from cookiecutter.main import cookiecutter
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+# Every test in this file generates a package from the template.
+pytestmark = pytest.mark.needs_repository
 
 
 def _run_generated_pre_commit(name, tmp_path, mocker):

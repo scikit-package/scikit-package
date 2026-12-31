@@ -5,6 +5,36 @@ from pathlib import Path
 import pytest
 import yaml
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SKIP_REASON = (
+    "This test needs the template and the other files of the scikit-package "
+    "repository, which are not installed with the package. Please run it "
+    "in a clone of the repository."
+)
+
+
+def pytest_configure(config):
+    config.addinivalue_line(
+        "markers",
+        "needs_repository: the test reads files of the repository, such "
+        "as the template, that are not in the source archive.",
+    )
+
+
+def pytest_collection_modifyitems(config, items):
+    """Skip the tests that need the repository when it is not there.
+
+    The source archive on PyPI has the tests but not the template, so
+    the tests that generate a package cannot run from it, for example in
+    the conda-forge feedstock.
+    """
+    if (REPO_ROOT / "cookiecutter.json").is_file():
+        return
+    for item in items:
+        if item.get_closest_marker("needs_repository"):
+            item.add_marker(pytest.mark.skip(reason=SKIP_REASON))
+
+
 files_in_old_project = {
     ".git/COMMIT_EDITMSG": ("skpkg: last commit message in skpkg-package\n"),
     "docs/source/tutorial.rst": ("The tutorial for skpkg-package.\n"),

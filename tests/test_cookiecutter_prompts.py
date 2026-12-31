@@ -11,6 +11,8 @@ from cookiecutter.main import cookiecutter
 from scikit_package.utils.cookie import SCHEMA_KEY
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+# Every test in this file generates a package from the template.
+pytestmark = pytest.mark.needs_repository
 
 
 @pytest.mark.parametrize(

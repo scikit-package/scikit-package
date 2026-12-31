@@ -8,9 +8,17 @@ import pytest
 from cookiecutter.main import cookiecutter
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-template_defaults = json.loads(
-    (REPO_ROOT / "cookiecutter.json").read_text(encoding="utf-8")
-)
+template_file = REPO_ROOT / "cookiecutter.json"
+# The cases of this file are built from the template, so the file cannot be
+# read without it, for example in the source archive.
+if not template_file.is_file():
+    pytest.skip(
+        "These tests need the template of the scikit-package repository, "
+        "which is not installed with the package. Please run them in a "
+        "clone of the repository.",
+        allow_module_level=True,
+    )
+template_defaults = json.loads(template_file.read_text(encoding="utf-8"))
 default_min_python_version = template_defaults[
     "minimum_supported_python_version"
 ]

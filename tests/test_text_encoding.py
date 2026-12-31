@@ -21,6 +21,7 @@ CONFIG_TEXT = json.dumps(
 )
 
 
+@pytest.mark.needs_repository
 def test_generated_namespace_package_keeps_non_ascii_names(tmp_path, mocker):
     # C1: generate a namespace package whose license holder has non-ASCII
     #   letters on a computer whose default text encoding is not UTF-8,
