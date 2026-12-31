@@ -99,6 +99,7 @@ def test_update_workflow(tmp_path, post_gen_project):
     assert actual_contents == expected_contents
 
 
+@pytest.mark.needs_repository
 def test_template_workflows_use_known_placeholders(post_gen_project):
     # C1: the workflow files shipped in the template, expect the five
     #   caller workflows, and every placeholder key in them to be a key
@@ -117,6 +118,7 @@ def test_template_workflows_use_known_placeholders(post_gen_project):
     assert actual_keys == expected_keys
 
 
+@pytest.mark.needs_repository
 def test_template_workflows_do_not_call_deprecated_names():
     # C1: the workflow files shipped in the template, expect none of them
     #   to call a reusable workflow by its deprecated on-merge-to-main
@@ -130,6 +132,7 @@ def test_template_workflows_do_not_call_deprecated_names():
     assert actual_deprecated_calls == expected_deprecated_calls
 
 
+@pytest.mark.needs_repository
 @pytest.mark.parametrize(
     "extra_context, expected_job_inputs",
     [
@@ -200,6 +203,7 @@ def test_generated_workflows(
             assert actual_job_inputs.items() <= expected_job_inputs.items()
 
 
+@pytest.mark.needs_repository
 @pytest.mark.parametrize(
     "relative_dir, pattern",
     [

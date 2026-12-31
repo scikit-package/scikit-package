@@ -505,6 +505,7 @@ def test_update_codespell(
         assert (original / name).read_bytes() == content
 
 
+@pytest.mark.needs_repository
 @pytest.mark.parametrize(
     "app_files, settings, expected_scripts",
     [
